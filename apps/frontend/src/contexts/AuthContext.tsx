@@ -11,6 +11,7 @@ interface User {
   workspaceId?: string;
   hasPassword?: boolean;
   avatarUrl?: string | null;
+  isAdmin?: boolean;
 }
 
 interface WorkspaceRole {
@@ -89,6 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('optidrive_user', JSON.stringify(updatedUser));
     } catch (error) {
       console.error('Failed to refresh user profile upon startup:', error);
+      setUser((current) => current && { ...current, isAdmin: current.isAdmin ?? false });
     }
   };
 
@@ -165,6 +167,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(newUser);
     
     fetchWorkspaces().catch(console.error);
+    // Callers also use login() to refresh the same session, which needs no new profile.
+    if (newToken !== token) refreshProfile(newToken);
 
     if (skipRedirect) return;
 

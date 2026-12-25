@@ -230,10 +230,6 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                     <Icon icon="lucide:check" className="text-emerald-500" width={14} />
                     <span>7 days trash retention</span>
                   </li>
-                  <li className="text-xs text-text-light flex items-center gap-2">
-                    <Icon icon="lucide:check" className="text-emerald-500" width={14} />
-                    <span>Standard CDN speed</span>
-                  </li>
                   <li className="text-xs text-text-muted/60 flex items-center gap-2 line-through">
                     <Icon icon="lucide:x" className="text-text-muted/40" width={14} />
                     <span>Watermarks & Webhooks</span>
@@ -297,10 +293,6 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                   <li className="text-xs text-text-light flex items-center gap-2">
                     <Icon icon="lucide:check" className="text-emerald-500" width={14} />
                     <span>Webhook delivery logs</span>
-                  </li>
-                  <li className="text-xs text-text-light flex items-center gap-2">
-                    <Icon icon="lucide:check" className="text-emerald-500" width={14} />
-                    <span>High speed CDN priority (10Gbps)</span>
                   </li>
                 </ul>
 
@@ -377,10 +369,6 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                   <li className="text-xs text-text-light flex items-center gap-2">
                     <Icon icon="lucide:check" className="text-emerald-500" width={14} />
                     <span>Webhook retry queue (DLQ)</span>
-                  </li>
-                  <li className="text-xs text-text-light flex items-center gap-2">
-                    <Icon icon="lucide:check" className="text-emerald-500" width={14} />
-                    <span>Premium CDN routing speed</span>
                   </li>
                   <li className="text-xs text-text-light flex items-center gap-2">
                     <Icon icon="lucide:check" className="text-emerald-500" width={14} />

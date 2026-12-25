@@ -3,12 +3,7 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 import { prisma } from '../config/prisma';
 import { EnterpriseRequestStatus } from '@prisma/client';
 import { stripe } from '../config/stripe';
-
-// Проста перевірка на адміністратора
-const isUserAdmin = (email: string): boolean => {
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@optidrive.app';
-  return email === adminEmail || email === 'mikjarkov@gmail.com' || email.endsWith('@optidrive.app');
-};
+import { isAdminEmail } from '../utils/admin';
 
 /**
  * GET /api/internal/admin/enterprise-requests
@@ -21,7 +16,7 @@ export const getEnterpriseRequests = async (req: AuthRequest, res: Response): Pr
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -71,7 +66,7 @@ export const approveEnterpriseRequest = async (req: AuthRequest, res: Response):
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -352,7 +347,7 @@ export const rejectEnterpriseRequest = async (req: AuthRequest, res: Response): 
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -403,7 +398,7 @@ export const getAdminIncidents = async (req: AuthRequest, res: Response): Promis
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -433,7 +428,7 @@ export const createIncident = async (req: AuthRequest, res: Response): Promise<v
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -475,7 +470,7 @@ export const updateIncident = async (req: AuthRequest, res: Response): Promise<v
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -523,7 +518,7 @@ export const deleteIncident = async (req: AuthRequest, res: Response): Promise<v
       select: { email: true },
     });
 
-    if (!user || !isUserAdmin(user.email)) {
+    if (!user || !isAdminEmail(user.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -555,7 +550,7 @@ export const getWorkspacesAndUsers = async (req: AuthRequest, res: Response): Pr
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -630,7 +625,7 @@ export const updateWorkspaceBonus = async (req: AuthRequest, res: Response): Pro
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -685,7 +680,7 @@ export const toggleWorkspaceBan = async (req: AuthRequest, res: Response): Promi
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -732,7 +727,7 @@ export const toggleUserBan = async (req: AuthRequest, res: Response): Promise<vo
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -779,7 +774,7 @@ export const purgeCdnCache = async (req: AuthRequest, res: Response): Promise<vo
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }
@@ -825,7 +820,7 @@ export const getTrafficAnalytics = async (req: AuthRequest, res: Response): Prom
       select: { email: true },
     });
 
-    if (!requester || !isUserAdmin(requester.email)) {
+    if (!requester || !isAdminEmail(requester.email)) {
       res.status(403).json({ error: 'Access denied: Admin only' });
       return;
     }

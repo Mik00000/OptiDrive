@@ -85,10 +85,9 @@ export const Sidebar = ({ className }: SidebarProps) => {
     }
   };
 
-  const isAdmin = user?.email === 'mikjarkov@gmail.com' || user?.email?.endsWith('@optidrive.app') || user?.email === 'admin@optidrive.app';
   
   const visibleMenu = [...menu];
-  if (user && isAdmin) {
+  if (user?.isAdmin) {
     // Додаємо Admin Panel перед Settings (індекс 9)
     visibleMenu.splice(9, 0, { text: 'Admin Panel', link: '/admin', icon: 'lucide:shield-check' });
   }

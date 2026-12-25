@@ -20,7 +20,7 @@ export default function DpaPage() {
     },
     {
       title: '4. Technical and Organizational Security Measures',
-      content: 'OptiDrive has implemented and will maintain the following security infrastructure:\n\n• Encryption in Transit: All API payloads and dashboard traffic are protected using TLS 1.3 encryption.\n• Encryption at Rest: Workspace BYOS bucket keys and configuration credentials are encrypted using AES-256 keys.\n• Network Isolation: Databases reside in secure virtual private clouds (VPCs) with restricted external access.\n• Access Audits: Every system administration action is logged inside secure audit databases.'
+      content: 'OptiDrive maintains the following measures:\n\n• Encryption in Transit: API and dashboard traffic is served over HTTPS.\n• Credentials: Passwords and API keys are stored as hashes.\n• Access Control: Workspace data is available only to its members, according to their role.\n• Activity Log: Changes to workspace files and settings are recorded.'
     },
     {
       title: '5. Sub-processors',

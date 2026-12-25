@@ -8,7 +8,7 @@ export default function TermsPage() {
   const sections = [
     {
       title: '1. Acceptance of Terms',
-      content: 'By creating an account, invoking our image delivery APIs, or integrating our Edge CDN SDKs, you agree to be contractually bound by these Terms of Service, all applicable laws, and regulations. If you do not accept these terms in their entirety, you must immediately cease all access and utilization of the OptiDrive platform.'
+      content: 'By creating an account, invoking our image delivery APIs, or embedding delivered images, you agree to be contractually bound by these Terms of Service, all applicable laws, and regulations. If you do not accept these terms in their entirety, you must immediately cease all access and utilization of the OptiDrive platform.'
     },
     {
       title: '2. Workspace Accounts and API Credentials',
@@ -20,7 +20,7 @@ export default function TermsPage() {
     },
     {
       title: '4. Acceptable Use and Content Policies',
-      content: 'You agree not to use OptiDrive to store, optimize, or distribute any media assets that:\n\n• Infringe on third-party intellectual property, trademarks, or copyrights.\n• Depict illegal acts, explicit graphic content, or materials violating minor safety regulations.\n• Contain malware, malicious scripts, virus exploits, or executables intended to damage user systems.\n• Interfere with, bypass quotas, or attempt to disrupt the performance of our global CDN infrastructure.\n\nWe reserve the right to audit file headers and immediately suspend or delete accounts violating these safety terms without notice.'
+      content: 'You agree not to use OptiDrive to store, optimize, or distribute any media assets that:\n\n• Infringe on third-party intellectual property, trademarks, or copyrights.\n• Depict illegal acts, explicit graphic content, or materials violating minor safety regulations.\n• Contain malware, malicious scripts, virus exploits, or executables intended to damage user systems.\n• Interfere with, bypass quotas, or attempt to disrupt the performance of the service.\n\nWe reserve the right to audit file headers and immediately suspend or delete accounts violating these safety terms without notice.'
     },
     {
       title: '5. Subscription Billing, Upgrades, and Quotas',
@@ -28,7 +28,7 @@ export default function TermsPage() {
     },
     {
       title: '6. Account Delinquency & Workspace Locking',
-      content: 'If subscription payments fail, a 7-day grace period is provided. After this period, delinquent workspaces will be locked. A locked workspace denies write operations (uploading and editing assets) and limits api delivery bandwidth, though master files are preserved. Failure to resolve billing within 30 days of locking may result in permanent workspace termination and file erasure.'
+      content: 'If subscription payments fail, a 3-day grace period is provided. After this period, delinquent workspaces will be locked. A locked workspace denies write operations (uploading and editing assets) and limits api delivery bandwidth, though master files are preserved. Failure to resolve billing within 30 days of locking may result in permanent workspace termination and file erasure.'
     },
     {
       title: '7. Disclaimer of Warranties & Liability limits',

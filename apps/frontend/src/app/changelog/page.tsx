@@ -13,7 +13,7 @@ export default function ChangelogPage() {
       description: 'We have updated our internal and public APIs to support secure, scoped tokens with fine-grained rate limits.',
       tags: ['API', 'Security', 'Features'],
       changes: [
-        'Implemented global rate limiting middleware: 100 requests/min for Free workspaces, 1000 requests/min for Pro workspaces.',
+        'Added rate limits to the public API: 100 requests per minute, and 15 per minute for compression.',
         'Added dynamic fallback for Custom Domains verification to allow direct edge deliveries.',
         'Upgraded dashboard core rendering: pre-compiled and bundled SVG assets locally to eliminate FCP network delays.',
         'Fixed historical session restoration bug (bfcache) which occasionally froze the dashboard in loading states.'
@@ -27,7 +27,7 @@ export default function ChangelogPage() {
       tags: ['Storage', 'Webhooks', 'Cloud'],
       changes: [
         'Added full custom S3 compatibility support to store master images in your own cloud accounts.',
-        'Built background workspace S3 migration engine: move media assets from OptiDrive default storage to custom S3 securely with zero downtime.',
+        'Built background workspace S3 migration engine: move media from the default storage to your own bucket.',
         'Introduced real-time webhooks integration: receive payloads upon successful image compression or optimization errors.',
         'Launched real-time bandwidth & storage alerts in the side panel for Pro workspaces.'
       ]
@@ -41,7 +41,7 @@ export default function ChangelogPage() {
       changes: [
         'Launched modern developer dashboard with active compression ratio statistics.',
         'Built real-time image compression engine supporting WebP, AVIF, JPEG, and PNG conversions.',
-        'Integrated OpenAPI-compliant API Explorer for test queries from the browser.',
+        'Published the API reference with request examples.',
         'Enabled automatic metadata stripping, size bounding, and format-auto-negotiation headers.'
       ]
     }

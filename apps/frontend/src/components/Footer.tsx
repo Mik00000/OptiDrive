@@ -18,7 +18,7 @@ export default function Footer() {
               <span className="font-headings font-bold text-base text-text-light">OptiDrive</span>
             </Link>
             <p className="text-sm text-text-muted leading-relaxed max-w-xs">
-              The modern platform for optimizing, compressing, and globally delivering media for developers and businesses.
+              Image storage, optimization and delivery with a REST API.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {SOCIAL_LINKS.map((social) => (
@@ -87,8 +87,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="text-xs text-text-muted">© 2026 OptiDrive, Inc. All rights reserved.</span>
-          <span className="text-xs text-text-muted">Made with ♥ for developers worldwide</span>
+          <span className="text-xs text-text-muted">© 2026 OptiDrive</span>
         </div>
       </div>
     </footer>

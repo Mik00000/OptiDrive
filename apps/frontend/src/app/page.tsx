@@ -23,21 +23,14 @@ export default function LandingPage() {
 
         {/* Ліва частина: Текст */}
         <div className="flex-1 flex flex-col gap-6 md:gap-7 z-10 text-center xl:text-left items-center xl:items-start">
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/25 rounded-full px-4 py-1.5 w-fit animate-fade-in">
-            <div className="size-1.5 rounded-full bg-accent animate-pulse"></div>
-            <span className="text-xs font-semibold text-accent">Over 10k images monthly</span>
-          </div>
-
           <h1 className="font-headings font-bold text-4xl sm:text-5xl md:text-[56px] leading-[1.1] text-text-light tracking-tight">
-            Lightning-fast
+            Image optimization
             <br />
-            <span className="text-accent bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple">media optimization</span>
-            <br />
-            and delivery
+            <span className="text-accent">and delivery API</span>
           </h1>
 
           <p className="text-base sm:text-lg text-text-muted leading-relaxed max-w-lg">
-            Upload, compress, and deliver images globally in milliseconds. Built for modern developers who need speed, flexibility, and simplicity.
+            Upload an image once, then resize, crop, convert and watermark it by changing the URL. Includes a media library, team roles and a REST API.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
@@ -56,7 +49,7 @@ export default function LandingPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-2 text-text-muted">
-            {['No credit card required', 'Free plan forever', 'Integration in minutes'].map((item, i) => (
+            {['No credit card required', '1 GB free storage', 'WebP and AVIF output'].map((item, i) => (
               <div key={i} className="flex items-center gap-1.5 text-xs">
                 <Icon icon="lucide:check" width={14} height={14} className="text-success" />
                 <span>{item}</span>
@@ -144,22 +137,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── СЕКЦІЯ ЛОГОТИПІВ ────────────────────────────────────────── */}
-      <section className="px-6 md:px-16 py-12 border-y border-border bg-sidebar/30 select-none">
-        <div className="max-w-7xl mx-auto w-full">
-          <p className="text-center text-xs font-semibold text-text-muted uppercase tracking-widest mb-8">
-            Optimizing media for modern development teams
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16 opacity-40">
-            {['Vercel', 'Netlify', 'Stripe', 'Linear', 'Planetscale', 'Railway'].map((co, i) => (
-              <div key={i} className="font-headings font-bold text-lg md:text-xl text-text-light tracking-tight hover:opacity-100 transition-opacity">
-                {co}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ─── СЕКЦІЯ МОЖЛИВОСТЕЙ (FEATURES) ──────────────────────────── */}
       <section id="features" className="px-6 md:px-16 py-20 md:py-24 max-w-7xl mx-auto w-full scroll-mt-20">
         <div className="text-center mb-16 flex flex-col gap-4 items-center">
@@ -173,40 +150,40 @@ export default function LandingPage() {
             and nothing you don&apos;t
           </h2>
           <p className="text-text-muted max-w-lg text-sm sm:text-base leading-relaxed">
-            A complete and reliable media pipeline for fast-moving development teams that need high performance.
+            Store originals, generate the variants you need and control who can access them.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <FeatureCard 
             icon="globe" 
-            title="Global CDN" 
-            description="Instant delivery of optimized images from 200+ edge locations worldwide. Guaranteed sub-50ms response times." 
+            title="Cached delivery" 
+            description="Optimized images are served through Cloudflare with long-lived cache headers, or from your own domain." 
           />
           <FeatureCard 
             icon="image" 
-            title="Smart Optimization" 
-            description="Automatic lossless compression, conversion to WebP/AVIF, and on-the-fly resizing based on the device." 
+            title="Image transformations" 
+            description="Convert to WebP or AVIF, resize, crop and watermark with URL parameters. Animated images are supported." 
           />
           <FeatureCard 
             icon="code-2" 
-            title="SDKs & Developer API" 
-            description="Flexible REST API with ready-to-use client libraries for Node, Python, Go, and more. Integrate in minutes." 
+            title="REST API" 
+            description="Upload and manage media over HTTP with API keys. Examples in JavaScript, cURL, Python and Go." 
           />
           <FeatureCard 
             icon="users" 
-            title="Team Workspace" 
-            description="Shared media libraries, role-based access control, and comprehensive audit logs for security." 
+            title="Team workspaces" 
+            description="Shared media libraries with custom roles, invitations and an audit log." 
           />
           <FeatureCard 
             icon="shield-check" 
-            title="Enterprise-grade Security" 
-            description="Data encryption, signed URLs for private access, and security tokens to protect your media assets." 
+            title="Access control" 
+            description="API keys are stored as hashes, sessions use HttpOnly cookies, and downloads use expiring signed URLs." 
           />
           <FeatureCard 
             icon="bar-chart-2" 
-            title="Detailed Analytics" 
-            description="Analyze request volume, bandwidth savings, and cache hit rates in real-time." 
+            title="Usage analytics" 
+            description="Follow requests, bandwidth and storage saved for each workspace." 
           />
         </div>
       </section>
@@ -221,18 +198,16 @@ export default function LandingPage() {
               <span className="text-xs font-semibold text-accent">Built for Developers</span>
             </div>
             <h2 className="font-headings font-bold text-3xl md:text-4xl text-text-light leading-tight">
-              Simple integration in minutes,
-              <br />
-              not days
+              One request to upload and compress
             </h2>
             <p className="text-text-muted leading-relaxed text-sm sm:text-base max-w-xl">
-              Transparent and predictable REST API that easily fits into any tech stack. Just upload an image and get a link to a fast CDN. No complex configurations.
+              Send a file and get back a link to the optimized version. No SDK to install: any HTTP client works.
             </p>
             <div className="flex flex-col gap-3.5 text-left w-full max-w-md">
               {[
-                'Full TypeScript SDK with typed responses',
-                'Webhook support for asynchronous processing tasks',
-                'OpenAPI specification — one-click import to Postman'
+                'Upload a file or pass an image URL',
+                'Signed webhooks for media events',
+                'Folders, tags and trash available over the API'
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 text-sm text-text-muted">
                   <Icon icon="lucide:check-circle" width={16} height={16} className="text-success mt-0.5 shrink-0" />
@@ -284,12 +259,6 @@ export default function LandingPage() {
               <div><span className="text-gray-500">{"// → { success: true, data: { cdnUrl: 'https://pub-...' } }"}</span></div>
             </div>
 
-            {/* Результат завантаження */}
-            <div className="mx-6 mb-6 flex items-center gap-3 bg-success/10 border border-success/20 rounded-lg px-4 py-3 select-none">
-              <Icon icon="lucide:check-circle" width={16} className="text-success" />
-              <span className="text-xs font-semibold text-success">Uploaded in 142 ms</span>
-              <span className="ml-auto text-xs text-text-muted font-mono">Compressed by 81%</span>
-            </div>
           </div>
         </div>
       </section>
@@ -305,7 +274,7 @@ export default function LandingPage() {
             Choose your optimization plan
           </h2>
           <p className="text-text-muted max-w-lg text-sm sm:text-base leading-relaxed">
-            Start for free and scale as your project grows. No hidden fees.
+            Start free and upgrade when you need more storage, bandwidth or team features.
           </p>
         </div>
 
@@ -334,10 +303,6 @@ export default function LandingPage() {
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
                   <span>7 days trash retention</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Standard CDN speed</span>
                 </li>
                 <li className="flex items-center gap-2.5 opacity-40 line-through">
                   <Icon icon="lucide:x" className="text-text-muted" width={16} />
@@ -388,10 +353,6 @@ export default function LandingPage() {
                   <Icon icon="lucide:check" className="text-accent" width={16} />
                   <span>1 Custom Domain & 5 Webhooks</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span>High speed CDN priority (10Gbps)</span>
-                </li>
               </ul>
             </div>
             <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full mt-8">
@@ -434,34 +395,15 @@ export default function LandingPage() {
                   <Icon icon="lucide:check" className="text-success" width={16} />
                   <span className="text-indigo-400 font-semibold">Bring your own S3 storage (BYOS)</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Premium CDN routing speed</span>
-                </li>
               </ul>
             </div>
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full mt-8">
+            <Link href="/contact" className="w-full mt-8">
               <Button variant="bordered" className="w-full py-3 px-4 rounded-xl text-xs font-semibold">
                 Contact Sales
               </Button>
             </Link>
           </div>
         </div>
-      </section>
-
-      {/* ─── СТАТИСТИЧНА СМУГА (STATS) ───────────────────────────────── */}
-      <section className="px-6 md:px-16 py-16 flex flex-col md:flex-row items-center justify-around border-y border-border bg-sidebar/10 gap-10 md:gap-4 max-w-screen mx-auto w-full select-none">
-        {[
-          { val: '10B+', label: 'Images Monthly' },
-          { val: '200+', label: 'Global CDN Edge Locations' },
-          { val: '99.99%', label: 'Guaranteed Uptime' },
-          { val: '< 50 ms', label: 'Server Response Time' },
-        ].map((stat, i) => (
-          <div key={i} className="flex flex-col items-center gap-1.5 text-center">
-            <span className="font-headings font-black text-3xl sm:text-4xl text-text-light">{stat.val}</span>
-            <span className="text-xs sm:text-sm text-text-muted font-medium">{stat.label}</span>
-          </div>
-        ))}
       </section>
 
       {/* ─── НИЖНІЙ CTA БЛОК ─────────────────────────────────────────── */}
@@ -476,7 +418,7 @@ export default function LandingPage() {
             <span className="text-accent bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple">media pipeline?</span>
           </h2>
           <p className="text-text-muted text-sm sm:text-lg">
-            Join thousands of developers and companies who trust OptiDrive for fast and reliable image delivery.
+            Create a workspace, upload an image and try the transformations on your own files.
           </p>
           <Link href={isAuthenticated ? "/dashboard" : "/register"} className="mt-2 w-full sm:w-auto">
             <Button variant="accent" className="flex w-full items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm sm:text-base shadow-lg shadow-accent/25">
@@ -485,7 +427,7 @@ export default function LandingPage() {
             </Button>
           </Link>
           <span className="text-[11px] text-text-muted font-medium">
-            No credit card required · Free plan includes 5 GB storage and 50 GB bandwidth
+            No credit card required · Free plan includes 1 GB storage and 10 GB bandwidth
           </span>
         </div>
       </section>

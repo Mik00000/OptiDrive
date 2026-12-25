@@ -16,16 +16,17 @@ export default function AdminLayout({
   const router = useRouter();
   const [checking, setChecking] = useState(true);
 
-  const isAdmin = user?.email === 'mikjarkov@gmail.com' || user?.email?.endsWith('@optidrive.app') || user?.email === 'admin@optidrive.app';
+  // Undefined until the server has answered; the API enforces access on its own.
+  const isAdmin = user?.isAdmin;
 
   useEffect(() => {
     if (!isLoading) {
       if (!isAuthenticated) {
         router.push('/login?returnTo=/admin');
-      } else if (!isAdmin) {
+      } else if (isAdmin === false) {
         // Redirect standard users back to main dashboard
         router.push('/dashboard');
-      } else {
+      } else if (isAdmin) {
         setChecking(false);
       }
     }

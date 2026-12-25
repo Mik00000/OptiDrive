@@ -2,6 +2,7 @@ import { Response } from 'express';
 import { prisma } from '../config/prisma';
 import { AuthRequest } from '../middlewares/auth.middleware';
 import { validateUserName } from '../utils/validation';
+import { isAdminEmail } from '../utils/admin';
 import { PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { s3Client, BUCKET_NAME } from '../config/s3';
 import { extname } from 'path';
@@ -118,7 +119,8 @@ export const getUserProfile = async (req: AuthRequest, res: Response): Promise<v
         name: user.name,
         email: user.email,
         avatarUrl: user.avatarUrl,
-        hasPassword: !!user.passwordHash
+        hasPassword: !!user.passwordHash,
+        isAdmin: isAdminEmail(user.email)
       }
     });
   } catch (error) {

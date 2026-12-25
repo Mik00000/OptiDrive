@@ -20,11 +20,11 @@ export default function PrivacyPage() {
     },
     {
       title: '4. Data Retention and Deletion Policy',
-      content: 'We adhere to strict data minimization guidelines:\n\n• Account Data: Maintained as long as your account remains active. Upon workspace deletion, account details are purged within 30 days.\n• Master Media Files: Retained until you trigger a deletion via our API or Dashboard. Once deleted, files are immediately scheduled for permanent erasure from physical cloud buckets within 24 hours.\n• Edge CDN Cache: Optimized copies cached at global edge locations expire based on your cache headers or can be purged instantly using the Cache Purge API.\n• Access Logs: Security and performance logs are rotated and deleted automatically after 90 days.'
+      content: 'We adhere to strict data minimization guidelines:\n\n• Account Data: Maintained as long as your account remains active. Upon workspace deletion, account details are purged within 30 days.\n• Master Media Files: Retained until you trigger a deletion via our API or Dashboard. Once deleted, files stay in the trash for the retention period of your plan (7, 30 or 90 days) and are then erased from storage.\n• CDN Cache: Optimized copies cached by the CDN expire based on their cache headers.\n• Access Logs: Security and performance logs are rotated and deleted automatically after 90 days.'
     },
     {
       title: '5. Security of Your Credentials & Data',
-      content: 'We implement industry-standard security protocols to protect your workspace settings and credentials. All traffic to our API gateways and control panels is encrypted using TLS (HTTPS). S3 storage credentials (access keys, secrets) for BYOS configurations are encrypted at rest using AES-256 algorithms. Developer API keys are stored in hashed formats to prevent unauthorized read access.'
+      content: 'All traffic to our API gateways and control panels is encrypted using TLS (HTTPS). S3 credentials for BYOS configurations are never returned to the browser after they are saved, except for the access key ID. Developer API keys are stored in hashed formats to prevent unauthorized read access.'
     },
     {
       title: '6. Sharing & Third-Party Processors',

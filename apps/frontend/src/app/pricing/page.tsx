@@ -1,25 +1,30 @@
 "use client";
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import LandingNav from '@/components/LandingNav';
 import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
+import { PLANS } from '@optidrive/shared';
 import { Button } from '@/components/Button';
+
+const { FREE, PRO, ENTERPRISE } = PLANS;
+
+const formatGb = (bytes: number) => `${formatCount(bytes / 1024 ** 3)} GB`;
+const formatMb = (bytes: number) => `${bytes / 1024 ** 2} MB`;
+const formatCount = (value: number) => value.toLocaleString('en-US');
 
 export default function PricingPage() {
   const { isAuthenticated } = useAuth();
-  const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'yearly'>('monthly');
 
   const faqs = [
     {
       q: 'What is considered bandwidth usage?',
-      a: 'Bandwidth is the total data transferred when users fetch your optimized media via our global Edge CDN. OptiDrive compresses images by up to 80%+, which significantly decreases your bandwidth consumption.'
+      a: 'Bandwidth is the total data transferred when visitors load your images. Smaller optimized files use less of it.'
     },
     {
       q: 'Can I connect my own S3 bucket?',
-      a: 'Yes! Custom S3 integration is available starting from the Pro plan. You can plug in AWS S3, Cloudflare R2, or any S3-compatible storage and keep full ownership of your master files.'
+      a: 'Yes, on the Enterprise plan. You can connect AWS S3, Cloudflare R2 or any S3-compatible storage, and existing files are moved for you.'
     },
     {
       q: 'How do Custom Domains work?',
@@ -27,19 +32,22 @@ export default function PricingPage() {
     },
     {
       q: 'What happens if I exceed my plan limits?',
-      a: 'We do not hard-block your images immediately if you go over your monthly limit. You will receive an email warning, and we will offer a smooth upgrade path. Enterprise plans support auto-scaling.'
+      a: 'You get an email alert as you approach a limit. Once it is reached, new uploads are paused until the next billing cycle or an upgrade.'
     }
   ];
 
   const pricingFeatures = [
-    { name: 'Monthly Optimizations', free: '500', pro: '50,000', enterprise: 'Unlimited' },
-    { name: 'Edge CDN Bandwidth', free: '10 GB', pro: '250 GB', enterprise: 'Custom' },
-    { name: 'SSD Cloud Storage', free: '1 GB', pro: '50 GB', enterprise: 'Custom' },
-    { name: 'Custom S3 Storage', free: false, pro: true, enterprise: true },
-    { name: 'Custom Delivery Domains', free: false, pro: 'Up to 3', enterprise: 'Unlimited' },
-    { name: 'Smart Cache Retention', free: '7 days', pro: '30 days', enterprise: 'Unlimited' },
-    { name: 'Webhooks & Watermarking', free: false, pro: true, enterprise: true },
-    { name: 'Support', free: 'Community', pro: 'Priority Email', enterprise: '24/7 SLA' },
+    { name: 'Monthly optimizations', free: formatCount(FREE.monthlyOptimizations), pro: formatCount(PRO.monthlyOptimizations), enterprise: `From ${formatCount(ENTERPRISE.monthlyOptimizations)}` },
+    { name: 'Monthly bandwidth', free: formatGb(FREE.bandwidthBytes), pro: formatGb(PRO.bandwidthBytes), enterprise: `From ${formatGb(ENTERPRISE.bandwidthBytes)}` },
+    { name: 'Storage', free: formatGb(FREE.storageBytes), pro: formatGb(PRO.storageBytes), enterprise: `From ${formatGb(ENTERPRISE.storageBytes)}` },
+    { name: 'Maximum file size', free: formatMb(FREE.maxFileSize), pro: formatMb(PRO.maxFileSize), enterprise: formatMb(ENTERPRISE.maxFileSize) },
+    { name: 'Team members', free: `${FREE.maxMembers}`, pro: `${PRO.maxMembers}`, enterprise: 'Unlimited' },
+    { name: 'API keys', free: `${FREE.maxApiKeys}`, pro: `${PRO.maxApiKeys}`, enterprise: `${ENTERPRISE.maxApiKeys}` },
+    { name: 'Custom delivery domains', free: false, pro: `${PRO.maxCustomDomains}`, enterprise: 'Unlimited' },
+    { name: 'Webhooks', free: false, pro: `${PRO.maxWebhooks}`, enterprise: 'Unlimited' },
+    { name: 'Watermarks', free: false, pro: 'Text', enterprise: 'Text and image' },
+    { name: 'Trash retention', free: '7 days', pro: '30 days', enterprise: '90 days' },
+    { name: 'Your own S3 bucket', free: false, pro: false, enterprise: true },
   ];
 
   return (
@@ -52,36 +60,16 @@ export default function PricingPage() {
         
         <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-6">
           <Icon icon="lucide:credit-card" width={12} height={12} className="text-accent" />
-          <span className="text-xs font-semibold text-accent">Transparent Pricing</span>
+          <span className="text-xs font-semibold text-accent">Pricing</span>
         </div>
 
         <h1 className="font-headings font-bold text-4xl md:text-5xl text-text-light leading-tight mb-4 max-w-2xl">
           Choose a plan that fits your growth
         </h1>
         <p className="text-text-muted max-w-lg text-sm sm:text-base leading-relaxed mb-8">
-          Optimize, store, and serve your media assets globally. Start free, upgrade as you scale.
+          Start free and upgrade when you need more storage, bandwidth or team features.
         </p>
 
-        {/* Monthly/Yearly Switch */}
-        <div className="flex items-center gap-3 bg-sidebar border border-border p-1 rounded-xl mb-12">
-          <button
-            onClick={() => setBillingPeriod('monthly')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-              billingPeriod === 'monthly' ? 'bg-accent text-white shadow-md' : 'text-text-muted hover:text-text-light'
-            }`}
-          >
-            Monthly billing
-          </button>
-          <button
-            onClick={() => setBillingPeriod('yearly')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-              billingPeriod === 'yearly' ? 'bg-accent text-white shadow-md' : 'text-text-muted hover:text-text-light'
-            }`}
-          >
-            <span>Yearly billing</span>
-            <span className="bg-success/20 text-success text-[10px] px-2 py-0.5 rounded-full font-bold">Save 20%</span>
-          </button>
-        </div>
       </section>
 
       {/* Pricing Cards */}
@@ -102,19 +90,15 @@ export default function PricingPage() {
               <ul className="flex flex-col gap-3 text-xs text-text-muted">
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>1 GB Storage & 10 GB Bandwidth</span>
+                  <span>{formatGb(FREE.storageBytes)} storage, {formatGb(FREE.bandwidthBytes)} bandwidth</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>500 Optimizations/mo</span>
+                  <span>{formatCount(FREE.monthlyOptimizations)} optimizations per month</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
                   <span>7 days trash retention</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Standard CDN speed</span>
                 </li>
                 <li className="flex items-center gap-2.5 opacity-40 line-through">
                   <Icon icon="lucide:x" className="text-text-muted" width={16} />
@@ -141,7 +125,7 @@ export default function PricingPage() {
               </div>
               <div className="flex items-baseline gap-1">
                 <span className="text-4xl font-extrabold text-text-light">
-                  {billingPeriod === 'monthly' ? '$29' : '$23'}
+                  $29
                 </span>
                 <span className="text-xs text-text-muted">/ month</span>
               </div>
@@ -149,11 +133,11 @@ export default function PricingPage() {
               <ul className="flex flex-col gap-3 text-xs text-text-muted">
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span className="text-text-light font-medium">50 GB Storage & 250 GB Bandwidth</span>
+                  <span className="text-text-light font-medium">{formatGb(PRO.storageBytes)} storage, {formatGb(PRO.bandwidthBytes)} bandwidth</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span className="text-text-light font-medium">50,000 Optimizations/mo</span>
+                  <span className="text-text-light font-medium">{formatCount(PRO.monthlyOptimizations)} optimizations per month</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
@@ -161,15 +145,15 @@ export default function PricingPage() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Custom S3 Bucket Support</span>
+                  <span>{PRO.maxMembers} team members</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Up to 3 Custom Domains</span>
+                  <span>{PRO.maxCustomDomains} custom domain</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Watermarks, Webhooks & APIs</span>
+                  <span>Text watermarks and {PRO.maxWebhooks} webhooks</span>
                 </li>
               </ul>
             </div>
@@ -195,15 +179,15 @@ export default function PricingPage() {
               <ul className="flex flex-col gap-3 text-xs text-text-muted">
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span className="text-text-light font-medium">Custom Storage & Bandwidth</span>
+                  <span className="text-text-light font-medium">From {formatGb(ENTERPRISE.storageBytes)} storage</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span className="text-text-light font-medium">Unlimited Optimizations</span>
+                  <span className="text-text-light font-medium">From {formatCount(ENTERPRISE.monthlyOptimizations)} optimizations per month</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Dedicated S3 cluster support</span>
+                  <span>Your own S3 bucket</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
@@ -211,11 +195,11 @@ export default function PricingPage() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Dedicated IP addresses & SLAs</span>
+                  <span>Text and image watermarks</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Priority 24/7 Slack support</span>
+                  <span>90 days trash retention</span>
                 </li>
               </ul>
             </div>

@@ -345,17 +345,9 @@ export const viewMediaFileOnTheFly = async (req: Request, res: Response): Promis
       }
     }).catch((err) => console.error('[Bandwidth] Failed to log dynamic optimization bandwidth:', err));
 
-    // 4. Затримка для безкоштовного тарифу (імітація нижчого пріоритету черги)
-    if (workspacePlan === 'FREE') {
-      await new Promise((resolve) => setTimeout(resolve, 200));
-    }
-
-    // 5. Відправка відповіді з заголовками кешування та пріоритету CDN
-    const priority = workspacePlan === 'PRO' || workspacePlan === 'ENTERPRISE' ? 'HIGH' : 'STANDARD';
+    // 4. Відправка відповіді з заголовками кешування
     res.setHeader('Content-Type', mimeType);
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    res.setHeader('X-CDN-Priority', priority);
-    res.setHeader('X-CDN-Edge-Speed', priority === 'HIGH' ? '10Gbps' : '1Gbps');
     res.send(outputBuffer);
   } catch (error) {
     console.error('viewMediaFileOnTheFly Error:', error);

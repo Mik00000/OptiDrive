@@ -19,8 +19,15 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: '--font-ibm-plex-mono',
 });
 export const metadata: Metadata = {
-  title: 'OptiDrive',
-  description: 'Drive smarter with AI-powered route optimization',
+  metadataBase: new URL('https://www.optidrive.app'),
+  title: 'OptiDrive | Image optimization and delivery API',
+  description: 'Upload an image once, then resize, crop, convert and watermark it by changing the URL. Media library, team roles and a REST API.',
+  openGraph: {
+    type: 'website',
+    siteName: 'OptiDrive',
+    title: 'OptiDrive | Image optimization and delivery API',
+    description: 'Upload an image once, then resize, crop, convert and watermark it by changing the URL.',
+  },
   icons: {
     icon: [
       { url: '/images/logo.svg', type: 'image/svg+xml' },
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uk">
+    <html lang="en">
       <body
         className={`${inter.className} ${ibmPlexMono.variable} bg-background`}
       >

@@ -14,6 +14,8 @@ import { useAuth } from '@/contexts/AuthContext';
 const MediaLibraryPage = () => {
   const { workspaces, user, login } = useAuth();
   const activeWorkspace = workspaces.find((w) => w.id === user?.workspaceId);
+  const hasMigrationFailed = activeWorkspace?.migrationStatus === 'FAILED' && !activeWorkspace.customS3Enabled && !!activeWorkspace.s3BucketName;
+  const needsMigration = activeWorkspace?.migrationStatus === 'MIGRATION_REQUIRED' || hasMigrationFailed;
   const isMigrating = activeWorkspace?.migrationStatus === 'MIGRATING' || activeWorkspace?.migrationStatus === 'REVERTING';
 
   const [isStartingMigration, setIsStartingMigration] = useState(false);
@@ -134,16 +136,18 @@ const MediaLibraryPage = () => {
         <div className="flex flex-col gap-6 p-8 pb-0">
           <QuotaAlerts />
 
-          {activeWorkspace?.migrationStatus === 'MIGRATION_REQUIRED' && (
+          {needsMigration && (
             <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex gap-3">
                 <div className="h-10 w-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
                   <Icon icon="lucide:arrow-right-left" className="text-amber-400" width={20} />
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <h4 className="text-sm font-semibold text-text-light">Custom Storage Activation Required</h4>
+                  <h4 className="text-sm font-semibold text-text-light">{hasMigrationFailed ? 'Migration Stopped' : 'Custom Storage Activation Required'}</h4>
                   <p className="text-xs text-text-muted leading-relaxed max-w-2xl">
-                    Your custom S3 storage is connected, but not active. You must migrate your existing files to activate custom S3. Currently, all new files are still uploaded to the default storage.
+                    {hasMigrationFailed
+                      ? 'Some files could not be copied, so nothing was switched or removed. Your files are still served from the default storage. Check the bucket and try again.'
+                      : 'Your custom S3 storage is connected, but not active. You must migrate your existing files to activate custom S3. Currently, all new files are still uploaded to the default storage.'}
                   </p>
                 </div>
               </div>
@@ -153,7 +157,7 @@ const MediaLibraryPage = () => {
                 onClick={handleStartMigration}
                 disabled={isStartingMigration}
               >
-                {isStartingMigration ? 'Starting...' : 'Migrate Now'}
+                {isStartingMigration ? 'Starting...' : hasMigrationFailed ? 'Try Again' : 'Migrate Now'}
               </Button>
             </div>
           )}
