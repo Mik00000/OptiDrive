@@ -20,7 +20,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isLoading, workspaces, user } = useAuth();
+  const { isAuthenticated, isLoading, sessionError, retrySession, workspaces, user } = useAuth();
   const activeWorkspace = workspaces.find(w => w.id === user?.workspaceId) || workspaces[0];
   const router = useRouter();
   const pathname = usePathname();
@@ -125,7 +125,7 @@ export default function DashboardLayout({
   const isLockedPage = activeWorkspace?.isLocked && pathname !== '/billing' && pathname !== '/settings/project';
 
   if (isLoading) {
-    return <PageLoader />;
+    return <PageLoader error={sessionError} onRetry={retrySession} />;
   }
 
   if (!isAuthenticated) {

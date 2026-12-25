@@ -5,13 +5,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
+import { PageLoader } from '@/components/PageLoader';
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading, sessionError, retrySession } = useAuth();
   const router = useRouter();
   const [checking, setChecking] = useState(true);
 
@@ -29,6 +30,10 @@ export default function AdminLayout({
       }
     }
   }, [isLoading, isAuthenticated, isAdmin, router]);
+
+  if (sessionError) {
+    return <PageLoader error onRetry={retrySession} />;
+  }
 
   if (isLoading || checking) {
     return (

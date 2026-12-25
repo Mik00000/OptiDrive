@@ -11,7 +11,7 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, sessionError, retrySession } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -22,7 +22,7 @@ export default function AuthLayout({
   }, [isLoading, isAuthenticated, router, pathname]);
 
   if (isLoading) {
-    return <PageLoader />;
+    return <PageLoader error={sessionError} onRetry={retrySession} />;
   }
 
   if (isAuthenticated && pathname !== '/invite') {

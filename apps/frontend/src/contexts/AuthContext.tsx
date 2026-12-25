@@ -37,11 +37,16 @@ interface Workspace {
   migrationProgress?: string | null;
 }
 
+// A cold start of the backend was measured at ~52s, so leave some headroom.
+const SESSION_TIMEOUT_MS = 90_000;
+
 interface AuthContextType {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  sessionError: boolean;
+  retrySession: () => void;
   workspaces: Workspace[];
   login: (token: string, user: User, skipRedirect?: boolean) => void;
   logout: () => void;
@@ -57,6 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [sessionError, setSessionError] = useState(false);
   const router = useRouter();
 
   const fetchWorkspaces = async () => {
@@ -70,49 +76,75 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Відновлення сесії з localStorage при першому рендері
-  useEffect(() => {
-    const restoreSession = async () => {
-      try {
-        const storedToken = localStorage.getItem('optidrive_token');
-        const storedUser = localStorage.getItem('optidrive_user');
+  // Not awaited by the loader: the cached user is enough to render.
+  const refreshProfile = async (sessionToken: string) => {
+    try {
+      const response = await apiClient.get<{ success: boolean; data: User }>('/api/internal/user/profile');
+      // The user may have logged out or switched accounts while this was in flight.
+      if (!response.success || localStorage.getItem('optidrive_token') !== sessionToken) return;
 
-        if (storedToken && storedUser) {
-          setToken(storedToken);
-          const parsedUser = JSON.parse(storedUser);
-          setUser(parsedUser);
-          
-          try {
-            const response = await apiClient.get<{ success: boolean; data: Workspace[] }>('/api/internal/workspace/list');
-            if (response.success) {
-              setWorkspaces(response.data);
-            }
-          } catch (e) {
-            console.error('Не вдалося завантажити воркспейси при старті:', e);
-          }
+      const cachedUser = JSON.parse(localStorage.getItem('optidrive_user') || '{}');
+      const updatedUser = { ...cachedUser, ...response.data };
+      setUser(updatedUser);
+      localStorage.setItem('optidrive_user', JSON.stringify(updatedUser));
+    } catch (error) {
+      console.error('Failed to refresh user profile upon startup:', error);
+    }
+  };
 
-          // Dynamic profile refresh to ensure name/avatar/etc is fresh
-          try {
-            const profileResponse = await apiClient.get<{ success: boolean; data: User }>('/api/internal/user/profile');
-            if (profileResponse.success) {
-              const updatedUser = { ...parsedUser, ...profileResponse.data };
-              setUser(updatedUser);
-              localStorage.setItem('optidrive_user', JSON.stringify(updatedUser));
-            }
-          } catch (profileErr) {
-            console.error('Failed to refresh user profile upon startup:', profileErr);
-          }
-        }
-      } catch (error) {
-        console.error('Помилка відновлення сесії:', error);
-        localStorage.removeItem('optidrive_token');
-        localStorage.removeItem('optidrive_user');
-      } finally {
-        setIsLoading(false);
+  const restoreSession = async () => {
+    const storedToken = localStorage.getItem('optidrive_token');
+    const storedUser = localStorage.getItem('optidrive_user');
+
+    if (!storedToken || !storedUser) {
+      setIsLoading(false);
+      // The backend host sleeps when idle, so start waking it before the visitor signs in.
+      fetch('/api/public/status').catch(() => {});
+      return;
+    }
+
+    try {
+      setUser(JSON.parse(storedUser));
+      setToken(storedToken);
+    } catch (error) {
+      console.error('Failed to restore session:', error);
+      localStorage.removeItem('optidrive_token');
+      localStorage.removeItem('optidrive_user');
+      setIsLoading(false);
+      return;
+    }
+
+    refreshProfile(storedToken);
+
+    try {
+      const response = await apiClient.get<{ success: boolean; data: Workspace[] }>('/api/internal/workspace/list', {
+        signal: AbortSignal.timeout(SESSION_TIMEOUT_MS),
+      });
+      if (response.success) {
+        setWorkspaces(response.data);
       }
-    };
+      setIsLoading(false);
+    } catch (error) {
+      console.error('Failed to load workspaces on startup:', error);
+      if (localStorage.getItem('optidrive_token')) {
+        setSessionError(true);
+        return;
+      }
+      // apiClient drops the token on 401 and redirects to /login by itself.
+      setToken(null);
+      setUser(null);
+      setIsLoading(false);
+    }
+  };
 
+  const retrySession = () => {
+    setSessionError(false);
     restoreSession();
+  };
+
+  useEffect(() => {
+    restoreSession();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restore once on mount
   }, []);
 
   // Handle Safari/Chrome bfcache back-navigation freezing
@@ -195,6 +227,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       token, 
       isAuthenticated: !!token, 
       isLoading, 
+      sessionError,
+      retrySession,
       workspaces, 
       login, 
       logout, 

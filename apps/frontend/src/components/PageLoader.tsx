@@ -1,5 +1,35 @@
+"use client";
 
-export function PageLoader() {
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/Button';
+
+const SLOW_HINT_DELAY_MS = 5000;
+
+interface PageLoaderProps {
+  error?: boolean;
+  onRetry?: () => void;
+}
+
+export function PageLoader({ error = false, onRetry }: PageLoaderProps) {
+  const [isSlow, setIsSlow] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsSlow(true), SLOW_HINT_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (error) {
+    return (
+      <div role="alert" className="flex min-h-screen items-center justify-center bg-background text-text-light fixed inset-0 z-50 p-4">
+        <div className="flex max-w-sm flex-col items-center gap-4 text-center">
+          <span className="text-base font-semibold tracking-wide font-headings">Couldn&apos;t reach the server</span>
+          <p className="text-sm text-text-muted">It may still be starting up. Please try again in a moment.</p>
+          <Button variant="accent" onClick={onRetry}>Try again</Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background text-text-light fixed inset-0 z-50">
       <div className="flex flex-col items-center gap-6">
@@ -18,6 +48,9 @@ export function PageLoader() {
             <div className="size-1.5 rounded-full bg-accent animate-ping" style={{ animationDelay: '150ms' }} />
             <div className="size-1.5 rounded-full bg-accent animate-ping" style={{ animationDelay: '300ms' }} />
           </div>
+          <p role="status" className="mt-2 min-h-10 max-w-xs px-4 text-center text-sm text-text-muted">
+            {isSlow && 'The server is waking up after a period of inactivity. This can take up to a minute.'}
+          </p>
         </div>
       </div>
     </div>
