@@ -4,6 +4,7 @@ export interface PlanLimits {
   storageBytes: number;
   bandwidthBytes: number;
   monthlyOptimizations: number;
+  /** The upload routes reject anything above 10 MB before the plan is checked. */
   maxFileSize: number;
   maxApiKeys: number;
   maxMembers: number;
@@ -31,7 +32,7 @@ export const PLANS: Record<PlanType, PlanLimits> = {
     storageBytes: 50 * GB,
     bandwidthBytes: 500 * GB,
     monthlyOptimizations: 10000,
-    maxFileSize: 20 * MB,
+    maxFileSize: 10 * MB,
     maxApiKeys: 10,
     maxMembers: 10,
     maxCustomRoles: 5,
@@ -42,7 +43,7 @@ export const PLANS: Record<PlanType, PlanLimits> = {
     storageBytes: 250 * GB,
     bandwidthBytes: 2000 * GB, // 2 TB
     monthlyOptimizations: 100000,
-    maxFileSize: 50 * MB,
+    maxFileSize: 10 * MB,
     maxApiKeys: 50,
     maxMembers: 999999, // practically unlimited
     maxCustomRoles: 999999,
