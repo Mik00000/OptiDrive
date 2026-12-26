@@ -2,9 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Input } from '@/components/Inputs';
-import { Button } from '@/components/Button';
-import { Icon } from '@iconify/react';
+import { AUTH_LINK, AuthHeading, AuthResult, Field, SubmitButton } from '@/features/auth/AuthForm';
 import { forgotPasswordApi } from '@/features/auth/api';
 
 export default function ForgotPasswordPage() {
@@ -39,81 +37,32 @@ export default function ForgotPasswordPage() {
 
   if (isSent) {
     return (
-      <div className="flex flex-col gap-6 text-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success/10 text-success">
-            <Icon icon="lucide:mail" width={24} height={24} />
-          </div>
-          <h1 className="text-xl font-semibold text-text-light">Check your email</h1>
-          <p className="text-xs text-text-muted px-4">
-            We sent a password reset link to <strong className="text-text-light">{email}</strong>
-          </p>
-        </div>
-
-        <Link href="/login" className="w-full">
-          <Button variant="accent" className="w-full justify-center">
-            Back to Sign In
-          </Button>
-        </Link>
-      </div>
+      <AuthResult title="Check your email" linkLabel="Back to log in">
+        If an account exists for <strong className="font-semibold break-all text-text-light">{email}</strong>, a link to reset the password is on its way.
+      </AuthResult>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-xl font-semibold text-text-light">Reset Password</h1>
-        <p className="text-xs text-text-muted font-normal">
-          Enter your email address and we will send you a link to reset your password.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {/* Email Address */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-text-light" htmlFor="email">
-            Email Address
-          </label>
-          <Input
-            id="email"
-            type="email"
-            variant="text"
-            placeholder="name@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={isLoading}
-            className={emailError ? 'border-error/50 focus:border-error' : ''}
-          />
-          {emailError && (
-            <span className="text-[11px] font-medium text-error mt-0.5">{emailError}</span>
-          )}
-        </div>
-
-        {/* Submit Button */}
-        <Button
-          type="submit"
-          variant="accent"
+    <div className="flex flex-col gap-8">
+      <AuthHeading title="Reset your password">Enter your email and we will send you a link.</AuthHeading>
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <Field
+          id="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           disabled={isLoading}
-          className="w-full justify-center mt-2"
-        >
-          {isLoading ? (
-            <>
-              <Icon icon="lucide:loader-2" className="animate-spin" width={18} height={18} />
-              <span>Sending...</span>
-            </>
-          ) : (
-            <span>Send Reset Link</span>
-          )}
-        </Button>
+          error={emailError}
+        />
+        <SubmitButton isLoading={isLoading} loadingLabel="Sending…">Send reset link</SubmitButton>
       </form>
 
-      {/* Footer */}
-      <div className="text-center text-xs text-text-muted mt-2">
-        Remember your password?{' '}
-        <Link href="/login" className="font-semibold text-accent hover:brightness-125 transition-all">
-          Sign in
-        </Link>
-      </div>
+      <p className="text-base">
+        Remember your password? <Link href="/login" className={AUTH_LINK}>Log in</Link>
+      </p>
     </div>
   );
 }

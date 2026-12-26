@@ -1,40 +1,24 @@
-import React from 'react';
-import { Button } from '@/components/Button';
 import { Icon } from '@iconify/react';
 
+const PROVIDERS = [
+  { name: 'Google', icon: 'mdi:google', href: '/api/internal/auth/google' },
+  { name: 'GitHub', icon: 'mdi:github', href: '/api/internal/auth/github' },
+];
+
 export function SocialLoginButtons() {
-  const handleGoogle = () => {
-    // Тут буде перенаправлення на Google OAuth (або відкриття popup)
-    window.location.href = '/api/internal/auth/google';
-  };
-
-  const handleGithub = () => {
-    // Тут буде перенаправлення на GitHub OAuth
-    window.location.href = '/api/internal/auth/github';
-  };
-
   return (
-    <div className="flex flex-col gap-4">
-      
-      {/* Виправлений розділювач */}
-      <div className="flex items-center w-full my-2">
-        <div className="flex-grow border-t border-border"></div>
-        <span className="px-3 text-xs uppercase text-text-muted whitespace-nowrap">
-          Or continue with
-        </span>
-        <div className="flex-grow border-t border-border"></div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <Button variant="bordered" onClick={handleGoogle} type="button" className="justify-center">
-          <Icon icon="mdi:google" width={18} height={18} />
-          <span>Google</span>
-        </Button>
-        <Button variant="bordered" onClick={handleGithub} type="button" className="justify-center">
-          <Icon icon="mdi:github" width={18} height={18} />
-          <span>GitHub</span>
-        </Button>
-      </div>
+    <div className="grid grid-cols-2 gap-3 border-t border-border pt-6">
+      {PROVIDERS.map((provider) => (
+        // A plain link: the address belongs to the API, so the client router must not handle it.
+        <a
+          key={provider.name}
+          href={provider.href}
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-[#6b6b6b] px-4 text-base font-semibold text-text-light transition-colors hover:border-text-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <Icon icon={provider.icon} width={20} height={20} aria-hidden="true" />
+          {provider.name}
+        </a>
+      ))}
     </div>
   );
 }

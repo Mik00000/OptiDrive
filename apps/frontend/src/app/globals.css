@@ -16,7 +16,33 @@
   --color-purple: #8b5cf6;     
 
   --background-image-chart-gradient: linear-gradient(90deg, var(--color-accent) 0%, #2c277f 100%);
+  --color-accent-strong: #4338ca;
+}
+
+/* Inlined because next/font defines these variables on body, not on :root. */
+@theme inline {
   --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-landing: var(--font-archivo), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-display--font-variation-settings: 'wdth' 112;
+  --animate-loader-slide: loader-slide 1.6s ease-in-out infinite;
+
+  @keyframes loader-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+}
+
+/* Shared components read these tokens, so they follow the page they are placed on.
+   The grays carry no tint: the photo and the indigo of the logo are the only color. */
+.theme-graphite {
+  color-scheme: dark;
+  --color-bg: #111111;
+  --color-sidebar: #111111;
+  --color-card: #1b1b1b;
+  --color-text-light: #f4f4f4;
+  --color-text-muted: #a8a8a8;
+  --color-border: #303030;
 }
 
 @layer base {

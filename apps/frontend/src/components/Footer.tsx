@@ -6,8 +6,8 @@ import { SOCIAL_LINKS } from '@optidrive/shared';
 
 export default function Footer() {
   return (
-    <footer className="bg-sidebar border-t border-border px-6 md:px-16 pt-14 pb-8 w-full mt-auto">
-      <div className="max-w-7xl mx-auto w-full">
+    <footer className="bg-sidebar border-t border-border pt-14 pb-8 w-full mt-auto">
+      <div className="max-w-7xl mx-auto w-full px-5 md:px-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 mb-14">
           {/* Company Info */}
           <div className="flex-[2] flex flex-col gap-4">

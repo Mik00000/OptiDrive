@@ -1,0 +1,369 @@
+{
+  "original": {
+    "width": 2400,
+    "height": 1600,
+    "bytes": 1819004
+  },
+  "variants": {
+    "w320-q50.avif": {
+      "width": 320,
+      "height": 213,
+      "bytes": 6544
+    },
+    "w320-q80.avif": {
+      "width": 320,
+      "height": 213,
+      "bytes": 16971
+    },
+    "w320-q50.webp": {
+      "width": 320,
+      "height": 213,
+      "bytes": 7066
+    },
+    "w320-q80.webp": {
+      "width": 320,
+      "height": 213,
+      "bytes": 11326
+    },
+    "w320-q50.jpeg": {
+      "width": 320,
+      "height": 213,
+      "bytes": 8173
+    },
+    "w320-q80.jpeg": {
+      "width": 320,
+      "height": 213,
+      "bytes": 14851
+    },
+    "w320-wm-q50.avif": {
+      "width": 320,
+      "height": 213,
+      "bytes": 6802
+    },
+    "w320-wm-q80.avif": {
+      "width": 320,
+      "height": 213,
+      "bytes": 17407
+    },
+    "w320-wm-q50.webp": {
+      "width": 320,
+      "height": 213,
+      "bytes": 7116
+    },
+    "w320-wm-q80.webp": {
+      "width": 320,
+      "height": 213,
+      "bytes": 11390
+    },
+    "w320-wm-q50.jpeg": {
+      "width": 320,
+      "height": 213,
+      "bytes": 8195
+    },
+    "w320-wm-q80.jpeg": {
+      "width": 320,
+      "height": 213,
+      "bytes": 14894
+    },
+    "w320-h600-q50.avif": {
+      "width": 320,
+      "height": 600,
+      "bytes": 14916
+    },
+    "w320-h600-q80.avif": {
+      "width": 320,
+      "height": 600,
+      "bytes": 43976
+    },
+    "w320-h600-q50.webp": {
+      "width": 320,
+      "height": 600,
+      "bytes": 18314
+    },
+    "w320-h600-q80.webp": {
+      "width": 320,
+      "height": 600,
+      "bytes": 29610
+    },
+    "w320-h600-q50.jpeg": {
+      "width": 320,
+      "height": 600,
+      "bytes": 22049
+    },
+    "w320-h600-q80.jpeg": {
+      "width": 320,
+      "height": 600,
+      "bytes": 39925
+    },
+    "w320-h600-wm-q50.avif": {
+      "width": 320,
+      "height": 600,
+      "bytes": 15216
+    },
+    "w320-h600-wm-q80.avif": {
+      "width": 320,
+      "height": 600,
+      "bytes": 44570
+    },
+    "w320-h600-wm-q50.webp": {
+      "width": 320,
+      "height": 600,
+      "bytes": 18432
+    },
+    "w320-h600-wm-q80.webp": {
+      "width": 320,
+      "height": 600,
+      "bytes": 30482
+    },
+    "w320-h600-wm-q50.jpeg": {
+      "width": 320,
+      "height": 600,
+      "bytes": 22176
+    },
+    "w320-h600-wm-q80.jpeg": {
+      "width": 320,
+      "height": 600,
+      "bytes": 40141
+    },
+    "w800-q50.avif": {
+      "width": 800,
+      "height": 533,
+      "bytes": 26775
+    },
+    "w800-q80.avif": {
+      "width": 800,
+      "height": 533,
+      "bytes": 77037
+    },
+    "w800-q50.webp": {
+      "width": 800,
+      "height": 533,
+      "bytes": 29296
+    },
+    "w800-q80.webp": {
+      "width": 800,
+      "height": 533,
+      "bytes": 49258
+    },
+    "w800-q50.jpeg": {
+      "width": 800,
+      "height": 533,
+      "bytes": 37408
+    },
+    "w800-q80.jpeg": {
+      "width": 800,
+      "height": 533,
+      "bytes": 69889
+    },
+    "w800-wm-q50.avif": {
+      "width": 800,
+      "height": 533,
+      "bytes": 27261
+    },
+    "w800-wm-q80.avif": {
+      "width": 800,
+      "height": 533,
+      "bytes": 77896
+    },
+    "w800-wm-q50.webp": {
+      "width": 800,
+      "height": 533,
+      "bytes": 29538
+    },
+    "w800-wm-q80.webp": {
+      "width": 800,
+      "height": 533,
+      "bytes": 49544
+    },
+    "w800-wm-q50.jpeg": {
+      "width": 800,
+      "height": 533,
+      "bytes": 37659
+    },
+    "w800-wm-q80.jpeg": {
+      "width": 800,
+      "height": 533,
+      "bytes": 70290
+    },
+    "w800-h600-q50.avif": {
+      "width": 800,
+      "height": 600,
+      "bytes": 31044
+    },
+    "w800-h600-q80.avif": {
+      "width": 800,
+      "height": 600,
+      "bytes": 91299
+    },
+    "w800-h600-q50.webp": {
+      "width": 800,
+      "height": 600,
+      "bytes": 34200
+    },
+    "w800-h600-q80.webp": {
+      "width": 800,
+      "height": 600,
+      "bytes": 57734
+    },
+    "w800-h600-q50.jpeg": {
+      "width": 800,
+      "height": 600,
+      "bytes": 43350
+    },
+    "w800-h600-q80.jpeg": {
+      "width": 800,
+      "height": 600,
+      "bytes": 81093
+    },
+    "w800-h600-wm-q50.avif": {
+      "width": 800,
+      "height": 600,
+      "bytes": 31527
+    },
+    "w800-h600-wm-q80.avif": {
+      "width": 800,
+      "height": 600,
+      "bytes": 92227
+    },
+    "w800-h600-wm-q50.webp": {
+      "width": 800,
+      "height": 600,
+      "bytes": 34488
+    },
+    "w800-h600-wm-q80.webp": {
+      "width": 800,
+      "height": 600,
+      "bytes": 58086
+    },
+    "w800-h600-wm-q50.jpeg": {
+      "width": 800,
+      "height": 600,
+      "bytes": 43566
+    },
+    "w800-h600-wm-q80.jpeg": {
+      "width": 800,
+      "height": 600,
+      "bytes": 81474
+    },
+    "w2400-q50.avif": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 169601
+    },
+    "w2400-q80.avif": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 818160
+    },
+    "w2400-q50.webp": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 171334
+    },
+    "w2400-q80.webp": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 436788
+    },
+    "w2400-q50.jpeg": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 255014
+    },
+    "w2400-q80.jpeg": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 561445
+    },
+    "w2400-wm-q50.avif": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 171283
+    },
+    "w2400-wm-q80.avif": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 818395
+    },
+    "w2400-wm-q50.webp": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 172050
+    },
+    "w2400-wm-q80.webp": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 436444
+    },
+    "w2400-wm-q50.jpeg": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 256393
+    },
+    "w2400-wm-q80.jpeg": {
+      "width": 2400,
+      "height": 1600,
+      "bytes": 563002
+    },
+    "w2400-h600-q50.avif": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 82665
+    },
+    "w2400-h600-q80.avif": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 350786
+    },
+    "w2400-h600-q50.webp": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 86134
+    },
+    "w2400-h600-q80.webp": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 199052
+    },
+    "w2400-h600-q50.jpeg": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 119654
+    },
+    "w2400-h600-q80.jpeg": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 243830
+    },
+    "w2400-h600-wm-q50.avif": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 82970
+    },
+    "w2400-h600-wm-q80.avif": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 351200
+    },
+    "w2400-h600-wm-q50.webp": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 90894
+    },
+    "w2400-h600-wm-q80.webp": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 199056
+    },
+    "w2400-h600-wm-q50.jpeg": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 120947
+    },
+    "w2400-h600-wm-q80.jpeg": {
+      "width": 2400,
+      "height": 600,
+      "bytes": 245501
+    }
+  }
+}

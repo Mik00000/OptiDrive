@@ -1,438 +1,141 @@
 "use client";
 
 import Link from 'next/link';
-import { Icon } from '@iconify/react';
+import { PLANS } from '@optidrive/shared';
 import LandingNav from '@/components/LandingNav';
-import FeatureCard from '@/components/FeatureCard';
-import { useAuth } from '@/contexts/AuthContext';
 import Footer from '@/components/Footer';
-import { Button } from '@/components/Button';
+import { useAuth } from '@/contexts/AuthContext';
+import { UrlPlayground } from '@/features/landing/UrlPlayground';
+import { SAMPLE } from '@/features/landing/sample';
+import { formatCount, formatGb } from '@/lib/plan-format';
+import { CONTAINER, HEADING, PRIMARY_LINK, TEXT_LINK } from '@/lib/public-styles';
+
+const FEATURES = [
+  { name: 'Media library', text: 'Folders, tags, search and an editor for cropping and placing watermarks. Deleted files can be restored from the trash.' },
+  { name: 'Roles and invitations', text: 'Invite people to a workspace and decide what each role may do. An activity log records who changed what.' },
+  { name: 'Share links', text: 'Send a file or a folder with a link that can expire.' },
+  { name: 'Webhooks', text: 'Get a signed request when media changes, and see every delivery attempt.' },
+  { name: 'Your domain, your bucket', text: 'Serve images from your own subdomain, or keep the files in your own S3-compatible storage.' },
+  { name: 'Usage', text: 'Follow storage, bandwidth and optimizations, with an email before you reach a limit.' },
+];
+
+const PLAN_ROWS = [
+  { name: 'Free', price: '$0', limits: PLANS.FREE, extra: 'For trying it on a real project' },
+  { name: 'Pro', price: '$29 per month', limits: PLANS.PRO, extra: 'Adds webhooks, a custom domain and text watermarks' },
+  { name: 'Enterprise', price: 'Custom', limits: PLANS.ENTERPRISE, extra: 'Adds your own bucket and image watermarks', isCustom: true },
+];
+
+const REQUEST = `curl https://api.optidrive.app/api/v1/compress \\
+  -H "Authorization: Bearer $OPTIDRIVE_KEY" \\
+  -F "image=@bridge.jpg" \\
+  -F "format=webp"`;
+
+const RESPONSE = `{
+  "success": true,
+  "data": {
+    "originalSize": ${SAMPLE.original.bytes},
+    "optimizedSize": ${SAMPLE.variants['w2400-q80.webp'].bytes},
+    "format": "webp",
+    "cdnUrl": "https://api.optidrive.app/api/v1/media/…"
+  }
+}`;
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
+  const accountHref = isAuthenticated ? '/dashboard' : '/register';
+  const accountLabel = isAuthenticated ? 'Open dashboard' : 'Create free account';
 
   return (
-    <div className="flex flex-col bg-bg text-text-light font-sans w-full min-h-screen overflow-x-hidden selection:bg-accent selection:text-white">
-      {/* ─── НАВІГАЦІЯ ──────────────────────────────────────────────── */}
+    <div className="theme-graphite flex min-h-screen w-full flex-col bg-bg font-landing text-text-muted">
       <LandingNav />
 
-      {/* ─── HERO СЕКЦІЯ ────────────────────────────────────────────── */}
-      <section className="relative px-6 md:px-16 pt-20 md:pt-28 pb-20 md:pb-24 flex flex-col xl:flex-row items-center gap-12 xl:gap-16 max-w-7xl mx-auto w-full">
-        {/* М'яке радіальне світіння за Hero */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] xl:w-[900px] h-[300px] sm:h-[500px] rounded-full bg-accent/10 opacity-60 blur-3xl pointer-events-none" />
-
-        {/* Ліва частина: Текст */}
-        <div className="flex-1 flex flex-col gap-6 md:gap-7 z-10 text-center xl:text-left items-center xl:items-start">
-          <h1 className="font-headings font-bold text-4xl sm:text-5xl md:text-[56px] leading-[1.1] text-text-light tracking-tight">
-            Image optimization
-            <br />
-            <span className="text-accent">and delivery API</span>
+      <main>
+        <section className={`${CONTAINER} pt-10 md:pt-14`}>
+          <h1 className="font-display tracking-[-0.02em] text-[2.5rem] leading-[1.04] font-semibold text-balance text-text-light sm:text-5xl xl:text-[3.5rem]">
+            Change the URL, get a different image
           </h1>
-
-          <p className="text-base sm:text-lg text-text-muted leading-relaxed max-w-lg">
-            Upload an image once, then resize, crop, convert and watermark it by changing the URL. Includes a media library, team roles and a REST API.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full sm:w-auto">
-              <Button variant="accent" className="w-full sm:w-auto px-7 py-3.5 rounded-xl shadow-lg shadow-accent/20">
-                <span>{isAuthenticated ? 'Dashboard' : 'Start for Free'}</span>
-                <Icon icon="lucide:arrow-right" width={16} height={16} />
-              </Button>
-            </Link>
-            <Link href="/api-docs" className="w-full sm:w-auto">
-              <Button variant="bordered" className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sidebar hover:bg-slate-800/50 hover:border-text-muted">
-                <Icon icon="lucide:book" width={16} height={16} className="text-text-muted" />
-                <span>Documentation</span>
-              </Button>
-            </Link>
+          <div className="mt-5 mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <p className="max-w-[52ch] text-lg leading-relaxed">
+              Upload a photo to OptiDrive once. Every size, crop and format your site needs is a parameter away.
+            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-2">
+              <Link href={accountHref} className={PRIMARY_LINK}>{accountLabel}</Link>
+              <Link href="/api-docs" className={TEXT_LINK}>Read the API docs</Link>
+            </div>
           </div>
+          <UrlPlayground />
+          <p className="mt-4 text-sm">
+            These samples were rendered in advance with the settings the API uses. Watermarks need the Pro plan.{' '}
+            <a href="https://unsplash.com/photos/BpN4qo98j-Y" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-text-light">
+              Photo by Ramiro Checchi
+            </a>
+          </p>
+        </section>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-2 text-text-muted">
-            {['No credit card required', '1 GB free storage', 'WebP and AVIF output'].map((item, i) => (
-              <div key={i} className="flex items-center gap-1.5 text-xs">
-                <Icon icon="lucide:check" width={14} height={14} className="text-success" />
-                <span>{item}</span>
+        <section id="features" className={`${CONTAINER} grid scroll-mt-20 gap-10 py-24 md:py-36 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
+          <h2 className={`${HEADING} lg:sticky lg:top-28 lg:self-start`}>A shared library around every image</h2>
+          <dl className="flex flex-col">
+            {FEATURES.map((feature) => (
+              <div key={feature.name} className="grid gap-1 border-t border-border py-6 last:border-b sm:grid-cols-[13rem_1fr] sm:gap-8">
+                <dt className="text-lg font-semibold text-text-light">{feature.name}</dt>
+                <dd className="max-w-[58ch] text-base leading-relaxed">{feature.text}</dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
+        </section>
 
-        {/* Права частина: Мокап дашборду */}
-        <div className="flex-1 z-10 w-full max-w-2xl xl:max-w-none">
-          {/* Світіння під карткою */}
-          <div className="relative bg-sidebar border border-border rounded-2xl overflow-hidden shadow-2xl shadow-black/40 group hover:border-accent/30 transition-colors duration-300">
-            {/* Верхня панель мокапу */}
-            <div className="bg-[#0a1020] px-5 py-3.5 flex items-center gap-3 border-b border-border">
-              <div className="flex gap-1.5">
-                <div className="size-3 rounded-full bg-error opacity-70"></div>
-                <div className="size-3 rounded-full bg-yellow-500 opacity-70"></div>
-                <div className="size-3 rounded-full bg-success opacity-70"></div>
-              </div>
-              <div className="flex-1 mx-4 bg-[#111827] border border-border rounded-md px-3 py-1 text-xs text-text-muted text-center select-none font-mono">
-                optidrive.app/media
-              </div>
-            </div>
-
-            {/* Вміст мокапу */}
-            <div className="flex min-h-[300px]">
-              {/* Міні-сайдбар */}
-              <div className="w-14 bg-[#0a1020] border-r border-border flex flex-col items-center py-4 gap-5 select-none shrink-0">
-                <div className="size-7 bg-accent rounded-md flex items-center justify-center shadow-md shadow-accent/20">
-                  <Icon icon="lucide:zap" width={14} height={14} className="text-white" />
-                </div>
-                {['layout-dashboard', 'image', 'key', 'book', 'settings'].map((ic, i) => (
-                  <div key={i} className={`size-8 rounded-lg flex items-center justify-center transition-colors ${i === 1 ? 'bg-accent/20 text-accent' : 'text-text-muted'}`}>
-                    <Icon icon={`lucide:${ic}`} width={16} />
-                  </div>
-                ))}
-              </div>
-
-              {/* Зона контенту */}
-              <div className="flex-1 p-5 flex flex-col gap-4 overflow-hidden">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <span className="text-sm font-semibold text-text-light">Media Library</span>
-                  <div className="flex items-center gap-1.5 text-xs bg-accent text-white px-3 py-1.5 rounded-lg shadow-sm">
-                    <Icon icon="lucide:upload" width={12} height={12} />
-                    <span>Upload</span>
-                  </div>
-                </div>
-
-                {/* Таблиця файлів */}
-                <div className="bg-bg rounded-xl border border-border overflow-x-auto">
-                  <div className="min-w-[460px]">
-                    <div className="flex items-center px-4 py-2.5 border-b border-border gap-3 bg-[#0f172a]/40 text-xs font-semibold text-text-muted">
-                      <div className="size-3 rounded bg-border"></div>
-                      <div className="flex-1">File Name</div>
-                      <div className="w-16">Format</div>
-                      <div className="w-16">Original</div>
-                      <div className="w-16">Optimized</div>
-                      <div className="w-16 text-right text-success">Savings</div>
-                    </div>
-                    {[
-                      ['hero-banner.png', 'WebP', '2.4 MB', '450 KB', '-81%'],
-                      ['product-shot.jpg', 'AVIF', '1.2 MB', '150 KB', '-87%'],
-                      ['logo-mark.png', 'PNG', '300 KB', '85 KB', '-71%'],
-                      ['bg-pattern.svg', 'SVG', '45 KB', '12 KB', '-73%'],
-                    ].map(([name, fmt, orig, opt, sav], ri) => (
-                      <div key={ri} className="flex items-center px-4 py-3 border-b border-border/40 gap-3 last:border-0 hover:bg-sidebar/30 transition-colors">
-                        <div className="size-3 rounded-sm border border-border"></div>
-                        <div className="flex items-center gap-2 flex-1 min-w-0">
-                          <div className="size-5 rounded bg-[#111827] border border-border flex items-center justify-center shrink-0">
-                            <Icon icon="lucide:image" width={10} className="text-text-muted" />
-                          </div>
-                          <span className="text-[11px] text-text-light font-medium truncate">{name}</span>
-                        </div>
-                        <span className="text-[10px] bg-slate-800 text-text-muted px-1.5 py-0.5 rounded font-mono w-16 text-center">{fmt}</span>
-                        <span className="text-[10px] text-text-muted w-16 font-mono">{orig}</span>
-                        <span className="text-[10px] text-text-light w-16 font-mono">{opt}</span>
-                        <span className="text-[10px] text-success font-semibold font-mono w-16 text-right">{sav}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── СЕКЦІЯ МОЖЛИВОСТЕЙ (FEATURES) ──────────────────────────── */}
-      <section id="features" className="px-6 md:px-16 py-20 md:py-24 max-w-7xl mx-auto w-full scroll-mt-20">
-        <div className="text-center mb-16 flex flex-col gap-4 items-center">
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
-            <Icon icon="lucide:sparkles" width={12} height={12} className="text-accent" />
-            <span className="text-xs font-semibold text-accent">Why OptiDrive?</span>
-          </div>
-          <h2 className="font-headings font-bold text-3xl md:text-4xl text-text-light leading-tight">
-            Everything you need for your media files,
-            <br />
-            and nothing you don&apos;t
-          </h2>
-          <p className="text-text-muted max-w-lg text-sm sm:text-base leading-relaxed">
-            Store originals, generate the variants you need and control who can access them.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <FeatureCard 
-            icon="globe" 
-            title="Cached delivery" 
-            description="Optimized images are served through Cloudflare with long-lived cache headers, or from your own domain." 
-          />
-          <FeatureCard 
-            icon="image" 
-            title="Image transformations" 
-            description="Convert to WebP or AVIF, resize, crop and watermark with URL parameters. Animated images are supported." 
-          />
-          <FeatureCard 
-            icon="code-2" 
-            title="REST API" 
-            description="Upload and manage media over HTTP with API keys. Examples in JavaScript, cURL, Python and Go." 
-          />
-          <FeatureCard 
-            icon="users" 
-            title="Team workspaces" 
-            description="Shared media libraries with custom roles, invitations and an audit log." 
-          />
-          <FeatureCard 
-            icon="shield-check" 
-            title="Access control" 
-            description="API keys are stored as hashes, sessions use HttpOnly cookies, and downloads use expiring signed URLs." 
-          />
-          <FeatureCard 
-            icon="bar-chart-2" 
-            title="Usage analytics" 
-            description="Follow requests, bandwidth and storage saved for each workspace." 
-          />
-        </div>
-      </section>
-
-      {/* ─── СЕКЦІЯ ДЛЯ РОЗРОБНИКІВ ─────────────────────────────────── */}
-      <section id="developer" className="px-6 md:px-16 py-20 md:py-24 bg-sidebar border-y border-border scroll-mt-20">
-        <div className="max-w-7xl mx-auto w-full flex flex-col xl:flex-row items-center gap-12 xl:gap-20">
-          {/* Ліва сторона: Текст */}
-          <div className="flex-1 flex flex-col gap-6 md:gap-7 items-center xl:items-start text-center xl:text-left">
-            <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 w-fit">
-              <Icon icon="lucide:terminal" width={12} height={12} className="text-accent" />
-              <span className="text-xs font-semibold text-accent">Built for Developers</span>
-            </div>
-            <h2 className="font-headings font-bold text-3xl md:text-4xl text-text-light leading-tight">
-              One request to upload and compress
-            </h2>
-            <p className="text-text-muted leading-relaxed text-sm sm:text-base max-w-xl">
-              Send a file and get back a link to the optimized version. No SDK to install: any HTTP client works.
-            </p>
-            <div className="flex flex-col gap-3.5 text-left w-full max-w-md">
-              {[
-                'Upload a file or pass an image URL',
-                'Signed webhooks for media events',
-                'Folders, tags and trash available over the API'
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3 text-sm text-text-muted">
-                  <Icon icon="lucide:check-circle" width={16} height={16} className="text-success mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-            <div className="pt-2">
-              <Link href="/api-docs">
-                <Button variant="bordered" className="flex items-center gap-2 px-5 py-3 rounded-xl">
-                  <Icon icon="lucide:book-open" width={15} className="text-text-muted" />
-                  <span>Explore API Reference</span>
-                  <Icon icon="lucide:arrow-right" width={14} className="text-text-muted" />
-                </Button>
+        <section id="developer" className="scroll-mt-20 border-y border-border py-20 md:py-28">
+          <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
+            <div className="flex flex-col items-start gap-5">
+              <h2 className={HEADING}>Upload with one request</h2>
+              <p className="max-w-[48ch] text-lg leading-relaxed">
+                Any HTTP client works, so there is no SDK to install. The reference has examples in JavaScript, cURL, Python and Go.
+              </p>
+              <Link href="/api-docs" className={TEXT_LINK}>
+                Read the API docs
               </Link>
             </div>
-          </div>
-
-          {/* Права сторона: Блок коду */}
-          <div className="flex-1 w-full max-w-2xl bg-black rounded-2xl overflow-hidden border border-gray-800 shadow-2xl">
-            {/* Заголовок редактора коду */}
-            <div className="flex items-center gap-3 px-5 py-3 border-b border-gray-800 bg-[#0a0a0f] select-none">
-              <div className="flex gap-1.5">
-                <div className="size-3 rounded-full bg-error opacity-70"></div>
-                <div className="size-3 rounded-full bg-yellow-500 opacity-70"></div>
-                <div className="size-3 rounded-full bg-success opacity-70"></div>
-              </div>
-              <div className="flex gap-3 ml-4">
-                <span className="text-xs text-gray-400 bg-gray-900 border border-gray-700 rounded px-2 py-1 font-mono">upload.ts</span>
-                <span className="text-xs text-gray-600 px-2 py-1 font-mono">result.json</span>
-              </div>
+            <div className="min-w-0 divide-y divide-border font-mono text-sm leading-7 md:text-[15px]">
+              <pre tabIndex={0} aria-label="Example request" className="overflow-x-auto pb-6 text-white"><code>{REQUEST}</code></pre>
+              <pre tabIndex={0} aria-label="Example response" className="overflow-x-auto pt-6"><code>{RESPONSE}</code></pre>
             </div>
-            
-            {/* Тіло коду */}
-            <div className="p-6 flex flex-col gap-1 text-xs md:text-[13px] font-mono leading-6 overflow-x-auto text-left select-none">
-              <div><span className="text-blue-400">const</span><span className="text-gray-300"> formData </span><span className="text-blue-300">=</span><span className="text-blue-400"> new</span><span className="text-yellow-300"> FormData</span><span className="text-gray-300">();</span></div>
-              <div><span className="text-gray-300">formData.</span><span className="text-yellow-300">append</span><span className="text-gray-300">{"("}</span><span className="text-green-400">{"'image'"}</span><span className="text-gray-300">, file);</span></div>
-              <div className="h-1"></div>
-              <div><span className="text-blue-400">const</span><span className="text-gray-300"> res </span><span className="text-blue-300">=</span><span className="text-purple-400"> await</span><span className="text-yellow-300"> fetch</span><span className="text-gray-300">{"("}</span><span className="text-green-400">{"'https://api.optidrive.app/api/v1/compress'"}</span><span className="text-gray-300">, {"{"}</span></div>
-              <div><span className="text-gray-300">{"  "}</span><span className="text-sky-300">method</span><span className="text-gray-300">: </span><span className="text-green-400">{"'POST'"}</span><span className="text-gray-300">,</span></div>
-              <div><span className="text-gray-300">{"  "}</span><span className="text-sky-300">headers</span><span className="text-gray-300">: {"{"}</span></div>
-              <div><span className="text-gray-300">{"    "}</span><span className="text-green-400">{"'Authorization'"}</span><span className="text-gray-300">: </span><span className="text-green-400">{"`Bearer ${API_KEY}`"}</span></div>
-              <div><span className="text-gray-300">{"  },"}</span></div>
-              <div><span className="text-gray-300">{"  "}</span><span className="text-sky-300">body</span><span className="text-gray-300">: formData</span></div>
-              <div><span className="text-gray-300">{"});"}</span></div>
-              <div className="h-1"></div>
-              <div><span className="text-blue-400">const</span><span className="text-gray-300"> result </span><span className="text-blue-300">=</span><span className="text-purple-400"> await</span><span className="text-gray-300"> res.</span><span className="text-yellow-300">json</span><span className="text-gray-300">();</span></div>
-              <div className="h-2"></div>
-              <div><span className="text-gray-500">{"// → { success: true, data: { cdnUrl: 'https://pub-...' } }"}</span></div>
-            </div>
-
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── СЕКЦІЯ ТАРИФІВ (PRICING) ───────────────────────────────── */}
-      <section id="pricing" className="px-6 md:px-16 py-20 md:py-24 max-w-7xl mx-auto w-full scroll-mt-20">
-        <div className="text-center mb-16 flex flex-col gap-4 items-center">
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
-            <Icon icon="lucide:credit-card" width={12} height={12} className="text-accent" />
-            <span className="text-xs font-semibold text-accent">Simple Pricing</span>
+        <section id="pricing" className={`${CONTAINER} scroll-mt-20 py-24 md:py-36`}>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <h2 className={HEADING}>Start free, pay for more room</h2>
+            <Link href="/pricing" className={TEXT_LINK}>Compare all limits</Link>
           </div>
-          <h2 className="font-headings font-bold text-3xl md:text-4xl text-text-light leading-tight">
-            Choose your optimization plan
-          </h2>
-          <p className="text-text-muted max-w-lg text-sm sm:text-base leading-relaxed">
-            Start free and upgrade when you need more storage, bandwidth or team features.
-          </p>
-        </div>
+          <div className="border-t border-text-light">
+            {PLAN_ROWS.map(({ name, price, limits, extra, isCustom }) => {
+              const prefix = isCustom ? 'From ' : '';
+              return (
+                <div key={name} className="grid gap-x-8 gap-y-3 border-b border-border py-7 md:grid-cols-[1.1fr_1.5fr_2fr] md:items-baseline">
+                  <h3 className="font-display tracking-[-0.02em] text-2xl font-semibold text-text-light">{name}</h3>
+                  <p className="text-xl font-semibold text-text-light">{price}</p>
+                  <div className="text-base leading-relaxed tabular-nums">
+                    <p className="text-text-light">
+                      {prefix}{formatGb(limits.storageBytes)} storage, {formatGb(limits.bandwidthBytes)} bandwidth and {formatCount(limits.monthlyOptimizations)} optimizations a month
+                    </p>
+                    <p>{extra}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
-          {/* Free Plan */}
-          <div className="bg-sidebar border border-border rounded-2xl p-8 flex flex-col justify-between hover:border-text-muted transition-colors duration-300">
-            <div className="flex flex-col gap-5">
-              <div>
-                <h3 className="text-lg font-bold text-text-light">Free</h3>
-                <p className="text-xs text-text-muted mt-1">For personal projects and testing</p>
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-text-light">$0</span>
-                <span className="text-xs text-text-muted">/ forever</span>
-              </div>
-              <div className="my-2 border-t border-border" />
-              <ul className="flex flex-col gap-3 text-xs text-text-muted">
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>1 GB Storage & 10 GB Bandwidth</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>500 Optimizations/mo</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>7 days trash retention</span>
-                </li>
-                <li className="flex items-center gap-2.5 opacity-40 line-through">
-                  <Icon icon="lucide:x" className="text-text-muted" width={16} />
-                  <span>Watermarks & Webhooks</span>
-                </li>
-              </ul>
-            </div>
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full mt-8">
-              <Button variant="bordered" className="w-full py-3 px-4 rounded-xl text-xs font-semibold">
-                Get Started
-              </Button>
+        <section className="border-t border-border">
+          <div className={`${CONTAINER} flex flex-col items-start gap-8 py-20 md:flex-row md:items-center md:justify-between md:py-24`}>
+            <h2 className="max-w-[18ch] font-display tracking-[-0.02em] text-4xl leading-[1.05] font-semibold text-balance text-text-light md:text-6xl">Try it with your own photo</h2>
+            <Link href={accountHref} className={PRIMARY_LINK}>
+              {accountLabel}
             </Link>
           </div>
+        </section>
+      </main>
 
-          {/* Pro Plan (Popular) */}
-          <div className="bg-sidebar border-2 border-accent rounded-2xl p-8 flex flex-col justify-between relative shadow-xl shadow-accent/5 hover:shadow-accent/10 transition-shadow">
-            <div className="absolute top-0 right-6 -translate-y-1/2 bg-accent text-white px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
-              Popular
-            </div>
-            <div className="flex flex-col gap-5">
-              <div>
-                <h3 className="text-lg font-bold text-text-light">Pro</h3>
-                <p className="text-xs text-text-muted mt-1">For startups and growing websites</p>
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-text-light">$29</span>
-                <span className="text-xs text-text-muted">/ month</span>
-              </div>
-              <div className="my-2 border-t border-border" />
-              <ul className="flex flex-col gap-3 text-xs text-text-muted">
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span className="text-text-light"><strong>50 GB</strong> Storage / 10K optims</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span className="text-text-light"><strong>500 GB</strong> Bandwidth/mo</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span className="text-text-light"><strong>30 days</strong> trash retention</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span>Text Watermarks only</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-accent" width={16} />
-                  <span>1 Custom Domain & 5 Webhooks</span>
-                </li>
-              </ul>
-            </div>
-            <Link href={isAuthenticated ? "/dashboard" : "/register"} className="w-full mt-8">
-              <Button variant="accent" className="w-full py-3 px-4 rounded-xl text-xs font-semibold shadow-md shadow-accent/20">
-                Try Pro
-              </Button>
-            </Link>
-          </div>
-
-          {/* Enterprise Plan */}
-          <div className="bg-sidebar border border-border rounded-2xl p-8 flex flex-col justify-between hover:border-text-muted transition-colors duration-300">
-            <div className="flex flex-col gap-5">
-              <div>
-                <h3 className="text-lg font-bold text-text-light">Enterprise</h3>
-                <p className="text-xs text-text-muted mt-1">For scale-ups and custom setups</p>
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-text-light">Custom</span>
-                <span className="text-xs text-text-muted">/ from $99/mo</span>
-              </div>
-              <div className="my-2 border-t border-border" />
-              <ul className="flex flex-col gap-3 text-xs text-text-muted">
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span><strong>250 GB+</strong> Storage (scalable)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span><strong>90 days</strong> trash retention</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Text & Image Watermarking</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span>Webhook retry queue (DLQ)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Icon icon="lucide:check" className="text-success" width={16} />
-                  <span className="text-indigo-400 font-semibold">Bring your own S3 storage (BYOS)</span>
-                </li>
-              </ul>
-            </div>
-            <Link href="/contact" className="w-full mt-8">
-              <Button variant="bordered" className="w-full py-3 px-4 rounded-xl text-xs font-semibold">
-                Contact Sales
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── НИЖНІЙ CTA БЛОК ─────────────────────────────────────────── */}
-      <section className="px-6 md:px-16 py-20 md:py-28 flex flex-col items-center justify-center text-center relative overflow-hidden max-w-screen mx-auto w-full">
-        <div className="absolute inset-0 bg-accent/[0.02] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[150px] sm:h-[300px] rounded-full bg-accent/5 opacity-50 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col items-center gap-6 md:gap-7 max-w-2xl">
-          <h2 className="font-headings font-bold text-3xl sm:text-4xl md:text-5xl text-text-light leading-tight">
-            Ready to optimize your
-            <br />
-            <span className="text-accent bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple">media pipeline?</span>
-          </h2>
-          <p className="text-text-muted text-sm sm:text-lg">
-            Create a workspace, upload an image and try the transformations on your own files.
-          </p>
-          <Link href={isAuthenticated ? "/dashboard" : "/register"} className="mt-2 w-full sm:w-auto">
-            <Button variant="accent" className="flex w-full items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm sm:text-base shadow-lg shadow-accent/25">
-              <span>Create a Free Account</span>
-              <Icon icon="lucide:arrow-right" width={18} height={18} />
-            </Button>
-          </Link>
-          <span className="text-[11px] text-text-muted font-medium">
-            No credit card required · Free plan includes 1 GB storage and 10 GB bandwidth
-          </span>
-        </div>
-      </section>
-
-      {/* ─── ФУТЕР (FOOTER) ─────────────────────────────────────────── */}
       <Footer />
     </div>
   );

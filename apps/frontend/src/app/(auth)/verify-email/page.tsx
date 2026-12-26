@@ -3,11 +3,9 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { AUTH_LINK, AuthHeading, Field, FormMessage, SubmitButton } from '@/features/auth/AuthForm';
 import { useAuth } from '@/contexts/AuthContext';
 import { verifyEmailApi, resendVerificationEmailApi } from '@/features/auth/api';
-import { Input } from '@/components/Inputs';
-import { Button } from '@/components/Button';
-import { Icon } from '@iconify/react';
 
 function VerifyEmailForm() {
   const searchParams = useSearchParams();
@@ -75,80 +73,37 @@ function VerifyEmailForm() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-xl font-semibold text-text-light">Verify your email</h1>
-        <p className="text-xs text-text-muted">
-          We sent a 6-digit code to <span className="font-medium text-text-light">{email || 'your address'}</span>. Please enter it below.
-        </p>
-      </div>
-
-      {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-error/20 bg-error/10 p-3.5 text-sm text-error">
-          <Icon icon="lucide:alert-circle" className="shrink-0" width={18} height={18} />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {success && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-success/20 bg-success/10 p-3.5 text-sm text-success">
-          <Icon icon="lucide:check-circle" className="shrink-0" width={18} height={18} />
-          <span>{success}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-text-light" htmlFor="code">
-            Verification Code
-          </label>
-          <Input
-            id="code"
-            type="text"
-            variant="text"
-            placeholder="123456"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-            disabled={isLoading}
-            className="text-center tracking-widest text-lg"
-          />
-        </div>
-
-        <Button
-          type="submit"
-          variant="accent"
-          disabled={isLoading || code.length !== 6}
-          className="w-full justify-center mt-2"
-        >
-          {isLoading ? (
-            <>
-              <Icon icon="lucide:loader-2" className="animate-spin" width={18} height={18} />
-              <span>Verifying...</span>
-            </>
-          ) : (
-            <span>Verify</span>
-          )}
-        </Button>
+    <div className="flex flex-col gap-8">
+      <AuthHeading title="Check your email">
+        We sent a 6-digit code to <span className="font-semibold break-all text-text-light">{email || 'your address'}</span>.
+      </AuthHeading>
+      {error && <FormMessage tone="error">{error}</FormMessage>}
+      {success && <FormMessage tone="success">{success}</FormMessage>}
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <Field
+          id="code"
+          label="Code"
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          disabled={isLoading}
+          className="font-mono tracking-[0.3em]"
+        />
+        <SubmitButton isLoading={isLoading} loadingLabel="Checking…" disabled={code.length !== 6}>Confirm email</SubmitButton>
       </form>
 
-      <div className="flex flex-col items-center gap-2 mt-2">
-        <div className="text-center text-xs text-text-muted">
-          Didn&apos;t receive the code?{' '}
-          <button 
-            onClick={handleResend}
-            disabled={isResending || !email}
-            className="font-semibold text-accent hover:brightness-125 transition-all disabled:opacity-50"
-          >
-            {isResending ? 'Sending...' : 'Resend Code'}
+      <div className="flex flex-col gap-3 text-base">
+        <p>
+          No code?{' '}
+          <button type="button" onClick={handleResend} disabled={isResending || !email} className={`${AUTH_LINK} cursor-pointer disabled:cursor-default disabled:opacity-60`}>
+            {isResending ? 'Sending…' : 'Send a new one'}
           </button>
-        </div>
-        
-        <div className="text-center text-xs text-text-muted">
-          Wrong email address?{' '}
-          <Link href="/register" className="font-semibold text-accent hover:brightness-125 transition-all">
-            Change Email
-          </Link>
-        </div>
+        </p>
+        <p>
+          Wrong address? <Link href="/register" className={AUTH_LINK}>Change email</Link>
+        </p>
       </div>
     </div>
   );
@@ -156,7 +111,7 @@ function VerifyEmailForm() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={<div className="flex justify-center p-8"><Icon icon="lucide:loader-2" className="animate-spin text-accent" width={24} height={24} /></div>}>
+    <Suspense>
       <VerifyEmailForm />
     </Suspense>
   );

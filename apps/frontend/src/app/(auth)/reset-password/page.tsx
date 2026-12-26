@@ -2,10 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import { Input } from '@/components/Inputs';
-import { Button } from '@/components/Button';
-import { Icon } from '@iconify/react';
+import { AuthHeading, AuthResult, Field, FormMessage, SubmitButton } from '@/features/auth/AuthForm';
 import { resetPasswordApi } from '@/features/auth/api';
 
 function ResetPasswordForm() {
@@ -67,96 +64,37 @@ function ResetPasswordForm() {
 
   if (isSuccess) {
     return (
-      <div className="flex flex-col gap-6 text-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success/10 text-success">
-            <Icon icon="lucide:check" width={24} height={24} />
-          </div>
-          <h1 className="text-xl font-semibold text-text-light">Password Reset Successfully</h1>
-          <p className="text-xs text-text-muted px-4">
-            Your password has been successfully updated. You can now sign in with your new password.
-          </p>
-        </div>
-
-        <Link href="/login" className="w-full">
-          <Button variant="accent" className="w-full justify-center">
-            Go to Sign In
-          </Button>
-        </Link>
-      </div>
+      <AuthResult title="Your password was changed" linkLabel="Log in">
+        You can now log in with the new password.
+      </AuthResult>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-xl font-semibold text-text-light">Create New Password</h1>
-        <p className="text-xs text-text-muted font-normal">
-          Please enter your new password below.
-        </p>
-      </div>
-
-      {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-error/20 bg-error/10 p-3.5 text-sm text-error">
-          <Icon icon="lucide:alert-circle" className="shrink-0" width={18} height={18} />
-          <span>{error}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {/* New Password */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-text-light" htmlFor="password">
-            New Password
-          </label>
-          <Input
-            id="password"
-            type="password"
-            variant="password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={isLoading || !token}
-            className={passwordError ? 'border-error/50 focus:border-error' : ''}
-          />
-        </div>
-
-        {/* Confirm Password */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-text-light" htmlFor="passwordConfirm">
-            Confirm Password
-          </label>
-          <Input
-            id="passwordConfirm"
-            type="password"
-            variant="password"
-            placeholder="••••••••"
-            value={passwordConfirm}
-            onChange={(e) => setPasswordConfirm(e.target.value)}
-            disabled={isLoading || !token}
-            className={passwordError ? 'border-error/50 focus:border-error' : ''}
-          />
-          {passwordError && (
-            <span className="text-[11px] font-medium text-error mt-0.5">{passwordError}</span>
-          )}
-        </div>
-
-        {/* Submit Button */}
-        <Button
-          type="submit"
-          variant="accent"
+    <div className="flex flex-col gap-8">
+      <AuthHeading title="Choose a new password">Use at least 6 characters.</AuthHeading>
+      {error && <FormMessage tone="error">{error}</FormMessage>}
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <Field
+          id="password"
+          label="New password"
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading || !token}
-          className="w-full justify-center mt-2"
-        >
-          {isLoading ? (
-            <>
-              <Icon icon="lucide:loader-2" className="animate-spin" width={18} height={18} />
-              <span>Resetting...</span>
-            </>
-          ) : (
-            <span>Reset Password</span>
-          )}
-        </Button>
+          error={passwordError}
+        />
+        <Field
+          id="passwordConfirm"
+          label="Repeat the password"
+          type="password"
+          autoComplete="new-password"
+          value={passwordConfirm}
+          onChange={(e) => setPasswordConfirm(e.target.value)}
+          disabled={isLoading || !token}
+        />
+        <SubmitButton isLoading={isLoading} loadingLabel="Saving…" disabled={!token}>Save password</SubmitButton>
       </form>
     </div>
   );
@@ -164,7 +102,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="flex justify-center p-8"><Icon icon="lucide:loader-2" className="animate-spin text-accent" width={24} height={24} /></div>}>
+    <Suspense>
       <ResetPasswordForm />
     </Suspense>
   );

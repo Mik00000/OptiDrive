@@ -39,7 +39,7 @@ export const ApiCodePanel = ({ codeSnippets, jsonResponse }: ApiCodePanelProps) 
               onClick={() => setActiveTab(tab)}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 activeTab === tab
-                  ? 'bg-accent/20 text-accent'
+                  ? 'bg-accent/25 text-text-light'
                   : 'text-text-light/80 hover:text-text-light hover:bg-white/5'
               }`}
             >
@@ -55,14 +55,14 @@ export const ApiCodePanel = ({ codeSnippets, jsonResponse }: ApiCodePanelProps) 
               className="h-4 w-4"
             />
             <span className="hidden md:block">
-              {copied ? 'Copied!' : 'Copy Code'}
+              {copied ? 'Copied!' : 'Copy code'}
             </span>
           </div>
         </Button>
       </div>
 
       <div className="px-5 py-6 sm:px-8 xl:min-h-0 min-w-0 xl:flex-1 xl:overflow-y-auto flex flex-col gap-6">
-        <div className="bg-bg border-border relative flex-1 min-h-[250px] overflow-auto rounded-xl border p-4">
+        <div className="bg-bg border-border relative flex-1 min-h-[250px] overflow-auto rounded-md border p-4">
           <pre className="text-text-light font-mono text-sm leading-relaxed whitespace-pre">
             <code>{codeSnippets ? codeSnippets[activeTab] : 'Loading code snippets...'}</code>
           </pre>
@@ -71,9 +71,9 @@ export const ApiCodePanel = ({ codeSnippets, jsonResponse }: ApiCodePanelProps) 
         {jsonResponse && (
           <div>
             <h3 className="text-text-muted mb-3 text-sm font-medium">
-              Expected JSON Response
+              Example response
             </h3>
-            <div className="bg-bg border-border overflow-auto rounded-xl border p-4 max-h-[300px]">
+            <div className="bg-bg border-border overflow-auto rounded-md border p-4 max-h-[300px]">
               <pre className="text-text-light font-mono text-sm leading-relaxed whitespace-pre">
                 <code>{jsonResponse}</code>
               </pre>

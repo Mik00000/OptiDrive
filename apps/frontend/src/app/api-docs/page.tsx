@@ -100,7 +100,7 @@ export default function ApiDocsPage() {
                 return (
                   <code
                     key={index}
-                    className="bg-bg border-border text-accent rounded border px-1.5 py-0.5 font-mono text-xs"
+                    className="bg-bg border-border text-text-light rounded border px-1.5 py-0.5 font-mono text-xs"
                   >
                     {part}
                   </code>
@@ -122,16 +122,32 @@ export default function ApiDocsPage() {
   const renderContent = () => {
     return (
       <div className="flex w-full min-w-0 flex-col xl:min-h-0 xl:flex-1 xl:flex-row xl:overflow-hidden">
+        {/* On small screens the full list would push the documentation below the fold */}
+        <label className="text-text-light flex flex-col gap-2 px-6 pt-6 text-sm font-semibold sm:px-8 xl:hidden">
+          Topic
+          <select
+            value={activeSectionId}
+            onChange={(event) => setActiveSectionId(event.target.value)}
+            className="border-border bg-card focus-visible:outline-text-light h-12 w-full cursor-pointer rounded-md border px-3 text-base font-normal focus-visible:outline-2"
+          >
+            {DOC_SECTIONS.map((sec) => (
+              <option key={sec.id} value={sec.id}>
+                {sec.title}
+              </option>
+            ))}
+          </select>
+        </label>
+
         {/* Left Column: Navigation Sidebar */}
-        <div className="xl:border-border bg-card/20 flex flex-col gap-1 p-4 text-left xl:w-[260px] xl:shrink-0 xl:overflow-y-auto xl:border-r">
-          <div className="text-text-muted px-3 py-2 text-xs font-semibold tracking-wider uppercase">
-            Getting Started
+        <div className="xl:border-border bg-card/20 hidden xl:flex flex-col gap-1 p-4 text-left xl:w-[260px] xl:shrink-0 xl:overflow-y-auto xl:border-r">
+          <div className="text-text-muted px-3 py-2 text-sm font-semibold">
+            Getting started
           </div>
           <button
             onClick={() => setActiveSectionId('authentication')}
-            className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+            className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-all ${
               activeSectionId === 'authentication'
-                ? 'bg-accent/15 text-accent border-accent/20 border font-bold'
+                ? 'bg-accent/25 text-text-light border border-accent font-semibold'
                 : 'text-text-muted hover:text-text-light border border-transparent hover:bg-white/5'
             }`}
           >
@@ -139,16 +155,16 @@ export default function ApiDocsPage() {
             <span>Authentication</span>
           </button>
 
-          <div className="text-text-muted mt-4 px-3 py-2 text-xs font-semibold tracking-wider uppercase">
-            Core APIs
+          <div className="text-text-muted mt-4 px-3 py-2 text-sm font-semibold">
+            Endpoints by topic
           </div>
           {DOC_SECTIONS.filter((s) => s.id !== 'authentication').map((sec) => (
             <button
               key={sec.id}
               onClick={() => setActiveSectionId(sec.id)}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+              className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-all ${
                 activeSectionId === sec.id
-                  ? 'bg-accent/15 text-accent border-accent/20 border font-bold'
+                  ? 'bg-accent/25 text-text-light border border-accent font-semibold'
                   : 'text-text-muted hover:text-text-light border border-transparent hover:bg-white/5'
               }`}
             >
@@ -182,10 +198,10 @@ export default function ApiDocsPage() {
               <h3 className="text-text-light text-sm font-semibold">
                 Request Headers
               </h3>
-              <div className="border-border bg-card overflow-hidden rounded-xl border">
-                <table className="w-full border-collapse text-left text-xs">
+              <div className="border-border bg-card overflow-hidden rounded-md border">
+                <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-border bg-table-header/35 text-text-muted border-b text-[10px] font-semibold tracking-wider uppercase">
+                    <tr className="border-border text-text-muted border-b text-sm font-semibold">
                       <th className="px-4 py-3">Header</th>
                       <th className="px-4 py-3">Type</th>
                       <th className="px-4 py-3">Required</th>
@@ -201,16 +217,16 @@ export default function ApiDocsPage() {
                         <td className="text-text-light px-4 py-3 font-mono font-semibold">
                           {h.name}
                         </td>
-                        <td className="text-accent px-4 py-3 font-mono">
+                        <td className="text-text-muted px-4 py-3 font-mono">
                           {h.type}
                         </td>
                         <td className="px-4 py-3">
                           {h.required ? (
-                            <span className="rounded border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-400">
+                            <span className="rounded border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-xs font-medium text-rose-400">
                               required
                             </span>
                           ) : (
-                            <span className="text-text-muted border-border rounded border bg-white/5 px-1.5 py-0.5 text-[10px]">
+                            <span className="text-text-muted border-border rounded border bg-white/5 px-1.5 py-0.5 text-xs">
                               optional
                             </span>
                           )}
@@ -239,15 +255,15 @@ export default function ApiDocsPage() {
                     <button
                       key={index}
                       onClick={() => setActiveEndpointIndex(index)}
-                      className={`flex cursor-pointer flex-col gap-2 rounded-xl border p-4.5 text-left transition-all ${
+                      className={`flex cursor-pointer flex-col gap-2 rounded-md border p-4.5 text-left transition-all ${
                         isSelected
-                          ? 'border-accent/40 bg-accent/18 shadow-accent/5 shadow-md'
+                          ? 'border-accent bg-accent/15'
                           : 'border-border bg-card hover:bg-white/5'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <span
-                          className={`rounded border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
+                          className={`rounded border px-2 py-0.5 text-xs font-bold ${
                             ep.method === 'POST'
                               ? 'border-emerald-500/25 bg-emerald-500/15 text-emerald-400'
                               : ep.method === 'GET'
@@ -259,11 +275,11 @@ export default function ApiDocsPage() {
                         >
                           {ep.method}
                         </span>
-                        <code className="text-text truncate font-mono text-xs font-semibold">
+                        <code className="text-text-light truncate font-mono text-sm font-semibold">
                           {ep.path}
                         </code>
                       </div>
-                      <p className="text-text-muted text-xs leading-relaxed">
+                      <p className="text-text-muted text-sm leading-relaxed">
                         {ep.description}
                       </p>
                     </button>
@@ -282,10 +298,10 @@ export default function ApiDocsPage() {
                   Request Parameters ({activeEndpoint.method}{' '}
                   {activeEndpoint.path})
                 </h3>
-                <div className="border-border bg-card overflow-hidden rounded-xl border">
-                  <table className="w-full border-collapse text-left text-xs">
+                <div className="border-border bg-card overflow-hidden rounded-md border">
+                  <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-border bg-table-header/35 text-text-muted border-b text-[10px] font-semibold tracking-wider uppercase">
+                      <tr className="border-border text-text-muted border-b text-sm font-semibold">
                         <th className="px-4 py-3">Parameter</th>
                         <th className="px-4 py-3">Type</th>
                         <th className="px-4 py-3">Required</th>
@@ -301,16 +317,16 @@ export default function ApiDocsPage() {
                           <td className="text-text-light px-4 py-3 font-mono font-semibold">
                             {p.name}
                           </td>
-                          <td className="text-accent px-4 py-3 font-mono">
+                          <td className="text-text-muted px-4 py-3 font-mono">
                             {p.type}
                           </td>
                           <td className="px-4 py-3">
                             {p.required ? (
-                              <span className="rounded border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-400">
+                              <span className="rounded border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-xs font-medium text-rose-400">
                                 required
                               </span>
                             ) : (
-                              <span className="text-text-muted border-border rounded border bg-white/5 px-1.5 py-0.5 text-[10px]">
+                              <span className="text-text-muted border-border rounded border bg-white/5 px-1.5 py-0.5 text-xs">
                                 optional
                               </span>
                             )}
@@ -340,10 +356,10 @@ export default function ApiDocsPage() {
 
   if (isLoading) {
     return (
-      <div className="bg-bg text-text-light flex min-h-screen items-center justify-center">
+      <div className="theme-graphite bg-bg text-text-light flex min-h-screen items-center justify-center">
         <Icon
           icon="lucide:loader-2"
-          className="text-accent animate-spin"
+          className="text-text-light animate-spin"
           width={36}
         />
       </div>
@@ -370,16 +386,16 @@ export default function ApiDocsPage() {
 
   // 2. Public visitor view: wrapped inside public Navbar & Footer
   return (
-    <div className="bg-bg text-text-light selection:bg-accent flex min-h-screen w-full flex-col font-sans selection:text-white xl:h-screen xl:overflow-hidden">
+    <div className="theme-graphite bg-bg text-text-light flex min-h-screen w-full flex-col font-landing xl:h-screen xl:overflow-hidden">
       <LandingNav />
       <div className="flex min-h-0 flex-1 flex-col pt-6 xl:h-[calc(100vh-73px)] xl:overflow-hidden">
         <div className="border-border mx-auto w-full shrink-0 border-b px-6 pb-4 md:px-8">
           <div className="max-w-7xl flex flex-col justify-center">
-            <h1 className="font-headings text-text-light text-left text-3xl font-bold">
-              API Documentation
+            <h1 className="font-display text-text-light text-left text-3xl font-semibold tracking-[-0.02em]">
+              API documentation
             </h1>
-            <p className="text-text-muted mt-1 text-left text-xs">
-              Developer reference and integration guide for OptiDrive APIs
+            <p className="text-text-muted mt-1 text-left text-base">
+              Every endpoint, with requests you can copy.
             </p>
           </div>
         </div>

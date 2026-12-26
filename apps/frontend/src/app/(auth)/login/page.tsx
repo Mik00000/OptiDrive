@@ -2,12 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { AUTH_LINK, AuthHeading, Field, FormMessage, SubmitButton } from '@/features/auth/AuthForm';
 import { useAuth } from '@/contexts/AuthContext';
 import { loginApi } from '@/features/auth/api';
 import { SocialLoginButtons } from '@/features/auth/SocialLoginButtons';
-import { Input } from '@/components/Inputs';
-import { Button } from '@/components/Button';
-import { Icon } from '@iconify/react';
 
 import { useRouter } from 'next/navigation';
 
@@ -114,95 +112,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-xl font-semibold text-text-light">Welcome back to OptiDrive</h1>
-        <p className="text-xs text-text-muted">Sign in to your account to continue working</p>
-      </div>
-
-      {/* Повідомлення про загальну помилку */}
-      {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-error/20 bg-error/10 p-3.5 text-sm text-error">
-          <Icon icon="lucide:alert-circle" className="shrink-0" width={18} height={18} />
-          <span>{error}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {/* Email Address */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-text-light" htmlFor="email">
-            Email Address
-          </label>
-          <Input
-            id="email"
-            type="email"
-            variant="text"
-            placeholder="name@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={isLoading}
-            className={emailError ? 'border-error/50 focus:border-error' : ''}
-          />
-          {emailError && (
-            <span className="text-[11px] font-medium text-error mt-0.5">{emailError}</span>
-          )}
-        </div>
-
-        {/* Password */}
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-medium text-text-light" htmlFor="password">
-              Password
-            </label>
-            <Link
-              href="/forgot-password"
-              className="text-[11px] font-medium text-text-muted transition-colors hover:text-accent"
-            >
-              Forgot password?
-            </Link>
-          </div>
-          <Input
-            id="password"
-            variant="password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={isLoading}
-            className={passwordError ? 'border-error/50 focus:border-error' : ''}
-          />
-          {passwordError && (
-            <span className="text-[11px] font-medium text-error mt-0.5">{passwordError}</span>
-          )}
-        </div>
-
-        {/* Submit Button */}
-        <Button
-          type="submit"
-          variant="accent"
+    <div className="flex flex-col gap-8">
+      <AuthHeading title="Log in" />
+      {error && <FormMessage tone="error">{error}</FormMessage>}
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <Field
+          id="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           disabled={isLoading}
-          className="w-full justify-center mt-2"
-        >
-          {isLoading ? (
-            <>
-              <Icon icon="lucide:loader-2" className="animate-spin" width={18} height={18} />
-              <span>Sign In...</span>
-            </>
-          ) : (
-            <span>Sign In</span>
-          )}
-        </Button>
+          error={emailError}
+        />
+        <Field
+          id="password"
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          disabled={isLoading}
+          error={passwordError}
+          hint={<Link href="/forgot-password" className={AUTH_LINK}>Forgot password?</Link>}
+        />
+        <SubmitButton isLoading={isLoading} loadingLabel="Logging in…">Log in</SubmitButton>
       </form>
 
       <SocialLoginButtons />
 
-      {/* Footer */}
-      <div className="text-center text-xs text-text-muted mt-2">
-        Don&apos;t have an account?{' '}
-        <Link href="/register" className="font-semibold text-accent hover:brightness-125 transition-all">
-          Sign up
-        </Link>
-      </div>
+      <p className="text-base">
+        No account yet? <Link href="/register" className={AUTH_LINK}>Create a free account</Link>
+      </p>
     </div>
   );
 }

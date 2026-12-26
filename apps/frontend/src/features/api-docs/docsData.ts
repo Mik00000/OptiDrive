@@ -51,7 +51,7 @@ export const DOC_SECTIONS: DocSection[] = [
     All API requests should be made to:
     \`https://api.optidrive.app\` (or \`http://localhost:3001\` during local development).`,
     headers: [
-      { name: 'Authorization', type: 'string', required: true, description: 'Bearer <Your API Key> (e.g. Bearer opti_123456...)' },
+      { name: 'Authorization', type: 'string', required: true, description: 'Bearer <Your API Key> (e.g. Bearer op_live_123456...)' },
       { name: 'Content-Type', type: 'string', required: false, description: 'Required as "application/json" for POST/PATCH requests, or "multipart/form-data" for file uploads.' }
     ],
     codeSnippets: {
@@ -70,13 +70,13 @@ const apiRequest = async (endpoint, options = {}) => {
   });
   return response.json();
 };`,
-      cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" \\
+      cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" \\
      https://api.optidrive.app/api/v1/media`,
       Python: `import requests
 
 API_URL = "https://api.optidrive.app"
 headers = {
-    "Authorization": "Bearer opti_your_api_key_here",
+    "Authorization": "Bearer op_live_your_api_key_here",
     "Content-Type": "application/json"
 }
 
@@ -92,7 +92,7 @@ import (
 func main() {
 	client := &http.Client{}
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/media", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Set("Content-Type", "application/json")
 
 	resp, err := client.Do(req)
@@ -145,16 +145,16 @@ func main() {
         description: 'Validates API key health and checks database status.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/health', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 }).then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/health`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/health`,
           Python: `import requests
-print(requests.get("https://api.optidrive.app/api/v1/health", headers={"Authorization": "Bearer opti_your_api_key_here"}).json())`,
+print(requests.get("https://api.optidrive.app/api/v1/health", headers={"Authorization": "Bearer op_live_your_api_key_here"}).json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/health", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -171,16 +171,16 @@ func main() {
         description: 'Returns workspace subscription plan details, monthly limits, and current usages.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/stats', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 }).then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/stats`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/stats`,
           Python: `import requests
-print(requests.get("https://api.optidrive.app/api/v1/stats", headers={"Authorization": "Bearer opti_your_api_key_here"}).json())`,
+print(requests.get("https://api.optidrive.app/api/v1/stats", headers={"Authorization": "Bearer op_live_your_api_key_here"}).json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/stats", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -200,16 +200,16 @@ func main() {
         description: 'Returns the workspace compression settings defaults and available options.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/presets', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 }).then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/presets`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/presets`,
           Python: `import requests
-print(requests.get("https://api.optidrive.app/api/v1/presets", headers={"Authorization": "Bearer opti_your_api_key_here"}).json())`,
+print(requests.get("https://api.optidrive.app/api/v1/presets", headers={"Authorization": "Bearer op_live_your_api_key_here"}).json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/presets", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -233,7 +233,7 @@ func main() {
         path: '/api/v1/compress',
         description: 'Compresses the provided image file using advanced algorithms and uploads it to the CDN.',
         params: [
-          { name: 'image', type: 'File', required: true, description: 'The binary image file (JPEG, PNG, WebP, AVIF, GIF, SVG) - Max 10MB.' },
+          { name: 'image', type: 'File', required: true, description: 'The binary image file (JPEG, PNG, WebP, AVIF, GIF, SVG) - up to 5 MB on Free, 10 MB on Pro and Enterprise.' },
           { name: 'format', type: 'string', required: false, description: 'Target format: webp, avif, jpeg, png, auto (default: auto detects browser support).' },
           { name: 'quality', type: 'number', required: false, description: 'Quality factor from 1 to 100 (default: 80).' },
           { name: 'folderId', type: 'string', required: false, description: 'ID of the folder where the file should be placed.' },
@@ -251,7 +251,7 @@ func main() {
   const response = await fetch('https://api.optidrive.app/api/v1/compress', {
     method: 'POST',
     headers: {
-      'Authorization': 'Bearer opti_your_api_key_here'
+      'Authorization': 'Bearer op_live_your_api_key_here'
       // Browser automatically sets Content-Type to multipart/form-data with boundary
     },
     body: formData
@@ -260,7 +260,7 @@ func main() {
   return await response.json();
 };`,
           cURL: `curl -X POST https://api.optidrive.app/api/v1/compress \\
-  -H "Authorization: Bearer opti_your_api_key_here" \\
+  -H "Authorization: Bearer op_live_your_api_key_here" \\
   -F "image=@/path/to/your/image.png" \\
   -F "format=webp" \\
   -F "folderPath=marketing/logos" \\
@@ -268,7 +268,7 @@ func main() {
           Python: `import requests
 
 url = "https://api.optidrive.app/api/v1/compress"
-headers = {"Authorization": "Bearer opti_your_api_key_here"}
+headers = {"Authorization": "Bearer op_live_your_api_key_here"}
 
 with open('image.png', 'rb') as f:
     files = {'image': f}
@@ -305,7 +305,7 @@ func uploadFile(filePath string) {
 	writer.Close()
 
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/compress", body)
-	req.Header.Add("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Add("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Add("Content-Type", writer.FormDataContentType())
 
 	client := &http.Client{}
@@ -348,16 +348,16 @@ func uploadFile(filePath string) {
         codeSnippets: {
           JavaScript: `// Fetch paginated media files from root directory
 fetch('https://api.optidrive.app/api/v1/media?folderId=null&page=1&limit=10', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json())
 .then(data => console.log(data));`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" \\
   "https://api.optidrive.app/api/v1/media?folderId=null&page=1&limit=10"`,
           Python: `import requests
 response = requests.get(
     "https://api.optidrive.app/api/v1/media",
-    headers={"Authorization": "Bearer opti_your_api_key_here"},
+    headers={"Authorization": "Bearer op_live_your_api_key_here"},
     params={"folderId": "null", "page": 1, "limit": 10}
 )
 print(response.json())`,
@@ -371,7 +371,7 @@ import (
 
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/media?folderId=null", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 
 	resp, _ := (&http.Client{}).Do(req)
 	defer resp.Body.Close()
@@ -413,15 +413,15 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/media/file_cld8x9k2m', {
   method: 'DELETE',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X DELETE -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X DELETE -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/media/file_cld8x9k2m`,
           Python: `import requests
 response = requests.delete(
     "https://api.optidrive.app/api/v1/media/file_cld8x9k2m",
-    headers={"Authorization": "Bearer opti_your_api_key_here"}
+    headers={"Authorization": "Bearer op_live_your_api_key_here"}
 )
 print(response.json())`,
           Go: `package main
@@ -432,7 +432,7 @@ import (
 
 func main() {
 	req, _ := http.NewRequest("DELETE", "https://api.optidrive.app/api/v1/media/file_cld8x9k2m", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -454,12 +454,12 @@ func main() {
         description: 'Retrieves all folders in your workspace as a flat list with parent-child references.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/folders', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/folders`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/folders`,
           Python: `import requests
-res = requests.get("https://api.optidrive.app/api/v1/folders", headers={"Authorization": "Bearer opti_your_api_key_here"})
+res = requests.get("https://api.optidrive.app/api/v1/folders", headers={"Authorization": "Bearer op_live_your_api_key_here"})
 print(res.json())`,
           Go: `package main
 
@@ -467,7 +467,7 @@ import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/folders", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -497,7 +497,7 @@ func main() {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/folders', {
   method: 'POST',
   headers: {
-    'Authorization': 'Bearer opti_your_api_key_here',
+    'Authorization': 'Bearer op_live_your_api_key_here',
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
@@ -508,13 +508,13 @@ func main() {
 })
 .then(res => res.json());`,
           cURL: `curl -X POST https://api.optidrive.app/api/v1/folders \\
-  -H "Authorization: Bearer opti_your_api_key_here" \\
+  -H "Authorization: Bearer op_live_your_api_key_here" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "logos", "parentId": "folder_xyz", "color": "#3b82f6"}'`,
           Python: `import requests
 requests.post(
     "https://api.optidrive.app/api/v1/folders",
-    headers={"Authorization": "Bearer opti_your_api_key_here", "Content-Type": "application/json"},
+    headers={"Authorization": "Bearer op_live_your_api_key_here", "Content-Type": "application/json"},
     json={"name": "logos", "parentId": "folder_xyz"}
 )`,
           Go: `package main
@@ -527,7 +527,7 @@ import (
 func main() {
 	payload := []byte(\`{"name": "logos", "parentId": "folder_xyz"}\`)
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/folders", bytes.NewBuffer(payload))
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Set("Content-Type", "application/json")
 	(&http.Client{}).Do(req)
 }`
@@ -553,15 +553,15 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/folders/folder_xyz', {
   method: 'DELETE',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X DELETE -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X DELETE -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/folders/folder_xyz`,
           Python: `import requests
 requests.delete(
     "https://api.optidrive.app/api/v1/folders/folder_xyz",
-    headers={"Authorization": "Bearer opti_your_api_key_here"}
+    headers={"Authorization": "Bearer op_live_your_api_key_here"}
 )`,
           Go: `package main
 
@@ -569,7 +569,7 @@ import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("DELETE", "https://api.optidrive.app/api/v1/folders/folder_xyz", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -588,15 +588,15 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/folders/folder_xyz/restore', {
   method: 'POST',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X POST -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X POST -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/folders/folder_xyz/restore`,
           Python: `import requests
 requests.post(
     "https://api.optidrive.app/api/v1/folders/folder_xyz/restore",
-    headers={"Authorization": "Bearer opti_your_api_key_here"}
+    headers={"Authorization": "Bearer op_live_your_api_key_here"}
 )`,
           Go: `package main
  
@@ -604,7 +604,7 @@ import "net/http"
  
 func main() {
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/folders/folder_xyz/restore", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -626,19 +626,19 @@ func main() {
         description: 'Lists all tags created in your workspace.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/tags', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/tags`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/tags`,
           Python: `import requests
-requests.get("https://api.optidrive.app/api/v1/tags", headers={"Authorization": "Bearer opti_your_api_key_here"})`,
+requests.get("https://api.optidrive.app/api/v1/tags", headers={"Authorization": "Bearer op_live_your_api_key_here"})`,
           Go: `package main
 
 import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/tags", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -666,20 +666,20 @@ func main() {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/tags', {
   method: 'POST',
   headers: {
-    'Authorization': 'Bearer opti_your_api_key_here',
+    'Authorization': 'Bearer op_live_your_api_key_here',
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({ name: 'banners', color: '#10b981' })
 })
 .then(res => res.json());`,
           cURL: `curl -X POST https://api.optidrive.app/api/v1/tags \\
-  -H "Authorization: Bearer opti_your_api_key_here" \\
+  -H "Authorization: Bearer op_live_your_api_key_here" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "banners", "color": "#10b981"}'`,
           Python: `import requests
 requests.post(
     "https://api.optidrive.app/api/v1/tags",
-    headers={"Authorization": "Bearer opti_your_api_key_here", "Content-Type": "application/json"},
+    headers={"Authorization": "Bearer op_live_your_api_key_here", "Content-Type": "application/json"},
     json={"name": "banners", "color": "#10b981"}
 )`,
           Go: `package main
@@ -692,7 +692,7 @@ import (
 func main() {
 	payload := []byte(\`{"name": "banners", "color": "#10b981"}\`)
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/tags", bytes.NewBuffer(payload))
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Set("Content-Type", "application/json")
 	(&http.Client{}).Do(req)
 }`
@@ -720,20 +720,20 @@ func main() {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/tags/tag_2', {
   method: 'PATCH',
   headers: {
-    'Authorization': 'Bearer opti_your_api_key_here',
+    'Authorization': 'Bearer op_live_your_api_key_here',
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({ name: 'updated-banner', color: '#3b82f6' })
 })
 .then(res => res.json());`,
           cURL: `curl -X PATCH https://api.optidrive.app/api/v1/tags/tag_2 \\
-  -H "Authorization: Bearer opti_your_api_key_here" \\
+  -H "Authorization: Bearer op_live_your_api_key_here" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "updated-banner", "color": "#3b82f6"}'`,
           Python: `import requests
 requests.patch(
     "https://api.optidrive.app/api/v1/tags/tag_2",
-    headers={"Authorization": "Bearer opti_your_api_key_here", "Content-Type": "application/json"},
+    headers={"Authorization": "Bearer op_live_your_api_key_here", "Content-Type": "application/json"},
     json={"name": "updated-banner"}
 )`,
           Go: `package main
@@ -746,7 +746,7 @@ import (
 func main() {
 	payload := []byte(\`{"name": "updated-banner"}\`)
 	req, _ := http.NewRequest("PATCH", "https://api.optidrive.app/api/v1/tags/tag_2", bytes.NewBuffer(payload))
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Set("Content-Type", "application/json")
 	(&http.Client{}).Do(req)
 }`
@@ -771,20 +771,20 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/tags/tag_2', {
   method: 'DELETE',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X DELETE -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X DELETE -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/tags/tag_2`,
           Python: `import requests
-requests.delete("https://api.optidrive.app/api/v1/tags/tag_2", headers={"Authorization": "Bearer opti_your_api_key_here"})`,
+requests.delete("https://api.optidrive.app/api/v1/tags/tag_2", headers={"Authorization": "Bearer op_live_your_api_key_here"})`,
           Go: `package main
 
 import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("DELETE", "https://api.optidrive.app/api/v1/tags/tag_2", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -806,19 +806,19 @@ func main() {
         description: 'Returns all soft-deleted files and folders inside the workspace.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/trash', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/trash`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/trash`,
           Python: `import requests
-requests.get("https://api.optidrive.app/api/v1/trash", headers={"Authorization": "Bearer opti_your_api_key_here"})`,
+requests.get("https://api.optidrive.app/api/v1/trash", headers={"Authorization": "Bearer op_live_your_api_key_here"})`,
           Go: `package main
 
 import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/trash", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -846,15 +846,15 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/media/file_deleted_1/restore', {
   method: 'POST',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X POST -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X POST -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/media/file_deleted_1/restore`,
           Python: `import requests
 requests.post(
     "https://api.optidrive.app/api/v1/media/file_deleted_1/restore",
-    headers={"Authorization": "Bearer opti_your_api_key_here"}
+    headers={"Authorization": "Bearer op_live_your_api_key_here"}
 )`,
           Go: `package main
 
@@ -862,7 +862,7 @@ import "net/http"
 
 func main() {
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/media/file_deleted_1/restore", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -881,15 +881,15 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/folders/folder_xyz/restore', {
   method: 'POST',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X POST -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X POST -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/folders/folder_xyz/restore`,
           Python: `import requests
 requests.post(
     "https://api.optidrive.app/api/v1/folders/folder_xyz/restore",
-    headers={"Authorization": "Bearer opti_your_api_key_here"}
+    headers={"Authorization": "Bearer op_live_your_api_key_here"}
 )`,
           Go: `package main
  
@@ -897,7 +897,7 @@ import "net/http"
  
 func main() {
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/folders/folder_xyz/restore", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -913,20 +913,20 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/trash/empty', {
   method: 'DELETE',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X DELETE -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X DELETE -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/trash/empty`,
           Python: `import requests
-requests.delete("https://api.optidrive.app/api/v1/trash/empty", headers={"Authorization": "Bearer opti_your_api_key_here"})`,
+requests.delete("https://api.optidrive.app/api/v1/trash/empty", headers={"Authorization": "Bearer op_live_your_api_key_here"})`,
           Go: `package main
  
 import "net/http"
  
 func main() {
 	req, _ := http.NewRequest("DELETE", "https://api.optidrive.app/api/v1/trash/empty", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -948,19 +948,19 @@ func main() {
         description: 'Lists all registered webhook endpoints for your workspace.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/webhooks', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/webhooks`,
           Python: `import requests
-res = requests.get("https://api.optidrive.app/api/v1/webhooks", headers={"Authorization": "Bearer opti_your_api_key_here"})
+res = requests.get("https://api.optidrive.app/api/v1/webhooks", headers={"Authorization": "Bearer op_live_your_api_key_here"})
 print(res.json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/webhooks", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -991,7 +991,7 @@ func main() {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/webhooks', {
   method: 'POST',
   headers: {
-    'Authorization': 'Bearer opti_your_api_key_here',
+    'Authorization': 'Bearer op_live_your_api_key_here',
     'Content-Type': 'application/json'
   },
   body: JSON.stringify({
@@ -1002,12 +1002,12 @@ func main() {
 })
 .then(res => res.json());`,
           cURL: `curl -X POST https://api.optidrive.app/api/v1/webhooks \\
-  -H "Authorization: Bearer opti_your_api_key_here" \\
+  -H "Authorization: Bearer op_live_your_api_key_here" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "Production Webhook", "url": "https://example.com/webhooks", "events": ["file.optimized"]}'`,
           Python: `import requests
 res = requests.post("https://api.optidrive.app/api/v1/webhooks", 
-  headers={"Authorization": "Bearer opti_your_api_key_here", "Content-Type": "application/json"},
+  headers={"Authorization": "Bearer op_live_your_api_key_here", "Content-Type": "application/json"},
   json={"name": "Production Webhook", "url": "https://example.com/webhooks", "events": ["file.optimized"]}
 )
 print(res.json())`,
@@ -1019,7 +1019,7 @@ import (
 func main() {
 	payload := []byte(\`{"name": "Production Webhook", "url": "https://example.com/webhooks", "events": ["file.optimized"]}\`)
 	req, _ := http.NewRequest("POST", "https://api.optidrive.app/api/v1/webhooks", bytes.NewBuffer(payload))
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	req.Header.Set("Content-Type", "application/json")
 	(&http.Client{}).Do(req)
 }`
@@ -1046,19 +1046,19 @@ func main() {
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/webhooks/wh_123456', {
   method: 'DELETE',
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 })
 .then(res => res.json());`,
-          cURL: `curl -X DELETE -H "Authorization: Bearer opti_your_api_key_here" \\
+          cURL: `curl -X DELETE -H "Authorization: Bearer op_live_your_api_key_here" \\
   https://api.optidrive.app/api/v1/webhooks/wh_123456`,
           Python: `import requests
-res = requests.delete("https://api.optidrive.app/api/v1/webhooks/wh_123456", headers={"Authorization": "Bearer opti_your_api_key_here"})
+res = requests.delete("https://api.optidrive.app/api/v1/webhooks/wh_123456", headers={"Authorization": "Bearer op_live_your_api_key_here"})
 print(res.json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("DELETE", "https://api.optidrive.app/api/v1/webhooks/wh_123456", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
@@ -1207,16 +1207,16 @@ func verifyWebhook(w http.ResponseWriter, r *http.Request) {
         description: 'Fetches aggregated daily request and traffic analytics over the last 30 days.',
         codeSnippets: {
           JavaScript: `fetch('https://api.optidrive.app/api/v1/analytics', {
-  headers: { 'Authorization': 'Bearer opti_your_api_key_here' }
+  headers: { 'Authorization': 'Bearer op_live_your_api_key_here' }
 }).then(res => res.json());`,
-          cURL: `curl -H "Authorization: Bearer opti_your_api_key_here" https://api.optidrive.app/api/v1/analytics`,
+          cURL: `curl -H "Authorization: Bearer op_live_your_api_key_here" https://api.optidrive.app/api/v1/analytics`,
           Python: `import requests
-print(requests.get("https://api.optidrive.app/api/v1/analytics", headers={"Authorization": "Bearer opti_your_api_key_here"}).json())`,
+print(requests.get("https://api.optidrive.app/api/v1/analytics", headers={"Authorization": "Bearer op_live_your_api_key_here"}).json())`,
           Go: `package main
 import "net/http"
 func main() {
 	req, _ := http.NewRequest("GET", "https://api.optidrive.app/api/v1/analytics", nil)
-	req.Header.Set("Authorization", "Bearer opti_your_api_key_here")
+	req.Header.Set("Authorization", "Bearer op_live_your_api_key_here")
 	(&http.Client{}).Do(req)
 }`
         },
