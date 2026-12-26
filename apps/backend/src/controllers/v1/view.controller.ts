@@ -4,6 +4,7 @@ import { s3Client, BUCKET_NAME } from '../../config/s3';
 import { prisma } from '../../config/prisma';
 import { checkAndTriggerQuotaEmails } from '../../services/quota-alert.service';
 import sharp from 'sharp';
+import { requestPublicUrl } from '../../utils/public-http';
 
 export const viewMediaController = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -212,8 +213,7 @@ export const viewMediaController = async (req: Request, res: Response): Promise<
           // Image Watermark (Enterprise only)
           if (wmType === 'image' && wmImage && workspacePlan === 'ENTERPRISE') {
             try {
-              const axios = (await import('axios')).default;
-              const wmResponse = await axios.get(wmImage, { responseType: 'arraybuffer' });
+              const wmResponse = await requestPublicUrl({ url: wmImage, responseType: 'arraybuffer' });
               const wmBuffer = Buffer.from(wmResponse.data);
 
               const wmW = Math.max(10, Math.floor(imgWidth * (wmSize / 100)));

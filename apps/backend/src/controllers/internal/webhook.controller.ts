@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import { requestPublicUrl } from '../../utils/public-http';
 import { AuthRequest } from '../../middlewares/auth.middleware';
 import { prisma } from '../../config/prisma';
 import crypto from 'crypto';
@@ -236,7 +237,6 @@ export const testWebhook = async (req: AuthRequest, res: Response): Promise<void
       return;
     }
 
-    const axios = (await import('axios')).default;
     const crypto = await import('crypto');
 
     const payload = {
@@ -261,7 +261,10 @@ export const testWebhook = async (req: AuthRequest, res: Response): Promise<void
     let success = false;
 
     try {
-      const response = await axios.post(webhook.url, payload, {
+      const response = await requestPublicUrl({
+        method: 'POST',
+        url: webhook.url,
+        data: payload,
         headers: {
           'Content-Type': 'application/json',
           'X-OptiDrive-Signature': `sha256=${signature}`,
@@ -341,7 +344,6 @@ export const retryWebhookDelivery = async (req: AuthRequest, res: Response): Pro
       return;
     }
 
-    const axios = (await import('axios')).default;
     const crypto = await import('crypto');
 
     const payload = JSON.parse(delivery.payload);
@@ -356,7 +358,10 @@ export const retryWebhookDelivery = async (req: AuthRequest, res: Response): Pro
     let success = false;
 
     try {
-      const response = await axios.post(webhook.url, payload, {
+      const response = await requestPublicUrl({
+        method: 'POST',
+        url: webhook.url,
+        data: payload,
         headers: {
           'Content-Type': 'application/json',
           'X-OptiDrive-Signature': `sha256=${signature}`,

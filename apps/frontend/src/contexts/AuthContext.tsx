@@ -56,6 +56,10 @@ interface AuthContextType {
   createWorkspace: (name: string) => Promise<Workspace>;
 }
 
+// "//host" and "/\\host" also start with a slash but lead to another site.
+const isInternalPath = (path: string | null): path is string =>
+  !!path && path.startsWith('/') && new URL(path, window.location.origin).origin === window.location.origin;
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -174,11 +178,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const params = new URLSearchParams(window.location.search);
     const returnTo = params.get('returnTo');
-    if (returnTo && returnTo.startsWith('/')) {
-      router.push(returnTo);
-    } else {
-      router.push('/dashboard');
-    }
+    router.push(isInternalPath(returnTo) ? returnTo : '/dashboard');
   };
 
   const logout = () => {

@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { requestPublicUrl } from '../../utils/public-http';
 import { ApiRequest } from '../../middlewares/apiKey.middleware';
 import { compressImage } from '../../services/compression.service';
 import { prisma } from '../../config/prisma';
@@ -361,10 +362,9 @@ export const compressImageUrlController = async (req: Request & { workspaceId?: 
       return;
     }
 
-    const axios = (await import('axios')).default;
     let downloadRes;
     try {
-      downloadRes = await axios.get(url, { responseType: 'arraybuffer', timeout: 15000, maxContentLength: 15 * 1024 * 1024 });
+      downloadRes = await requestPublicUrl({ url, responseType: 'arraybuffer', timeout: 15000 });
     } catch (downloadErr: any) {
       res.status(400).json({ error: `Failed to download image from URL: ${downloadErr.message}` });
       return;

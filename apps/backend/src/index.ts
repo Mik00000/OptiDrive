@@ -5,10 +5,10 @@ import internalRoutes from './routes/internal';
 import v1Routes from './routes/v1';
 import { getPublicSystemStatus } from './controllers/status.controller';
 import { handlePublicContactForm } from './controllers/contact.controller';
+import { releaseInterruptedMigrations } from './services/storage-migration.service';
 import { startUptimeMonitor } from './services/uptime.service';
 import { prisma } from './config/prisma';
-import { s3Client, BUCKET_NAME } from './config/s3';
-import { DeleteObjectCommand, DeleteObjectsCommand } from '@aws-sdk/client-s3';
+import { deleteStoredFiles } from './services/stored-files.service';
 import { detectCustomDomain } from './middlewares/domain.middleware';
 
 import helmet from 'helmet';
@@ -96,34 +96,16 @@ const runTrashAutoPurge = async () => {
 
     if (filesToPurge.length > 0) {
       console.log(`[Auto-Purge] Found ${filesToPurge.length} files to delete permanently`);
-      const chunkSize = 1000;
-      for (let i = 0; i < filesToPurge.length; i += chunkSize) {
-        const chunk = filesToPurge.slice(i, i + chunkSize);
-        const objects = chunk.map(file => {
-          const parts = file.cdnUrl.split('/');
-          const filename = parts.pop();
-          const folderName = parts.pop();
-          return { Key: `${folderName}/${filename}` };
-        });
+      const purgedFiles = await deleteStoredFiles(filesToPurge);
 
-        try {
-          await s3Client.send(new DeleteObjectsCommand({
-            Bucket: BUCKET_NAME,
-            Delete: { Objects: objects, Quiet: true }
-          }));
-        } catch (s3Error) {
-          console.error('[Auto-Purge] Failed to delete files chunk from S3/R2:', s3Error);
-        }
-      }
-
-      const fileIds = filesToPurge.map((f: any) => f.id);
+      const fileIds = purgedFiles.map((file) => file.id);
       await prisma.mediaFile.deleteMany({
         where: { id: { in: fileIds } }
       });
 
       // Зменшуємо використану квоту сховища для відповідних воркспейсів
       const workspaceStorageFreed = new Map<string, bigint>();
-      for (const file of filesToPurge) {
+      for (const file of purgedFiles) {
         const current = workspaceStorageFreed.get(file.workspaceId) || BigInt(0);
         workspaceStorageFreed.set(file.workspaceId, current + file.optimizedSize);
       }
@@ -284,5 +266,6 @@ app.listen(3001, () => {
   keepNeonAwake(); // Запускаємо пінгування після старту сервера
   startRecycleBinAutoPurge(); // Запускаємо очищення кошика
   startSystemCleanup(); // Запускаємо очищення системи
+  releaseInterruptedMigrations().catch((err) => console.error('[Storage] Failed to release interrupted migrations:', err));
   startUptimeMonitor(); // Запускаємо монітор аптайму сервісів
 });

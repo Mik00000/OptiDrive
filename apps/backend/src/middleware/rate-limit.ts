@@ -96,7 +96,8 @@ export const resendVerificationLimiter = rateLimit({
 // 5. Глобальне обмеження для всіх внутрішніх API дашборду
 export const globalApiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 хвилин
-  max: process.env.NODE_ENV === 'production' ? 100 : 5000,
+  // One dashboard page makes about five requests.
+  max: process.env.NODE_ENV === 'production' ? 1000 : 5000,
   message: { error: 'Too many requests, please try again later' },
   standardHeaders: true,
   legacyHeaders: false,

@@ -5,5 +5,5 @@
     "rootDir": ".",
     "outDir": "./dist/scripts"
   },
-  "include": ["seed_roles.ts", "scripts/**/*.ts", "test-prisma.ts"]
+  "include": ["seed_roles.ts", "tests/**/*.ts", "vitest.config.mts", "scripts/**/*.ts", "test-prisma.ts"]
 }

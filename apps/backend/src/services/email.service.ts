@@ -20,8 +20,8 @@ const mailtrapTransport = nodemailer.createTransport({
   host: "sandbox.smtp.mailtrap.io",
   port: 2525,
   auth: {
-    user: process.env.MAILTRAP_USER || "6a9ded8dcb2549",
-    pass: process.env.MAILTRAP_PASS || "****5eed"
+    user: process.env.MAILTRAP_USER || '',
+    pass: process.env.MAILTRAP_PASS || ''
   }
 });
 

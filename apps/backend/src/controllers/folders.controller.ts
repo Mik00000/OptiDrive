@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import { requestPublicUrl } from '../utils/public-http';
 import { prisma } from '../config/prisma';
 import { AuthRequest } from '../middlewares/auth.middleware';
 import { validateFolderName } from '../utils/validation';
@@ -522,16 +523,10 @@ export const downloadFolder = async (req: AuthRequest, res: Response): Promise<v
 
     for (const file of files) {
       try {
-        const response = await fetch(file.cdnUrl);
-        if (!response.ok) {
-          console.error(`Failed to fetch file ${file.id} from CDN: ${response.statusText}`);
-          continue;
-        }
+        const { data } = await requestPublicUrl({ url: file.cdnUrl, responseType: 'arraybuffer', maxContentLength: 100 * 1024 * 1024 });
 
-        const arrayBuffer = await response.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
         const relativePath = getRelativePath(file.folderId, folderId);
-        archive.append(buffer, { name: `${relativePath}${file.name}` });
+        archive.append(Buffer.from(data), { name: `${relativePath}${file.name}` });
       } catch (err) {
         console.error(`Failed to fetch file ${file.id} from CDN for zip:`, err);
       }

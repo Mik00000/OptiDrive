@@ -1,5 +1,5 @@
 import { prisma } from '../config/prisma';
-import axios from 'axios';
+import { requestPublicUrl } from '../utils/public-http';
 import crypto from 'crypto';
 
 interface WebhookPayload {
@@ -51,7 +51,10 @@ export const triggerWebhooks = async (
         let success = false;
 
         try {
-          const response = await axios.post(webhook.url, payload, {
+          const response = await requestPublicUrl({
+            method: 'POST',
+            url: webhook.url,
+            data: payload,
             headers: {
               'Content-Type': 'application/json',
               'X-OptiDrive-Signature': `sha256=${signature}`,

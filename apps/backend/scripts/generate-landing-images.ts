@@ -7,7 +7,7 @@
  */
 import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
-import sharp from 'sharp';
+import sharp, { type Sharp } from 'sharp';
 
 const FRONTEND = path.resolve(__dirname, '../../frontend');
 const IMAGE_DIR = path.join(FRONTEND, 'public/images/landing');
@@ -22,9 +22,9 @@ const EXPORT_QUALITY = 95;
 
 type Format = (typeof FORMATS)[number];
 
-const encode = (image: sharp.Sharp, format: Format, quality: number) => image[format]({ quality }).toBuffer();
+const encode = (image: Sharp, format: Format, quality: number) => image[format]({ quality }).toBuffer();
 
-const addTextWatermark = async (image: sharp.Sharp) => {
+const addTextWatermark = async (image: Sharp) => {
   const { data, info } = await image.png().toBuffer({ resolveWithObject: true });
   const x = info.width / 2;
   const y = info.height / 2;

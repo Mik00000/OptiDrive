@@ -220,3 +220,20 @@ export const revertToDefaultStorage = async (workspaceId: string, config: Worksp
     await markFailed(workspaceId, error);
   }
 };
+
+/**
+ * Migrations run inside this process, so one that is still marked as running at startup was cut off.
+ * Files are deleted only after they are copied, which makes it safe to let the user start again.
+ */
+export const releaseInterruptedMigrations = async (): Promise<number> => {
+  // Files are still served from the customer's bucket, exactly as before the attempt.
+  const stillCustom = await prisma.workspace.updateMany({
+    where: { migrationStatus: 'REVERTING', customS3Enabled: true },
+    data: { migrationStatus: 'COMPLETED', migrationProgress: null },
+  });
+  const interrupted = await prisma.workspace.updateMany({
+    where: { migrationStatus: { in: ['MIGRATING', 'REVERTING'] } },
+    data: { migrationStatus: 'FAILED' },
+  });
+  return stillCustom.count + interrupted.count;
+};

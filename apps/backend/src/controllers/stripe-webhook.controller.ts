@@ -83,8 +83,8 @@ export const handleStripeWebhook = async (req: Request, res: Response): Promise<
   } catch (error: any) {
     logDebug(`Error processing ${event.type}: ${error.message}`);
     console.error(`[Stripe Webhook] Error processing ${event.type}:`, error);
-    // Повертаємо 200, щоб Stripe не ретраїв (помилку логуємо)
-    res.json({ received: true, error: error.message });
+    // Any status other than 2xx makes Stripe deliver the event again, so a paid plan is not lost.
+    res.status(500).json({ error: 'Failed to process the event' });
   }
 };
 
@@ -110,6 +110,25 @@ async function getSubscriptionPeriodEnd(subscriptionId: string): Promise<Date | 
     return null;
   }
 }
+
+/**
+ * A subscription may not be linked to its workspace yet, so the customer is the fallback.
+ * A workspace that already has another subscription is skipped: after an upgrade, late events
+ * of the replaced subscription must not change the new plan.
+ */
+async function findWorkspaceBySubscription(
+  subscriptionId: string,
+  customer: string | { id: string } | null,
+) {
+  const linked = await prisma.workspace.findFirst({ where: { stripeSubscriptionId: subscriptionId } });
+  if (linked || !customer) return linked;
+
+  const customerId = typeof customer === 'string' ? customer : customer.id;
+  return prisma.workspace.findFirst({ where: { stripeCustomerId: customerId, stripeSubscriptionId: null } });
+}
+
+/** Renewals carry no plan name, so an Enterprise workspace has to keep its own. */
+const getPaidPlan = (currentPlan: string) => (currentPlan === 'ENTERPRISE' ? 'ENTERPRISE' : 'PRO');
 
 /**
  * checkout.session.completed — юзер успішно оплатив через Checkout
@@ -352,18 +371,7 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
   }
 
   // Знаходимо воркспейс за subscription ID
-  let workspace = await prisma.workspace.findFirst({
-    where: { stripeSubscriptionId: subscriptionId },
-  });
-
-  // Резервний варіант: шукаємо за customer ID, якщо підписка ще не асоційована
-  if (!workspace && invoice.customer) {
-    const customerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer.id;
-    logDebug(`[handleInvoicePaymentSucceeded] Workspace not found by subscription, trying customerId: ${customerId}`);
-    workspace = await prisma.workspace.findFirst({
-      where: { stripeCustomerId: customerId },
-    });
-  }
+  const workspace = await findWorkspaceBySubscription(subscriptionId, invoice.customer);
 
   if (!workspace) {
     logDebug(`[handleInvoicePaymentSucceeded] No workspace found for subscription ${subscriptionId}`);
@@ -378,10 +386,11 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
   await prisma.workspace.update({
     where: { id: workspace.id },
     data: {
-      plan: 'PRO',
+      plan: getPaidPlan(workspace.plan),
       stripeSubscriptionId: subscriptionId, // Зберігаємо на випадок, якщо це перший платіж
       subscriptionStatus: 'active',
       currentPeriodEnd: periodEnd,
+      gracePeriodStartedAt: null,
     },
   });
 
@@ -393,17 +402,7 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
  * customer.subscription.deleted — підписка скасована або закінчилась
  */
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
-  let workspace = await prisma.workspace.findFirst({
-    where: { stripeSubscriptionId: subscription.id },
-  });
-
-  if (!workspace && subscription.customer) {
-    const customerId = typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id;
-    logDebug(`[handleSubscriptionDeleted] Workspace not found by subscription, trying customerId: ${customerId}`);
-    workspace = await prisma.workspace.findFirst({
-      where: { stripeCustomerId: customerId },
-    });
-  }
+  const workspace = await findWorkspaceBySubscription(subscription.id, subscription.customer);
 
   if (!workspace) {
     logDebug(`[handleSubscriptionDeleted] No workspace found for subscription ${subscription.id}`);
@@ -466,17 +465,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
  * (наприклад, past_due якщо оплата не пройшла)
  */
 async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
-  let workspace = await prisma.workspace.findFirst({
-    where: { stripeSubscriptionId: subscription.id },
-  });
-
-  if (!workspace && subscription.customer) {
-    const customerId = typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id;
-    logDebug(`[handleSubscriptionUpdated] Workspace not found by subscription, trying customerId: ${customerId}`);
-    workspace = await prisma.workspace.findFirst({
-      where: { stripeCustomerId: customerId },
-    });
-  }
+  const workspace = await findWorkspaceBySubscription(subscription.id, subscription.customer);
 
   if (!workspace) {
     logDebug(`[handleSubscriptionUpdated] No workspace found for subscription ${subscription.id}`);
@@ -565,7 +554,7 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
     await prisma.workspace.update({
       where: { id: workspace.id },
       data: {
-        plan: 'PRO',
+        plan: getPaidPlan(workspace.plan),
         stripeSubscriptionId: subscription.id,
         subscriptionStatus: 'active',
         currentPeriodEnd: periodEnd,
@@ -599,16 +588,7 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
     return;
   }
 
-  let workspace = await prisma.workspace.findFirst({
-    where: { stripeSubscriptionId: subscriptionId },
-  });
-
-  if (!workspace && invoice.customer) {
-    const customerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer.id;
-    workspace = await prisma.workspace.findFirst({
-      where: { stripeCustomerId: customerId },
-    });
-  }
+  const workspace = await findWorkspaceBySubscription(subscriptionId, invoice.customer);
 
   if (!workspace) {
     logDebug(`[handleInvoicePaymentFailed] No workspace found for subscription ${subscriptionId}`);

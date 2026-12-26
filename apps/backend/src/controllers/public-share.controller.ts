@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { requestPublicUrl } from '../utils/public-http';
 import { prisma } from '../config/prisma';
 import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -212,11 +213,9 @@ export const downloadShareLink = async (req: Request, res: Response): Promise<vo
 
       for (const file of files) {
         try {
-          const response = await fetch(file.cdnUrl);
-          if (!response.ok) continue;
-          const arrayBuffer = await response.arrayBuffer();
+          const { data } = await requestPublicUrl({ url: file.cdnUrl, responseType: 'arraybuffer', maxContentLength: 100 * 1024 * 1024 });
           const relativePath = getRelativePath(file.folderId, folder.id);
-          archive.append(Buffer.from(arrayBuffer), { name: `${relativePath}${file.name}` });
+          archive.append(Buffer.from(data), { name: `${relativePath}${file.name}` });
         } catch (err) {}
       }
 
