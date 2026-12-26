@@ -31,7 +31,7 @@ export default function AuthLayout({
   }
 
   return (
-    <div className="theme-graphite grid min-h-screen bg-bg font-landing text-text-muted lg:grid-cols-2">
+    <div className="grid min-h-screen bg-bg font-landing text-text-muted lg:grid-cols-2">
       <div className="flex flex-col px-5 py-6 sm:px-10 lg:px-16">
         <Link href="/" className="flex min-h-11 items-center gap-2.5 self-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <Image src="/images/logo.svg" alt="" width={32} height={32} priority />

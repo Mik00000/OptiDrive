@@ -111,7 +111,7 @@ export const CompressionTab = () => {
   if (isLoading) {
     return (
       <div className="flex h-48 items-center justify-center">
-        <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={32} />
+        <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={32} />
       </div>
     );
   }
@@ -255,10 +255,10 @@ export const CompressionTab = () => {
               {/* Default Watermark configuration */}
               <div className="flex flex-col gap-4 border border-border/80 bg-sidebar/30 p-4 rounded-xl md:col-span-2">
                 <span className="text-sm text-text-light font-semibold flex items-center gap-2">
-                  <Icon icon="lucide:copyright" width={16} className="text-accent" />
+                  <Icon icon="lucide:copyright" width={16} className="text-indigo-400" />
                   Default Workspace Watermark
                   {!isProOrEnterprise && (
-                    <span className="bg-purple-500/20 text-purple-400 text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wide shrink-0">
+                    <span className="bg-indigo-500/20 text-indigo-400 text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wide shrink-0">
                       PRO+
                     </span>
                   )}
@@ -286,7 +286,7 @@ export const CompressionTab = () => {
                         <label className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
                           Default Image/SVG Watermark
                           {!isEnterprise && (
-                            <span className="bg-purple-500/20 text-purple-400 text-[8px] font-bold px-1 py-0.5 rounded tracking-wide shrink-0">
+                            <span className="bg-indigo-500/20 text-indigo-400 text-[8px] font-bold px-1 py-0.5 rounded tracking-wide shrink-0">
                               ENT
                             </span>
                           )}
@@ -305,8 +305,8 @@ export const CompressionTab = () => {
                       {isEnterprise ? (
                         <div className="flex items-center gap-3">
                           {watermarkUrl ? (
-                            <div className="flex items-center gap-2.5 p-2 bg-[#0c1222]/80 border border-white/5 rounded-lg flex-1 overflow-hidden">
-                              <div className="h-8 w-8 rounded border border-border bg-slate-900 flex items-center justify-center shrink-0 overflow-hidden">
+                            <div className="flex items-center gap-2.5 p-2 bg-bg/80 border border-white/5 rounded-lg flex-1 overflow-hidden">
+                              <div className="h-8 w-8 rounded border border-border bg-neutral-900 flex items-center justify-center shrink-0 overflow-hidden">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={watermarkUrl} alt="Watermark preview" className="max-h-full max-w-full object-contain" />
                               </div>
@@ -315,10 +315,10 @@ export const CompressionTab = () => {
                               </span>
                             </div>
                           ) : (
-                            <label className={`flex-1 flex flex-col items-center justify-center border-2 border-dashed border-border/80 rounded-lg p-3 hover:border-accent transition-all cursor-pointer bg-[#0c1222]/20 hover:bg-[#0c1222]/40 ${isUploadingWm ? 'pointer-events-none opacity-50' : ''}`}>
+                            <label className={`flex-1 flex flex-col items-center justify-center border-2 border-dashed border-border/80 rounded-lg p-3 hover:border-accent transition-all cursor-pointer bg-bg/20 hover:bg-bg/40 ${isUploadingWm ? 'pointer-events-none opacity-50' : ''}`}>
                               {isUploadingWm ? (
                                 <div className="flex items-center gap-1.5 text-xs text-text-muted">
-                                  <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={14} />
+                                  <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={14} />
                                   Uploading...
                                 </div>
                               ) : (
@@ -358,7 +358,7 @@ export const CompressionTab = () => {
                           )}
                         </div>
                       ) : (
-                        <div className="bg-slate-900/60 border border-border/50 rounded-xl p-3.5 flex flex-col items-center justify-center text-center">
+                        <div className="bg-neutral-900/60 border border-border/50 rounded-xl p-3.5 flex flex-col items-center justify-center text-center">
                           <Icon icon="lucide:lock" className="text-text-muted mb-1" width={16} />
                           <span className="text-[11px] font-bold text-text-secondary">Enterprise Plan Feature</span>
                           <span className="text-[10px] text-text-muted mt-0.5">
@@ -369,7 +369,7 @@ export const CompressionTab = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-slate-900/60 border border-border/50 rounded-xl p-6 flex flex-col items-center justify-center text-center">
+                  <div className="bg-neutral-900/60 border border-border/50 rounded-xl p-6 flex flex-col items-center justify-center text-center">
                     <Icon icon="lucide:lock" className="text-text-muted mb-1.5" width={20} />
                     <span className="text-xs font-bold text-text-secondary">PRO+ Feature</span>
                     <span className="text-[11px] text-text-muted mt-1 leading-normal">

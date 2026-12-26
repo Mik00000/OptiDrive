@@ -29,7 +29,7 @@ const StorageUsedBar = ({ stats }: StorageUsedBarProps) => {
         </div>
         <div className="bg-bg border-border h-2 w-full rounded-full border">
           <div 
-            className="bg-chart-gradient h-full rounded-full" 
+            className="bg-accent h-full rounded-full" 
             style={{ width: `${percentage}%` }}
           ></div>
         </div>
@@ -45,7 +45,7 @@ const StorageUsedBar = ({ stats }: StorageUsedBarProps) => {
         </div>
         <div className="bg-bg border-border h-2 w-full rounded-full border">
           <div 
-            className="bg-gradient-to-r from-purple to-accent h-full rounded-full" 
+            className="bg-indigo-400 h-full rounded-full" 
             style={{ width: `${bandwidthPercentage}%` }}
           ></div>
         </div>

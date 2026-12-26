@@ -80,14 +80,14 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
         onClose={onClose}
         title={hasApprovedEnterpriseRequest && !showStandardPlans ? "Enterprise Custom Request Approved" : "Choose a Plan"}
         icon={hasApprovedEnterpriseRequest && !showStandardPlans ? "lucide:party-popper" : "lucide:zap"}
-        iconColor={hasApprovedEnterpriseRequest && !showStandardPlans ? "text-purple-400" : "text-yellow-400"}
-        iconBg={hasApprovedEnterpriseRequest && !showStandardPlans ? "bg-purple-400/15" : "bg-yellow-400/15"}
+        iconColor={hasApprovedEnterpriseRequest && !showStandardPlans ? "text-indigo-400" : "text-yellow-400"}
+        iconBg={hasApprovedEnterpriseRequest && !showStandardPlans ? "bg-indigo-400/15" : "bg-yellow-400/15"}
         maxWidth={hasApprovedEnterpriseRequest && !showStandardPlans ? "max-w-xl" : "max-w-4xl"}
       >
         {hasApprovedEnterpriseRequest && !showStandardPlans ? (
           <div className="flex flex-col gap-6">
             <div className="text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 mb-4 animate-bounce">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 mb-4 animate-bounce">
                 <Icon icon="lucide:party-popper" width={32} height={32} />
               </div>
               <h3 className="text-text-light text-xl font-bold mb-2">
@@ -99,8 +99,8 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
             </div>
 
             {/* Custom Limits Card */}
-            <div className="bg-gradient-to-b from-purple-500/5 to-indigo-500/5 border border-purple-500/25 rounded-2xl p-6 flex flex-col gap-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-purple-600 text-white text-[10px] font-bold px-3.5 py-1 rounded-bl-xl tracking-wider uppercase">
+            <div className="bg-indigo-500/5 border border-indigo-500/25 rounded-2xl p-6 flex flex-col gap-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 bg-accent text-white text-[10px] font-bold px-3.5 py-1 rounded-bl-xl tracking-wider uppercase">
                 Approved Quote
               </div>
               
@@ -152,7 +152,7 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                     window.location.href = enterpriseStatus.stripePaymentLink;
                   }
                 }}
-                className="w-full justify-center bg-purple-600 hover:bg-purple-700 text-white border-transparent py-3 text-base font-bold shadow-lg shadow-purple-500/15 cursor-pointer rounded-xl"
+                className="w-full justify-center bg-accent hover:bg-accent-strong text-white border-transparent py-3 text-base font-bold cursor-pointer rounded-xl"
               >
                 <Icon icon="lucide:credit-card" className="mr-2" width={18} />
                 <span>Pay & Activate Custom Plan</span>
@@ -334,7 +334,7 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                   </div>
                 )}
                 {hasApprovedEnterpriseRequest && (
-                  <div className="absolute top-0 right-0 bg-purple-600 text-white text-[9px] font-bold px-3 py-1 rounded-bl-lg tracking-wider uppercase">
+                  <div className="absolute top-0 right-0 bg-accent text-white text-[9px] font-bold px-3 py-1 rounded-bl-lg tracking-wider uppercase">
                     APPROVED QUOTE
                   </div>
                 )}
@@ -385,7 +385,7 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                           window.location.href = enterpriseStatus.stripePaymentLink;
                         }
                       }}
-                      className="w-full justify-center bg-purple-600 hover:bg-purple-700 text-white border-transparent py-2.5 cursor-pointer"
+                      className="w-full justify-center bg-accent hover:bg-accent-strong text-white border-transparent py-2.5 cursor-pointer"
                     >
                       <Icon icon="lucide:credit-card" className="mr-1" width={16} />
                       <span>Pay & Activate Custom Plan</span>
@@ -407,7 +407,7 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                     <Button
                       variant="primary"
                       onClick={() => setIsEnterpriseModalOpen(true)}
-                      className="w-full justify-center bg-indigo-600 hover:bg-indigo-700 text-white border-transparent py-2.5 cursor-pointer"
+                      className="w-full justify-center bg-accent hover:bg-accent-strong text-white border-transparent py-2.5 cursor-pointer"
                     >
                       <Icon icon="lucide:refresh-cw" className="mr-1" width={16} />
                       <span>Request Limit Changes</span>
@@ -436,7 +436,7 @@ export function UpgradePlanModal({ isOpen, onClose, stats, onPlanUpdated, isSubs
                   <Button
                     variant="primary"
                     onClick={() => setIsEnterpriseModalOpen(true)}
-                    className="w-full mt-4 justify-center bg-indigo-600 hover:bg-indigo-700 text-white border-transparent cursor-pointer"
+                    className="w-full mt-4 justify-center bg-accent hover:bg-accent-strong text-white border-transparent cursor-pointer"
                   >
                     <Icon icon="lucide:mail" className="mr-1" width={16} />
                     <span>Contact Sales</span>

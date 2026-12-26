@@ -25,7 +25,7 @@ function ApiKeyTableRow({
         <div className="flex items-center gap-2.5">
           <Icon
             icon="lucide:key-round"
-            className="text-accent shrink-0"
+            className="text-indigo-400 shrink-0"
             width={16}
           />
           <span className="text-sm font-semibold text-text-light">

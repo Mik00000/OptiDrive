@@ -375,7 +375,7 @@ export const ProjectTab = () => {
         <div className="border-border border-b px-4 py-4 sm:px-6 flex justify-between items-center">
           <div>
             <span className="text-text-light text-lg font-semibold flex items-center gap-2">
-              <Icon icon="lucide:database" className="text-accent" width={20} />
+              <Icon icon="lucide:database" className="text-indigo-400" width={20} />
               Custom Enterprise Storage (BYOS)
             </span>
             <p className="text-text-muted text-sm mt-1">
@@ -406,19 +406,19 @@ export const ProjectTab = () => {
             <div className="flex flex-col">
               {/* Migration In Progress Card */}
               {activeWorkspace?.migrationStatus === 'MIGRATING' && (
-                <div className="mx-4 sm:mx-6 mt-4 p-4 sm:p-5 rounded-xl border border-blue-500/20 bg-blue-950/10 flex flex-col gap-3.5">
+                <div className="mx-4 sm:mx-6 mt-4 p-4 sm:p-5 rounded-xl border border-indigo-500/20 bg-indigo-950/10 flex flex-col gap-3.5">
                   <div className="flex justify-between items-center">
                     <span className="text-text-light text-sm font-semibold flex items-center gap-2">
-                      <Icon icon="line-md:loading-twotone-loop" className="text-blue-400" width={18} />
+                      <Icon icon="line-md:loading-twotone-loop" className="text-indigo-400" width={18} />
                       Data Migration in progress...
                     </span>
-                    <span className="text-blue-400 text-xs font-mono font-medium bg-blue-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-indigo-400 text-xs font-mono font-medium bg-indigo-500/10 px-2 py-0.5 rounded-full">
                       {activeWorkspace?.migrationProgress || '0%'}
                     </span>
                   </div>
                   <div className="w-full bg-border rounded-full h-1.5 overflow-hidden">
                     <div 
-                      className="bg-blue-500 h-1.5 rounded-full transition-all duration-500" 
+                      className="bg-accent h-1.5 rounded-full transition-all duration-500" 
                       style={{ 
                         width: activeWorkspace?.migrationProgress && activeWorkspace.migrationProgress.includes('(')
                           ? `${activeWorkspace.migrationProgress.split('(')[1]?.replace(')', '') || '0%'}` 
@@ -433,9 +433,9 @@ export const ProjectTab = () => {
               )}
 
               {(activeWorkspace?.migrationStatus === 'MIGRATING' || activeWorkspace?.migrationStatus === 'REVERTING') && (
-                <div className="mx-4 sm:mx-6 mt-4 p-4 rounded-xl border border-blue-500/20 bg-blue-950/10 flex items-start gap-3 animate-fadeIn">
-                  <div className="h-8 w-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon icon="line-md:loading-twotone-loop" className="text-blue-400" width={18} />
+                <div className="mx-4 sm:mx-6 mt-4 p-4 rounded-xl border border-indigo-500/20 bg-indigo-950/10 flex items-start gap-3 animate-fadeIn">
+                  <div className="h-8 w-8 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon icon="line-md:loading-twotone-loop" className="text-indigo-400" width={18} />
                   </div>
                   <div className="flex flex-col gap-0.5">
                     <span className="text-xs font-semibold text-text-light">
@@ -468,7 +468,7 @@ export const ProjectTab = () => {
                 <div className="mx-4 sm:mx-6 mt-4 p-4 rounded-xl border border-border/50 bg-card/30 flex flex-col gap-3">
                   <div className="flex flex-col gap-1">
                     <span className="text-sm font-semibold text-text-light flex items-center gap-1.5">
-                      <Icon icon="lucide:arrow-right-left" width={16} className="text-accent" />
+                      <Icon icon="lucide:arrow-right-left" width={16} className="text-indigo-400" />
                       Data Migration Required
                     </span>
                     <span className="text-xs text-text-muted">
@@ -477,7 +477,7 @@ export const ProjectTab = () => {
                   </div>
                   <Button
                     variant="bordered"
-                    className="w-fit h-9 text-xs border-accent/20 hover:bg-accent/5 hover:border-accent text-accent"
+                    className="w-fit h-9 text-xs border-accent/20 hover:bg-accent/5 hover:border-accent text-indigo-400"
                     onClick={handleStartMigration}
                     disabled={isStartingMigration}
                   >

@@ -130,10 +130,10 @@ export const Sidebar = ({ className }: SidebarProps) => {
         <div className="relative mb-6 px-1" ref={workspaceDropdownRef}>
           <button
             onClick={() => setIsWorkspaceDropdownOpen(!isWorkspaceDropdownOpen)}
-            className="flex w-full items-center justify-between gap-2 rounded-xl border-border bg-slate-900/50 p-2.5 text-left transition-all hover:bg-slate-800/80 hover:border-border cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50"
+            className="flex w-full items-center justify-between gap-2 rounded-xl border-border bg-neutral-900/50 p-2.5 text-left transition-all hover:bg-neutral-800/80 hover:border-border cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-indigo-600 text-sm font-bold text-text-light shadow-md shadow-accent/20">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-text-light">
                 {activeWorkspace ? activeWorkspace.name.charAt(0).toUpperCase() : 'W'}
               </div>
               <div className="flex flex-col min-w-0">
@@ -151,8 +151,8 @@ export const Sidebar = ({ className }: SidebarProps) => {
 <span className={twMerge(
   "inline-block rounded px-1.5 flex items-center pt-[2px] h-[11.5px] text-[8px] font-bold tracking-wide uppercase leading-none",
   activeWorkspace.plan === 'PRO' ? "bg-amber-500/20 text-amber-400" :
-  activeWorkspace.plan === 'ENTERPRISE' ? "bg-purple-500/20 text-purple-400" :
-  "bg-slate-700 text-text-muted"
+  activeWorkspace.plan === 'ENTERPRISE' ? "bg-indigo-500/20 text-indigo-400" :
+  "bg-neutral-700 text-text-muted"
 )}>
   {activeWorkspace.plan}
 </span>
@@ -175,7 +175,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
  
           {/* Workspace Dropdown Panel */}
           {isWorkspaceDropdownOpen && (
-            <div className="absolute top-full left-0 mt-1.5 w-full rounded-xl border border-border bg-slate-950 p-1.5 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute top-full left-0 mt-1.5 w-full rounded-xl border border-border bg-neutral-950 p-1.5 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               <div className="px-2.5 py-1.5 text-[10px] font-bold text-text-muted uppercase tracking-wider">
                 Workspaces
               </div>
@@ -194,16 +194,16 @@ export const Sidebar = ({ className }: SidebarProps) => {
                       className={twMerge(
                         "flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-all cursor-pointer",
                         isActive
-                          ? "bg-slate-800/80 text-text-light font-semibold"
-                          : "text-text-muted hover:bg-slate-900 hover:text-text-light"
+                          ? "bg-neutral-800/80 text-text-light font-semibold"
+                          : "text-text-muted hover:bg-neutral-900 hover:text-text-light"
                       )}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className={twMerge(
                           "flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md text-xs font-bold text-text-light transition-colors",
                           isActive
-                            ? "bg-gradient-to-br from-accent to-indigo-600 shadow-md shadow-accent/20"
-                            : "bg-slate-800"
+                            ? "bg-accent"
+                            : "bg-neutral-800"
                         )}>
                           {ws.name.charAt(0).toUpperCase()}
                         </div>
@@ -223,7 +223,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                         </div>
                       </div>
                       {isActive && (
-                        <Icon icon="lucide:check" width={16} height={16} className="text-accent shrink-0" />
+                        <Icon icon="lucide:check" width={16} height={16} className="text-indigo-400 shrink-0" />
                       )}
                     </button>
                   );
@@ -236,7 +236,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                     setIsWorkspaceDropdownOpen(false);
                     setIsCreateModalOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-all text-text-muted hover:bg-slate-900 hover:text-text-light cursor-pointer"
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-all text-text-muted hover:bg-neutral-900 hover:text-text-light cursor-pointer"
                 >
                   <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md border border-dashed border-border bg-transparent text-xs font-bold text-text-muted transition-colors">
                     <Icon icon="lucide:plus" width={14} height={14} />
@@ -262,11 +262,11 @@ export const Sidebar = ({ className }: SidebarProps) => {
                   className={twMerge(
                     "flex items-center gap-3 rounded-lg px-3 py-2 transition-colors duration-200",
                     isActive 
-                      ? "bg-slate-800/80 text-text-light font-semibold" 
-                      : "text-text-muted hover:bg-slate-800/50 hover:text-text-light"
+                      ? "bg-neutral-800/80 text-text-light font-semibold" 
+                      : "text-text-muted hover:bg-neutral-800/50 hover:text-text-light"
                   )}
                 >
-                  <Icon icon={item.icon} width={20} className={isActive ? "text-accent" : ""} />
+                  <Icon icon={item.icon} width={20} className={isActive ? "text-indigo-400" : ""} />
                   <span className="text-sm font-medium">{item.text}</span>
                 </Link>
               </li>
@@ -282,7 +282,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
             <Link
               href="/settings"
               onClick={() => setIsDropdownOpen(false)}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-text-light transition-colors hover:bg-slate-800/50"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-text-light transition-colors hover:bg-neutral-800/50"
             >
               <Icon icon="lucide:settings" width={16} height={16} className="text-text-muted" />
               <span>Profile Settings</span>
@@ -306,7 +306,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
         {/* Profile Info Button */}
         <div
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-slate-800/50"
+          className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-neutral-800/50"
         >
           <UserAvatar name={user?.name} avatarUrl={user?.avatarUrl} size={36} />
 

@@ -173,19 +173,19 @@ const BillingAndSubscriptionsPage = () => {
 
       {/* Banner: Approved Enterprise Quote */}
       {enterpriseStatus?.status === 'APPROVED' && enterpriseStatus.stripePaymentLink && (
-        <div className="mx-4 mt-2 flex flex-col md:flex-row items-start md:items-center gap-3 rounded-xl border border-purple-500/30 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 p-4 lg:mx-8">
-          <Icon icon="lucide:party-popper" className="mt-0.5 shrink-0 text-purple-400" width={20} />
+        <div className="mx-4 mt-2 flex flex-col md:flex-row items-start md:items-center gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-4 lg:mx-8">
+          <Icon icon="lucide:party-popper" className="mt-0.5 shrink-0 text-indigo-400" width={20} />
           <div className="flex-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between w-full">
             <div>
-              <p className="text-sm font-semibold text-purple-300">Custom Enterprise Request Approved!</p>
-              <p className="text-xs text-purple-400/80">
-                Your custom Enterprise quote of <strong className="text-purple-300">${enterpriseStatus.approvedPrice}/mo</strong> is ready. Custom limits: <strong className="text-purple-300">{enterpriseStatus.approvedStorageGb} GB Storage</strong>.
+              <p className="text-sm font-semibold text-indigo-300">Custom Enterprise Request Approved!</p>
+              <p className="text-xs text-indigo-400/80">
+                Your custom Enterprise quote of <strong className="text-indigo-300">${enterpriseStatus.approvedPrice}/mo</strong> is ready. Custom limits: <strong className="text-indigo-300">{enterpriseStatus.approvedStorageGb} GB Storage</strong>.
               </p>
             </div>
             <div className="flex gap-2 mt-2 sm:mt-0 shrink-0 font-semibold">
               <Button
                 variant="accent"
-                className="bg-purple-600 hover:bg-purple-700 text-white border-transparent"
+                className="bg-accent hover:bg-accent-strong text-white border-transparent"
                 onClick={() => {
                   if (enterpriseStatus.stripePaymentLink) {
                     window.location.href = enterpriseStatus.stripePaymentLink;
@@ -197,7 +197,7 @@ const BillingAndSubscriptionsPage = () => {
               </Button>
               <Button
                 variant="bordered"
-                className="border-purple-500/40 text-purple-300 hover:border-purple-400 hover:bg-purple-400/10"
+                className="border-indigo-500/40 text-indigo-300 hover:border-indigo-400 hover:bg-indigo-400/10"
                 onClick={() => setIsUpgradeModalOpen(true)}
               >
                 <span className="text-xs">View Details</span>
@@ -221,7 +221,7 @@ const BillingAndSubscriptionsPage = () => {
             {enterpriseStatus?.status === 'APPROVED' && enterpriseStatus.stripePaymentLink ? (
               <Button
                 variant="accent"
-                className="mt-2 shrink-0 bg-purple-600 hover:bg-purple-700 text-white border-transparent sm:mt-0 font-semibold"
+                className="mt-2 shrink-0 bg-accent hover:bg-accent-strong text-white border-transparent sm:mt-0 font-semibold"
                 onClick={() => {
                   if (enterpriseStatus.stripePaymentLink) {
                     window.location.href = enterpriseStatus.stripePaymentLink;
@@ -296,7 +296,7 @@ const BillingAndSubscriptionsPage = () => {
                   Enterprise Inactive
                 </span>
               ) : isPro && isActive && !isCancelling ? (
-                <span className="text-accent border-accent/30 bg-accent/20 h-fit rounded-full border px-2 py-0.5 text-xs font-medium">
+                <span className="text-indigo-400 border-accent/30 bg-accent/20 h-fit rounded-full border px-2 py-0.5 text-xs font-medium">
                   Active
                 </span>
               ) : isPro && isCancelling ? (
@@ -336,7 +336,7 @@ const BillingAndSubscriptionsPage = () => {
               </div>
               <div className="border-border h-2 w-full rounded-full border">
                 <div
-                  className="bg-chart-gradient h-full rounded-full transition-all duration-500"
+                  className="bg-accent h-full rounded-full transition-all duration-500"
                   style={{ width: `${percentage}%` }}
                 ></div>
               </div>
@@ -422,12 +422,12 @@ const BillingAndSubscriptionsPage = () => {
             {enterpriseStatus?.status === 'APPROVED' && enterpriseStatus.stripePaymentLink ? (
               <>
                 <div className="flex items-center gap-4">
-                  <div className="bg-purple-500/10 border-purple-500/20 flex h-10 w-16 shrink-0 items-center justify-center rounded-lg border">
+                  <div className="bg-indigo-500/10 border-indigo-500/20 flex h-10 w-16 shrink-0 items-center justify-center rounded-lg border">
                     <Icon
                       icon="lucide:credit-card"
                       width="24"
                       height="24px"
-                      className="text-purple-400"
+                      className="text-indigo-400"
                     ></Icon>
                   </div>
                   <div className="flex flex-col gap-0.5">
@@ -435,7 +435,7 @@ const BillingAndSubscriptionsPage = () => {
                       <span className="text-text-light text-sm font-medium">
                         Payment Pending
                       </span>
-                      <span className="rounded-md border border-purple-500/25 bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-bold text-purple-400 uppercase tracking-wider">
+                      <span className="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
                         APPROVED QUOTE
                       </span>
                     </div>
@@ -447,7 +447,7 @@ const BillingAndSubscriptionsPage = () => {
                 <Button
                   variant="accent"
                   mobileBehavior="full-width"
-                  className="md:w-auto bg-purple-600 hover:bg-purple-700 text-white border-transparent font-semibold"
+                  className="md:w-auto bg-accent hover:bg-accent-strong text-white border-transparent font-semibold"
                   onClick={() => {
                     if (enterpriseStatus.stripePaymentLink) {
                       window.location.href = enterpriseStatus.stripePaymentLink;
@@ -623,7 +623,7 @@ const BillingAndSubscriptionsPage = () => {
             <div className="p-5 md:p-6">
               {isInvoiceLoading ? (
                 <div className="flex justify-center items-center py-6">
-                  <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={24} />
+                  <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={24} />
                 </div>
               ) : invoices.length === 0 ? (
                 <div className="text-center text-text-muted py-6 text-sm">
@@ -661,7 +661,7 @@ const BillingAndSubscriptionsPage = () => {
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
                                 : inv.status === 'open'
                                 ? 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
-                                : 'bg-slate-500/15 text-slate-400 border border-slate-500/20'
+                                : 'bg-neutral-500/15 text-text-muted border border-neutral-500/20'
                             }`}>
                               {inv.status}
                             </span>
@@ -673,7 +673,7 @@ const BillingAndSubscriptionsPage = () => {
                                   href={inv.pdfUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border bg-bg/50 hover:bg-bg hover:text-accent text-xs font-medium transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border bg-bg/50 hover:bg-bg hover:text-indigo-400 text-xs font-medium transition-colors"
                                 >
                                   <Icon icon="lucide:download" width={12} />
                                   <span>PDF</span>
@@ -684,7 +684,7 @@ const BillingAndSubscriptionsPage = () => {
                                   href={inv.hostedInvoiceUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border bg-bg/50 hover:bg-bg hover:text-accent text-xs font-medium transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border bg-bg/50 hover:bg-bg hover:text-indigo-400 text-xs font-medium transition-colors"
                                 >
                                   <Icon icon="lucide:external-link" width={12} />
                                   <span>View</span>

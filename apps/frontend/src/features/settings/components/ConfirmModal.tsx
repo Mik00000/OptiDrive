@@ -46,7 +46,7 @@ export function ConfirmModal({
   const getIconColors = () => {
     switch (variant) {
       case "danger": return { color: "text-error", bg: "bg-error/15" };
-      case "accent": return { color: "text-accent", bg: "bg-accent/15" };
+      case "accent": return { color: "text-indigo-400", bg: "bg-accent/15" };
       default: return { color: "text-primary", bg: "bg-primary/15" };
     }
   };
@@ -70,7 +70,7 @@ export function ConfirmModal({
         {requiredInputText && (
           <div className="flex flex-col gap-2">
             <span className="text-sm font-medium text-text-light">
-              Type <strong className="select-none text-text-light bg-slate-800 px-1.5 py-0.5 rounded border border-border">{requiredInputText}</strong> to confirm:
+              Type <strong className="select-none text-text-light bg-neutral-800 px-1.5 py-0.5 rounded border border-border">{requiredInputText}</strong> to confirm:
             </span>
             <Input 
               value={inputValue}

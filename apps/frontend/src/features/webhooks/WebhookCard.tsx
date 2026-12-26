@@ -42,7 +42,7 @@ export function WebhookCard({
       {/* Header: Name + Active Switch */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Icon icon="lucide:webhook" className="text-accent" width={18} />
+          <Icon icon="lucide:webhook" className="text-indigo-400" width={18} />
           <span className="text-sm font-semibold text-text">{webhook.name}</span>
         </div>
         <Switch
@@ -75,7 +75,7 @@ export function WebhookCard({
           {revealSecret && (
             <button
               onClick={handleCopySecret}
-              className="text-text-muted hover:text-accent p-1"
+              className="text-text-muted hover:text-indigo-400 p-1"
             >
               <Icon icon={isCopied ? 'lucide:check' : 'lucide:copy'} className={isCopied ? 'text-success' : ''} width={14} />
             </button>
@@ -90,7 +90,7 @@ export function WebhookCard({
           {webhook.events.map((event) => (
             <span
               key={event}
-              className="inline-flex items-center rounded-lg bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent border border-accent/15"
+              className="inline-flex items-center rounded-lg bg-accent/10 px-2 py-0.5 text-xs font-medium text-indigo-400 border border-accent/15"
             >
               {event}
             </span>

@@ -89,7 +89,7 @@ export const WebhookTable = ({
                       {isRevealed && (
                         <button
                           onClick={() => handleCopySecret(webhook.id, webhook.secret)}
-                          className="text-text-muted hover:text-accent transition-colors p-1"
+                          className="text-text-muted hover:text-indigo-400 transition-colors p-1"
                           title="Copy secret"
                         >
                           <Icon icon={isCopied ? 'lucide:check' : 'lucide:copy'} className={isCopied ? 'text-success' : ''} width={16} />
@@ -102,7 +102,7 @@ export const WebhookTable = ({
                       {webhook.events.map((event) => (
                         <span
                           key={event}
-                          className="inline-flex items-center rounded-lg bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent border border-accent/15"
+                          className="inline-flex items-center rounded-lg bg-accent/10 px-2 py-0.5 text-xs font-medium text-indigo-400 border border-accent/15"
                         >
                           {event}
                         </span>

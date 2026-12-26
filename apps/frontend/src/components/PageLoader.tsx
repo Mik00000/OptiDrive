@@ -20,7 +20,7 @@ export function PageLoader({ error = false, onRetry }: PageLoaderProps) {
   }, []);
 
   return (
-    <div className="theme-graphite fixed inset-0 z-50 flex items-center justify-center bg-bg p-5 font-landing text-text-muted">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-5 font-landing text-text-muted">
       <div className="flex w-full max-w-sm flex-col items-start gap-5">
         <Image src="/images/logo.svg" alt="OptiDrive" width={40} height={40} />
         {error ? (

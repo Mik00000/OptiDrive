@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, IBM_Plex_Mono, Inter } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { registerStaticIcons } from '@/lib/icons';
@@ -7,11 +7,6 @@ import { registerStaticIcons } from '@/lib/icons';
 if (typeof window !== 'undefined') {
   registerStaticIcons();
 }
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-});
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -46,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.className} ${archivo.variable} ${ibmPlexMono.variable} bg-background`}
+        className={`${archivo.variable} ${ibmPlexMono.variable} font-landing`}
       >
         <AuthProvider>
           {children}

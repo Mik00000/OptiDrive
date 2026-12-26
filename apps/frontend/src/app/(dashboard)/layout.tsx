@@ -179,14 +179,14 @@ export default function DashboardLayout({
           </div>
 
           {isLockedPage && (
-            <div className="absolute inset-0 z-45 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md animate-in fade-in duration-200">
-              <div className="w-full max-w-md rounded-2xl border border-red-500/20 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl animate-in zoom-in-95 duration-200 text-center">
+            <div className="absolute inset-0 z-45 flex items-center justify-center bg-neutral-950/60 p-4 backdrop-blur-md animate-in fade-in duration-200">
+              <div className="w-full max-w-md rounded-2xl border border-red-500/20 bg-neutral-900/90 p-6 shadow-2xl backdrop-blur-xl animate-in zoom-in-95 duration-200 text-center">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400 mb-4 mx-auto shadow-inner">
                   <Icon icon="lucide:lock" width={28} height={28} />
                 </div>
                 <h3 className="text-lg font-bold text-text-light">Workspace is Locked</h3>
                 <p className="text-sm text-text-muted mt-2.5 leading-relaxed">
-                  This workspace has been frozen because you have exceeded the limit of **1 active FREE workspace** per account.
+                  This workspace has been frozen because you have exceeded the limit of <strong>1 active FREE workspace</strong> per account.
                 </p>
                 <p className="text-xs text-text-muted/70 mt-1.5">
                   To restore access, you can either upgrade this workspace or delete it/your other free workspace.
@@ -194,7 +194,7 @@ export default function DashboardLayout({
                 <div className="flex flex-col gap-2.5 mt-6">
                   <Button
                     variant="primary"
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white w-full py-2.5 flex items-center justify-center"
+                    className="bg-accent hover:bg-accent-strong text-white w-full py-2.5 flex items-center justify-center"
                     onClick={() => router.push('/billing')}
                   >
                     <Icon icon="lucide:credit-card" width={16} height={16} />
@@ -202,7 +202,7 @@ export default function DashboardLayout({
                   </Button>
                   <Button
                     variant="bordered"
-                    className="border-slate-700 text-text-light hover:bg-slate-800 hover:border-slate-600 w-full py-2.5 flex items-center justify-center"
+                    className="border-border text-text-light hover:bg-neutral-800 hover:border-neutral-600 w-full py-2.5 flex items-center justify-center"
                     onClick={() => router.push('/settings/project')}
                   >
                     <Icon icon="lucide:trash-2" width={16} height={16} />

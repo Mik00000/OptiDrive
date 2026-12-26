@@ -32,7 +32,7 @@ export function ConfirmModal({
       onClose={onClose}
       title={title}
       icon={isDestructive ? "lucide:alert-triangle" : "lucide:info"}
-      iconColor={isDestructive ? "text-red-500" : "text-accent"}
+      iconColor={isDestructive ? "text-red-500" : "text-indigo-400"}
       iconBg={isDestructive ? "bg-red-500/10" : "bg-accent/10"}
     >
       <p className="text-sm text-text-muted">{description}</p>

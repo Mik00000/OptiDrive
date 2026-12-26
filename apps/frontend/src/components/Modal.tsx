@@ -13,7 +13,7 @@ interface ModalProps {
   title: string;
   /** Іконка у заголовку (iconify id) */
   icon?: string;
-  /** Колір іконки (tailwind клас), наприклад "text-accent" */
+  /** Колір іконки (tailwind клас), наприклад "text-indigo-400" */
   iconColor?: string;
   /** Фон іконки, наприклад "bg-accent/15" */
   iconBg?: string;
@@ -41,7 +41,7 @@ export function Modal({
   onClose,
   title,
   icon,
-  iconColor = "text-accent",
+  iconColor = "text-indigo-400",
   iconBg = "bg-accent/15",
   maxWidth = "max-w-md",
   children,

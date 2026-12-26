@@ -6,7 +6,7 @@ export function SecurityNotice() {
       <Icon
         icon="lucide:shield-alert"
         width={20}
-        className="text-accent mt-0.5 shrink-0"
+        className="text-indigo-400 mt-0.5 shrink-0"
       />
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-text-light">

@@ -231,17 +231,17 @@ export default function AnalyticsPage() {
   return (
     <section className="dashboard-page relative pb-12 print:p-0 print:m-0 print:bg-white print:text-black">
       {/* Printable Report Header (Visible only when printing) */}
-      <div className="hidden print:flex flex-col gap-2 border-b border-gray-300 pb-6 mb-6">
+      <div className="hidden print:flex flex-col gap-2 border-b border-neutral-300 pb-6 mb-6">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-3">
             <span className="text-xl font-bold text-black">OptiDrive</span>
           </div>
-          <span className="text-xs text-gray-500">Workspace Analytics Report</span>
+          <span className="text-xs text-text-muted">Workspace Analytics Report</span>
         </div>
         <h1 className="text-2xl font-extrabold text-black mt-2">
           {stats?.name || 'Workspace'} Analytics
         </h1>
-        <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <div className="flex justify-between text-xs text-text-muted mt-1">
           <span>Period: {timeRange === 'custom' ? `${startDateStr} to ${endDateStr}` : `Last ${timeRange} Days`}</span>
           <span>Generated At: {new Date().toLocaleString()}</span>
         </div>
@@ -251,7 +251,7 @@ export default function AnalyticsPage() {
         <PageHeading title="Analytics & Insights">
           <div className="flex flex-nowrap sm:flex-wrap items-center gap-3 w-max sm:w-auto pb-1 sm:pb-0">
             {/* Preset Ranges */}
-            <div className="inline-flex rounded-lg border border-border bg-slate-900/50 p-1">
+            <div className="inline-flex rounded-lg border border-border bg-neutral-900/50 p-1">
               <button
                 onClick={() => setTimeRange('7')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${timeRange === '7' ? 'bg-accent text-text-light' : 'text-text-muted hover:text-text-light'}`}
@@ -274,7 +274,7 @@ export default function AnalyticsPage() {
 
             {/* Custom Date Picker Fields */}
             {timeRange === 'custom' && (
-              <div className="flex items-center gap-2 bg-slate-900/40 border border-border px-3 py-1 rounded-lg animate-fadeIn text-xs text-text-muted">
+              <div className="flex items-center gap-2 bg-neutral-900/40 border border-border px-3 py-1 rounded-lg animate-fadeIn text-xs text-text-muted">
                 <Input
                   variant="date"
                   value={startDateStr}
@@ -296,7 +296,7 @@ export default function AnalyticsPage() {
               <Button
                 variant="bordered"
                 onClick={handleExportCSV}
-                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-slate-800 text-text-muted hover:text-text-light"
+                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-neutral-800 text-text-muted hover:text-text-light"
                 title="Download CSV report"
               >
                 <Icon icon="lucide:file-spreadsheet" width={14} />
@@ -306,7 +306,7 @@ export default function AnalyticsPage() {
               <Button
                 variant="bordered"
                 onClick={handleExportJSON}
-                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-slate-800 text-text-muted hover:text-text-light"
+                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-neutral-800 text-text-muted hover:text-text-light"
                 title="Download JSON report"
               >
                 <Icon icon="lucide:braces" width={14} />
@@ -316,7 +316,7 @@ export default function AnalyticsPage() {
               <Button
                 variant="bordered"
                 onClick={handlePrintPDF}
-                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-slate-800 text-text-muted hover:text-text-light"
+                className="px-3 h-9 text-xs font-semibold gap-1.5 border-border bg-card hover:bg-neutral-800 text-text-muted hover:text-text-light"
                 title="Print PDF report"
               >
                 <Icon icon="lucide:printer" width={14} />
@@ -326,7 +326,7 @@ export default function AnalyticsPage() {
               <Button 
                 variant="bordered" 
                 onClick={fetchStats} 
-                className="p-2.5 h-9 w-9 flex items-center justify-center border-border bg-card hover:bg-slate-800 text-text-muted hover:text-text-light origin-right"
+                className="p-2.5 h-9 w-9 flex items-center justify-center border-border bg-card hover:bg-neutral-800 text-text-muted hover:text-text-light origin-right"
               >
                 <Icon icon="lucide:refresh-cw" className={isLoading ? 'animate-spin' : ''} width={16} />
               </Button>
@@ -338,7 +338,7 @@ export default function AnalyticsPage() {
       <div className="flex flex-col gap-6 p-8 print:p-0">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-32 gap-3 print:hidden">
-            <Icon icon="line-md:loading-twotone-loop" className="text-accent" width={48} />
+            <Icon icon="line-md:loading-twotone-loop" className="text-indigo-400" width={48} />
             <span className="text-sm font-semibold text-text-muted">Loading Analytics...</span>
           </div>
         ) : stats ? (
@@ -354,7 +354,7 @@ export default function AnalyticsPage() {
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-gray-500 hidden print:block uppercase">Total Requests</span>
+                  <span className="text-xs font-bold text-text-muted hidden print:block uppercase">Total Requests</span>
                   <span className="text-3xl font-extrabold text-text-light print:text-black font-mono">
                     {filteredMetrics.requests}
                   </span>
@@ -379,7 +379,7 @@ export default function AnalyticsPage() {
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-gray-500 hidden print:block uppercase">Success Rate</span>
+                  <span className="text-xs font-bold text-text-muted hidden print:block uppercase">Success Rate</span>
                   <span className={`text-3xl font-extrabold font-mono ${
                     filteredMetrics.successRate >= 99 
                       ? 'text-emerald-400 print:text-green-600' 
@@ -404,7 +404,7 @@ export default function AnalyticsPage() {
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-gray-500 hidden print:block uppercase">Total Bytes Saved</span>
+                  <span className="text-xs font-bold text-text-muted hidden print:block uppercase">Total Bytes Saved</span>
                   <span className="text-3xl font-extrabold text-text-light print:text-black font-mono">
                     {formatBytes(filteredMetrics.savedBytes)}
                   </span>
@@ -419,12 +419,12 @@ export default function AnalyticsPage() {
               <div className="p-6 bg-card border border-border rounded-2xl flex flex-col gap-3 shadow-lg print:border-gray-300 print:shadow-none">
                 <div className="flex justify-between items-center print:hidden">
                   <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Active Files</span>
-                  <div className="h-8 w-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                  <div className="h-8 w-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
                     <Icon icon="lucide:image" width={16} />
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-gray-500 hidden print:block uppercase">Total Files</span>
+                  <span className="text-xs font-bold text-text-muted hidden print:block uppercase">Total Files</span>
                   <span className="text-3xl font-extrabold text-text-light print:text-black font-mono">
                     {stats.totalFiles}
                   </span>
@@ -453,12 +453,12 @@ export default function AnalyticsPage() {
                           <stop offset="95%" stopColor="#ef4444" stopOpacity={0.01}/>
                         </linearGradient>
                       </defs>
-                      <CartesianGrid vertical={false} stroke="#1e293b" opacity={0.3} className="print:hidden" />
-                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 11 }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 11 }} />
+                      <CartesianGrid vertical={false} stroke="#303030" opacity={0.3} className="print:hidden" />
+                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#a8a8a8", fontSize: 11 }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fill: "#a8a8a8", fontSize: 11 }} />
                       <Tooltip
-                        contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '12px' }}
-                        labelStyle={{ color: '#94a3b8', fontSize: 12, fontWeight: 'bold' }}
+                        contentStyle={{ backgroundColor: '#1b1b1b', border: '1px solid #404040', borderRadius: '12px' }}
+                        labelStyle={{ color: '#a8a8a8', fontSize: 12, fontWeight: 'bold' }}
                       />
                       <Area type="monotone" name="Success" dataKey="successRequests" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorSuccess)" />
                       <Area type="monotone" name="Errors" dataKey="errorRequests" stroke="#ef4444" strokeWidth={2} fillOpacity={1} fill="url(#colorError)" />
@@ -480,12 +480,12 @@ export default function AnalyticsPage() {
                           <stop offset="95%" stopColor="#6366f1" stopOpacity={0.01}/>
                         </linearGradient>
                       </defs>
-                      <CartesianGrid vertical={false} stroke="#1e293b" opacity={0.3} className="print:hidden" />
-                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 11 }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 11 }} tickFormatter={(val) => formatBytes(val, 0)} />
+                      <CartesianGrid vertical={false} stroke="#303030" opacity={0.3} className="print:hidden" />
+                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#a8a8a8", fontSize: 11 }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fill: "#a8a8a8", fontSize: 11 }} tickFormatter={(val) => formatBytes(val, 0)} />
                       <Tooltip
-                        contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '12px' }}
-                        labelStyle={{ color: '#94a3b8', fontSize: 12, fontWeight: 'bold' }}
+                        contentStyle={{ backgroundColor: '#1b1b1b', border: '1px solid #404040', borderRadius: '12px' }}
+                        labelStyle={{ color: '#a8a8a8', fontSize: 12, fontWeight: 'bold' }}
                         formatter={(value) => [formatBytes(Number(value)), 'Saved']}
                       />
                       <Area type="monotone" name="Bytes Saved" dataKey="bytesSaved" stroke="#6366f1" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSaved)" />
@@ -519,7 +519,7 @@ export default function AnalyticsPage() {
                             ))}
                           </Pie>
                           <Tooltip
-                            contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '12px' }}
+                            contentStyle={{ backgroundColor: '#1b1b1b', border: '1px solid #404040', borderRadius: '12px' }}
                             formatter={(value, name, props) => [
                               `${value} files (${formatBytes(props.payload.optimizedBytes)})`,
                               name
@@ -566,7 +566,7 @@ export default function AnalyticsPage() {
                         pieData.map((item, index) => {
                           const savingsPercent = item.originalBytes > 0 ? ((item.originalBytes - item.optimizedBytes) / item.originalBytes) * 100 : 0;
                           return (
-                            <tr key={item.name} className="hover:bg-slate-900/30 print:hover:bg-transparent transition-colors">
+                            <tr key={item.name} className="hover:bg-neutral-900/30 print:hover:bg-transparent transition-colors">
                               <td className="py-3 flex items-center gap-2 font-bold text-text-light print:text-black">
                                 <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                                 {item.name}

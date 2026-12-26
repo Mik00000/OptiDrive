@@ -23,7 +23,7 @@ const RecentActivity = ({ activities = [] }: RecentActivityProps) => {
         {activities.length > 5 && (
           <Button 
             variant="ghost" 
-            className="text-accent"
+            className="text-indigo-400"
             onClick={() => setShowAll(!showAll)}
           >
             {showAll ? 'Show Less' : 'View All'}

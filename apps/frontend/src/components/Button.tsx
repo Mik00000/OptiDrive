@@ -28,8 +28,8 @@ export function Button({
     accent: 'bg-accent hover:brightness-110 text-white',
     bordered:
       'bg-none border border-border hover:bg-white/5 text-text-light',
-    destructive: 'bg-error hover:bg-red-500 text-white',
-    danger: 'bg-error hover:bg-red-500 text-white',
+    destructive: 'bg-red-600 hover:bg-red-700 text-white',
+    danger: 'bg-red-600 hover:bg-red-700 text-white',
     ghost:
       'bg-none border-none hover:bg-white/5 text-text-light',
     success: 'bg-success hover:bg-green-600 text-white',

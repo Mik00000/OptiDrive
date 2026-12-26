@@ -107,7 +107,7 @@ export const NotificationsTab = () => {
   if (isLoading) {
     return (
       <div className="flex h-48 items-center justify-center">
-        <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={32} />
+        <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={32} />
       </div>
     );
   }
@@ -133,7 +133,7 @@ export const NotificationsTab = () => {
           <div className="flex items-start sm:items-center justify-between gap-4 pt-1">
             <div className="flex flex-col gap-1">
               <span className="text-text-light font-medium flex items-center gap-2">
-                <Icon icon="lucide:mail" className="text-accent" width={16} />
+                <Icon icon="lucide:mail" className="text-indigo-400" width={16} />
                 Weekly Usage Summary
               </span>
               <p className="text-text-muted text-xs leading-normal">
@@ -184,7 +184,7 @@ export const NotificationsTab = () => {
           <div className="flex items-start sm:items-center justify-between gap-4 pt-5 pb-1">
             <div className="flex flex-col gap-1">
               <span className="text-text-light font-medium flex items-center gap-2">
-                <Icon icon="lucide:credit-card" className="text-purple-500" width={16} />
+                <Icon icon="lucide:credit-card" className="text-indigo-400" width={16} />
                 Billing Invoices & receipts
               </span>
               <p className="text-text-muted text-xs leading-normal">
@@ -229,7 +229,7 @@ export const NotificationsTab = () => {
               </p>
             </div>
             {isAlertsSaving && (
-              <span className="text-xs text-accent font-medium flex items-center gap-1.5 bg-accent/10 border border-accent/25 rounded-full px-2.5 py-1 shrink-0">
+              <span className="text-xs text-indigo-400 font-medium flex items-center gap-1.5 bg-accent/10 border border-accent/25 rounded-full px-2.5 py-1 shrink-0">
                 <Icon icon="lucide:loader-2" className="animate-spin" width={12} height={12} />
                 Saving...
               </span>
@@ -243,7 +243,7 @@ export const NotificationsTab = () => {
               <div className="flex items-start sm:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <span className="text-text-light font-medium flex items-center gap-2">
-                    <Icon icon="lucide:database" className="text-accent" width={16} />
+                    <Icon icon="lucide:database" className="text-indigo-400" width={16} />
                     Storage Limit warning
                   </span>
                   <p className="text-text-muted text-xs leading-normal">
@@ -369,7 +369,7 @@ export const NotificationsTab = () => {
               <div className="flex items-start sm:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <span className="text-text-light font-medium flex items-center gap-2">
-                    <Icon icon="lucide:zap" className="text-purple-500" width={16} />
+                    <Icon icon="lucide:zap" className="text-indigo-400" width={16} />
                     Optimizations Quota warning
                   </span>
                   <p className="text-text-muted text-xs leading-normal">

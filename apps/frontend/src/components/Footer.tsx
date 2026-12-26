@@ -12,7 +12,7 @@ export default function Footer() {
           {/* Company Info */}
           <div className="flex-[2] flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="size-8 bg-accent rounded-md flex items-center justify-center shadow-md shadow-accent/20">
+              <div className="size-8 bg-accent rounded-md flex items-center justify-center">
                 <Icon icon="lucide:zap" width={15} height={15} className="text-white" />
               </div>
               <span className="font-headings font-bold text-base text-text-light">OptiDrive</span>

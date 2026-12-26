@@ -46,7 +46,7 @@ export default function LandingPage() {
   const accountLabel = isAuthenticated ? 'Open dashboard' : 'Create free account';
 
   return (
-    <div className="theme-graphite flex min-h-screen w-full flex-col bg-bg font-landing text-text-muted">
+    <div className="flex min-h-screen w-full flex-col bg-bg font-landing text-text-muted">
       <LandingNav />
 
       <main>

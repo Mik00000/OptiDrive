@@ -48,34 +48,34 @@ export default function AnalyticsChart({ stats }: AnalyticsChartProps) {
             <defs>
               <linearGradient id="colorRequests" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#4f46e5" stopOpacity={1} />
-                <stop offset="100%" stopColor="#2c277f" stopOpacity={1} />
+                <stop offset="100%" stopColor="#4338ca" stopOpacity={1} />
               </linearGradient>
               
               <linearGradient id="fillRequests" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#4f46e5" stopOpacity={0.4} />
-                <stop offset="100%" stopColor="#2c277f" stopOpacity={0.05} />
+                <stop offset="100%" stopColor="#4338ca" stopOpacity={0.05} />
               </linearGradient>
             </defs>
 
-            <CartesianGrid vertical={false} stroke="#1f2937" strokeDasharray="3 3" opacity={0.3} />
+            <CartesianGrid vertical={false} stroke="#1b1b1b" strokeDasharray="3 3" opacity={0.3} />
 
             <XAxis 
               dataKey="name" 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: "#6b7280", fontSize: 12 }}
+              tick={{ fill: "#a8a8a8", fontSize: 12 }}
               dy={10}
             />
             <YAxis 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: "#6b7280", fontSize: 12 }}
+              tick={{ fill: "#a8a8a8", fontSize: 12 }}
               ticks={ticks}
               tickFormatter={(value) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toString()}
             />
             <Tooltip 
-              contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }}
-              itemStyle={{ color: '#e2e8f0' }}
+              contentStyle={{ backgroundColor: '#303030', border: '1px solid #404040', borderRadius: '8px' }}
+              itemStyle={{ color: '#f4f4f4' }}
             />
             <Area
               type="monotone"

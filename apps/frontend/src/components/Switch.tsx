@@ -32,7 +32,7 @@ export default function Switch({ initialChecked = false, onChange }: SwitchProps
       <span className="sr-only">Toggle setting</span>
       <span
         className={`
-          ${enabled ? 'translate-x-5 bg-bg' : 'translate-x-0 bg-text-muted'}
+          ${enabled ? 'translate-x-5 bg-white' : 'translate-x-0 bg-text-muted'}
           pointer-events-none inline-block h-5 w-5 transform rounded-full shadow ring-0 transition duration-200 ease-in-out
         `}
       />

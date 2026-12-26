@@ -23,7 +23,7 @@ export function ApiKeyCard({
       {/* Header: name + permission badge */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Icon icon="lucide:key-round" className="text-accent" width={16} />
+          <Icon icon="lucide:key-round" className="text-indigo-400" width={16} />
           <span className="text-sm font-semibold text-text-light">
             {apiKey.name}
           </span>

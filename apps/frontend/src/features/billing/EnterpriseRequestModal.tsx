@@ -269,7 +269,7 @@ export function EnterpriseRequestModal({
             placeholder="Tell us about any specific needs (e.g., custom S3 integration, dedicated domains, custom SLAs)..."
             value={formData.message}
             onChange={handleChange}
-            className="px-3 py-2 w-full rounded-xl border border-slate-700 bg-bg text-text-light placeholder:text-text-muted text-sm outline-none focus:border-accent transition-all duration-200 resize-none min-h-[80px]"
+            className="px-3 py-2 w-full rounded-xl border border-border bg-bg text-text-light placeholder:text-text-muted text-sm outline-none focus:border-accent transition-all duration-200 resize-none min-h-[80px]"
           />
         </div>
 

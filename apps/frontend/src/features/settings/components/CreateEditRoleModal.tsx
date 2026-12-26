@@ -148,7 +148,7 @@ export function CreateEditRoleModal({ isOpen, onClose, onSuccess, initialData, m
                       {isSelected && <Icon icon="lucide:check" width="12" height="12" className="text-black" />}
                     </div>
                     <div className="flex flex-col gap-0.5">
-                      <span className={`text-sm font-medium ${isSelected ? 'text-accent' : 'text-text-light'}`}>
+                      <span className={`text-sm font-medium ${isSelected ? 'text-indigo-400' : 'text-text-light'}`}>
                         {permission.replace(/_/g, ' ')}
                       </span>
                     </div>

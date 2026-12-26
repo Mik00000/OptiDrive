@@ -121,7 +121,7 @@ export default function WebhooksPage() {
           {showDocs && (
             <div className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-text-secondary animate-fadeIn">
               <div className="flex items-start gap-3">
-                <Icon icon="lucide:info" className="text-accent shrink-0 mt-0.5" width={20} />
+                <Icon icon="lucide:info" className="text-indigo-400 shrink-0 mt-0.5" width={20} />
                 <div className="flex-1">
                   <h4 className="text-sm font-semibold text-text">How to set up webhook receiver?</h4>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
@@ -130,7 +130,7 @@ export default function WebhooksPage() {
                   </p>
                   <h5 className="text-xs font-semibold text-text mt-3">Signature Verification (Security)</h5>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Each request is signed using your Webhook **Secret Key** (HMAC-SHA256) in the
+                    Each request is signed using your Webhook <strong>Secret Key</strong> (HMAC-SHA256) in the
                     `X-OptiDrive-Signature` header. We strongly recommend verifying this signature on your server:
                   </p>
                   <pre className="text-[11px] bg-sidebar rounded-xl border border-border p-3.5 mt-2.5 overflow-x-auto font-mono text-text-secondary leading-normal">
@@ -160,11 +160,11 @@ app.post('/webhook', (req, res) => {
 
           {isLoading ? (
             <div className="flex h-48 items-center justify-center">
-              <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={32} />
+              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={32} />
             </div>
           ) : webhooks.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 md:p-12 text-center max-w-md mx-auto w-full">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent mb-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-indigo-400 mb-4">
                 <Icon icon="lucide:webhook" width={24} />
               </div>
               <h3 className="text-base font-semibold text-text-light">No webhooks created</h3>

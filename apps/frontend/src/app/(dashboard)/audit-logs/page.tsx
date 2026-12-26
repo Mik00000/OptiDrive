@@ -35,13 +35,13 @@ const ACTION_BADGES: Record<string, { bg: string; text: string; icon: string }> 
   FILE_DELETED: { bg: 'bg-rose-500/10 border-rose-500/20 text-rose-400', text: 'Delete', icon: 'lucide:trash-2' },
   KEY_GENERATED: { bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', text: 'Key Created', icon: 'lucide:key' },
   KEY_REVOKED: { bg: 'bg-amber-500/10 border-amber-500/20 text-amber-400', text: 'Key Revoked', icon: 'lucide:key-round' },
-  PLAN_UPGRADED: { bg: 'bg-purple-500/10 border-purple-500/20 text-purple-400', text: 'Plan Upgrade', icon: 'lucide:trending-up' },
-  SETTING_CHANGED: { bg: 'bg-blue-500/10 border-blue-500/20 text-blue-400', text: 'Setting', icon: 'lucide:settings' },
-  MEMBER_INVITED: { bg: 'bg-sky-500/10 border-sky-500/20 text-sky-400', text: 'Invite', icon: 'lucide:user-plus' },
+  PLAN_UPGRADED: { bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', text: 'Plan Upgrade', icon: 'lucide:trending-up' },
+  SETTING_CHANGED: { bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', text: 'Setting', icon: 'lucide:settings' },
+  MEMBER_INVITED: { bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', text: 'Invite', icon: 'lucide:user-plus' },
   MEMBER_JOINED: { bg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400', text: 'Member Join', icon: 'lucide:user-check' },
   MEMBER_REMOVED: { bg: 'bg-rose-500/10 border-rose-500/20 text-rose-400', text: 'Member Remove', icon: 'lucide:user-minus' },
-  MEMBER_LEFT: { bg: 'bg-slate-500/10 border-slate-500/20 text-slate-400', text: 'Member Left', icon: 'lucide:log-out' },
-  OWNERSHIP_TRANSFERRED: { bg: 'bg-violet-500/10 border-violet-500/20 text-violet-400', text: 'Ownership', icon: 'lucide:arrow-right-left' },
+  MEMBER_LEFT: { bg: 'bg-neutral-500/10 border-neutral-500/20 text-text-muted', text: 'Member Left', icon: 'lucide:log-out' },
+  OWNERSHIP_TRANSFERRED: { bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', text: 'Ownership', icon: 'lucide:arrow-right-left' },
   WORKSPACE_CREATED: { bg: 'bg-teal-500/10 border-teal-500/20 text-teal-400', text: 'Create WS', icon: 'lucide:plus-circle' },
 };
 
@@ -115,15 +115,14 @@ export default function AuditLogsPage() {
   if (!isEnterprise) {
     return (
       <section className="dashboard-page flex flex-col items-center justify-center p-8 min-h-[80vh] relative">
-        <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 via-transparent to-indigo-500/5 -z-10" />
         
         <div className="max-w-md w-full bg-card/60 backdrop-blur-md border border-border p-8 rounded-2xl flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
-          <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-accent to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-accent/25 mb-6 animate-pulse">
+          <div className="h-16 w-16 rounded-2xl bg-accent flex items-center justify-center text-white mb-6 animate-pulse">
             <Icon icon="lucide:shield-alert" width={32} />
           </div>
           
           <h2 className="text-xl font-bold text-text-light">Workspace Audit Logs</h2>
-          <span className="inline-block mt-2 px-2.5 py-1 text-[10px] font-extrabold uppercase bg-purple-500/10 border border-purple-500/25 text-purple-400 rounded-md tracking-wider">
+          <span className="inline-block mt-2 px-2.5 py-1 text-[10px] font-extrabold uppercase bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 rounded-md tracking-wider">
             Enterprise Plan Feature
           </span>
 
@@ -131,17 +130,17 @@ export default function AuditLogsPage() {
             Gain full visibility into team actions, uploads, setting updates, API key generations, and configuration changes with OptiDrive security auditing.
           </p>
 
-          <div className="w-full flex flex-col gap-3.5 my-6 text-left text-xs bg-slate-950/40 border border-border p-4.5 rounded-xl text-text-muted">
+          <div className="w-full flex flex-col gap-3.5 my-6 text-left text-xs bg-neutral-950/40 border border-border p-4.5 rounded-xl text-text-muted">
             <div className="flex items-center gap-2">
-              <Icon icon="lucide:check" className="text-accent shrink-0" width={16} />
+              <Icon icon="lucide:check" className="text-indigo-400 shrink-0" width={16} />
               <span>Full immutable activity history log</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon icon="lucide:check" className="text-accent shrink-0" width={16} />
+              <Icon icon="lucide:check" className="text-indigo-400 shrink-0" width={16} />
               <span>Filter by actor (member), action type, and date</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon icon="lucide:check" className="text-accent shrink-0" width={16} />
+              <Icon icon="lucide:check" className="text-indigo-400 shrink-0" width={16} />
               <span>Compliance-ready CSV and JSON log export</span>
             </div>
           </div>
@@ -165,7 +164,7 @@ export default function AuditLogsPage() {
           <Button
             variant="bordered"
             onClick={() => fetchLogs(page)}
-            className="p-2.5 h-9 w-9 flex items-center justify-center border-border bg-card hover:bg-slate-800 text-text-muted hover:text-text-light origin-right"
+            className="p-2.5 h-9 w-9 flex items-center justify-center border-border bg-card hover:bg-neutral-800 text-text-muted hover:text-text-light origin-right"
           >
             <Icon icon="lucide:refresh-cw" className={isLoading ? 'animate-spin' : ''} width={16} />
           </Button>
@@ -182,7 +181,7 @@ export default function AuditLogsPage() {
                 placeholder="Search logs..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pr-8 text-xs text-text-light bg-slate-950/20 h-9"
+                className="w-full pr-8 text-xs text-text-light bg-neutral-950/20 h-9"
               />
               {search && (
                 <button
@@ -272,7 +271,7 @@ export default function AuditLogsPage() {
                   <tr>
                     <td colSpan={4} className="py-16 text-center text-text-muted">
                       <div className="flex justify-center items-center gap-2">
-                        <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={18} />
+                        <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={18} />
                         <span>Loading audit logs...</span>
                       </div>
                     </td>
@@ -288,12 +287,12 @@ export default function AuditLogsPage() {
                 ) : (
                   logs.map((log) => {
                     const badge = ACTION_BADGES[log.type] || {
-                      bg: 'bg-slate-500/10 border-slate-500/20 text-slate-400',
+                      bg: 'bg-neutral-500/10 border-neutral-500/20 text-text-muted',
                       text: log.type,
                       icon: 'lucide:info'
                     };
                     return (
-                      <tr key={log.id} className="hover:bg-slate-900/30 transition-colors">
+                      <tr key={log.id} className="hover:bg-neutral-900/30 transition-colors">
                         <td className="p-4 pl-6 text-text-muted font-mono whitespace-nowrap">
                           {format(new Date(log.createdAt), 'yyyy-MM-dd HH:mm:ss')}
                         </td>
@@ -338,7 +337,7 @@ export default function AuditLogsPage() {
           <div className="md:hidden flex flex-col gap-4">
             {isLoading ? (
               <div className="py-16 text-center text-text-muted flex justify-center items-center gap-2">
-                <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={18} />
+                <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={18} />
                 <span>Loading audit logs...</span>
               </div>
             ) : errorMsg ? (
@@ -348,12 +347,12 @@ export default function AuditLogsPage() {
             ) : (
               logs.map((log) => {
                 const badge = ACTION_BADGES[log.type] || {
-                  bg: 'bg-slate-500/10 border-slate-500/20 text-slate-400',
+                  bg: 'bg-neutral-500/10 border-neutral-500/20 text-text-muted',
                   text: log.type,
                   icon: 'lucide:info'
                 };
                 return (
-                  <div key={log.id} className="bg-card border border-border p-4 rounded-xl flex flex-col gap-3 shadow-sm hover:bg-slate-900/10 transition-colors">
+                  <div key={log.id} className="bg-card border border-border p-4 rounded-xl flex flex-col gap-3 shadow-sm hover:bg-neutral-900/10 transition-colors">
                     <div className="flex justify-between items-start gap-2">
                       <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 ${badge.bg}`}>
                         <Icon icon={badge.icon} width={11} />
@@ -419,7 +418,7 @@ export default function AuditLogsPage() {
                       className={`h-7 w-7 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
                         page === i + 1
                           ? 'bg-accent border-accent text-white'
-                          : 'border-border bg-slate-900/20 text-text-muted hover:text-text-light'
+                          : 'border-border bg-neutral-900/20 text-text-muted hover:text-text-light'
                       }`}
                     >
                       {i + 1}

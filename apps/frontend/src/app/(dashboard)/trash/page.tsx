@@ -238,8 +238,8 @@ export default function TrashPage() {
       <div className="flex flex-col gap-6 p-8 pb-8 animate-in fade-in duration-350">
         {isMigrating ? (
           <div className="bg-card border border-border rounded-2xl p-12 flex flex-col items-center justify-center text-center shadow-lg animate-fadeIn">
-            <div className="h-14 w-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4">
-              <Icon icon="line-md:loading-twotone-loop" className="text-blue-400" width={26} />
+            <div className="h-14 w-14 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4">
+              <Icon icon="line-md:loading-twotone-loop" className="text-indigo-400" width={26} />
             </div>
             <h3 className="text-lg font-semibold text-text-light">
               {activeWorkspace?.migrationStatus === 'REVERTING' ? 'Reverting Storage...' : 'Migration in Progress...'}
@@ -254,8 +254,8 @@ export default function TrashPage() {
         ) : (
           <div className="bg-card border border-border rounded-2xl overflow-hidden min-w-0 w-full shadow-lg">
           {/* Top Banner Notice */}
-          <div className="bg-slate-900/40 px-6 py-4 border-b border-border flex items-center gap-3">
-            <Icon icon="lucide:info" className="text-accent shrink-0" width={20} />
+          <div className="bg-neutral-900/40 px-6 py-4 border-b border-border flex items-center gap-3">
+            <Icon icon="lucide:info" className="text-indigo-400 shrink-0" width={20} />
             <p className="text-sm text-text-muted leading-relaxed">
               Items in the Recycle Bin will be automatically and permanently deleted after{' '}
               <span className="text-text-light font-semibold">{activeWorkspace?.plan === 'FREE' ? 7 : activeWorkspace?.plan === 'PRO' ? 30 : 90} days</span>. All items in the bin
@@ -277,7 +277,7 @@ export default function TrashPage() {
                       setSelectedIds(new Set());
                       setForceSelectionMode(false);
                     }}
-                    className="h-8 px-3 text-xs border-blue-500/30 text-blue-400 hover:bg-blue-950/20"
+                    className="h-8 px-3 text-xs border-indigo-500/30 text-indigo-400 hover:bg-indigo-950/20"
                   >
                     Cancel
                   </Button>
@@ -300,11 +300,11 @@ export default function TrashPage() {
               <thead>
                 {selectedIds.size > 0 ? (
                   // Unified Bulk Action Header (identical to Media Library page)
-                  <tr className="border-y border-blue-500/30 bg-blue-950/20 text-sm font-semibold text-blue-400 animate-in fade-in duration-200">
+                  <tr className="border-y border-indigo-500/30 bg-indigo-950/20 text-sm font-semibold text-indigo-400 animate-in fade-in duration-200">
                     <th className="w-14 px-6 py-4 text-center align-middle">
                       <button
                         onClick={handleSelectAll}
-                        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border border-blue-600 bg-blue-600 text-white align-middle transition-colors"
+                        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border border-accent bg-accent text-white align-middle transition-colors"
                       >
                         {isAllSelected ? (
                           <Icon icon="lucide:check" width={14} className="stroke-[3]" />
@@ -315,12 +315,12 @@ export default function TrashPage() {
                     </th>
                     <th colSpan={5} className="px-4 py-4 text-left align-middle font-semibold text-text-light">
                       <div className="flex items-center gap-4">
-                        <span className="text-sm font-semibold text-blue-300">{selectedIds.size} item(s) selected</span>
-                        <div className="h-5 w-px bg-blue-500/30"></div>
+                        <span className="text-sm font-semibold text-indigo-300">{selectedIds.size} item(s) selected</span>
+                        <div className="h-5 w-px bg-indigo-500/30"></div>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={handleRestoreBulk}
-                            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition-colors cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 transition-colors cursor-pointer"
                           >
                             <Icon icon="lucide:rotate-ccw" width={16} />
                             <span>Restore Selected</span>
@@ -340,11 +340,11 @@ export default function TrashPage() {
                   </tr>
                 ) : (
                   // Normal headers row styled with text-sm & Sentence Case
-                  <tr className="border-border text-text-light/95 border-y text-sm font-medium bg-slate-950/20">
+                  <tr className="border-border text-text-light/95 border-y text-sm font-medium bg-neutral-950/20">
                     <th className="w-14 px-6 py-4">
                       <button
                         onClick={handleSelectAll}
-                        className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isAllSelected ? 'border-blue-600 bg-blue-600 text-white' : isSomeSelected ? 'border-blue-600/50 bg-blue-600/20 text-blue-400' : 'bg-bg border-border hover:border-text-muted'}`}
+                        className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isAllSelected ? 'border-accent bg-accent text-white' : isSomeSelected ? 'border-indigo-600/50 bg-indigo-600/20 text-indigo-400' : 'bg-bg border-border hover:border-text-muted'}`}
                       >
                         {isAllSelected && <Icon icon="lucide:check" width={14} className="stroke-[3]" />}
                         {isSomeSelected && <Icon icon="lucide:minus" width={14} className="stroke-[3]" />}
@@ -365,31 +365,31 @@ export default function TrashPage() {
                   Array.from({ length: 4 }).map((_, i) => (
                     <tr key={i} className="animate-pulse">
                       <td className="px-6 py-4">
-                        <div className="h-5 w-5 rounded bg-slate-800" />
+                        <div className="h-5 w-5 rounded bg-neutral-800" />
                       </td>
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-lg bg-slate-800" />
+                          <div className="h-10 w-10 rounded-lg bg-neutral-800" />
                           <div className="flex flex-col gap-1.5">
-                            <div className="h-4.5 w-36 rounded bg-slate-800" />
-                            <div className="h-3.5 w-20 rounded bg-slate-850" />
+                            <div className="h-4.5 w-36 rounded bg-neutral-800" />
+                            <div className="h-3.5 w-20 rounded bg-neutral-900" />
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-4">
-                        <div className="h-4.5 w-28 rounded bg-slate-800" />
+                        <div className="h-4.5 w-28 rounded bg-neutral-800" />
                       </td>
                       <td className="px-4 py-4">
-                        <div className="h-4.5 w-12 rounded bg-slate-800" />
+                        <div className="h-4.5 w-12 rounded bg-neutral-800" />
                       </td>
                       <td className="px-4 py-4">
-                        <div className="h-4.5 w-12 rounded bg-slate-800" />
+                        <div className="h-4.5 w-12 rounded bg-neutral-800" />
                       </td>
                       <td className="px-4 py-4">
-                        <div className="h-5.5 w-10 rounded-full bg-slate-800" />
+                        <div className="h-5.5 w-10 rounded-full bg-neutral-800" />
                       </td>
                       <td className="px-6 py-4">
-                        <div className="h-9 w-20 rounded bg-slate-800 ml-auto" />
+                        <div className="h-9 w-20 rounded bg-neutral-800 ml-auto" />
                       </td>
                     </tr>
                   ))
@@ -398,7 +398,7 @@ export default function TrashPage() {
                   <tr>
                     <td colSpan={7} className="text-center py-20">
                       <div className="flex flex-col items-center gap-4 max-w-sm mx-auto animate-in fade-in">
-                        <div className="h-16 w-16 rounded-full bg-slate-900 border border-border flex items-center justify-center text-text-muted shadow-inner">
+                        <div className="h-16 w-16 rounded-full bg-neutral-900 border border-border flex items-center justify-center text-text-muted shadow-inner">
                           <Icon icon="lucide:trash-2" width={32} />
                         </div>
                         <h3 className="text-text-light font-bold text-lg">
@@ -429,12 +429,12 @@ export default function TrashPage() {
                         <tr
                           key={folder.id}
                           onClick={() => handleSelectRow(folder.id)}
-                          className={`group hover:bg-slate-900/35 transition-colors cursor-pointer border-b border-border/40 ${isSelected ? 'bg-blue-500/5 hover:bg-blue-500/10' : ''}`}
+                          className={`group hover:bg-neutral-900/35 transition-colors cursor-pointer border-b border-border/40 ${isSelected ? 'bg-indigo-500/5 hover:bg-indigo-500/10' : ''}`}
                         >
                           <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => handleSelectRow(folder.id)}
-                              className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'bg-bg border-border hover:border-text-muted'}`}
+                              className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isSelected ? 'border-accent bg-accent text-white' : 'bg-bg border-border hover:border-text-muted'}`}
                             >
                               {isSelected && <Icon icon="lucide:check" width={14} className="stroke-[3]" />}
                             </button>
@@ -447,12 +447,12 @@ export default function TrashPage() {
                                   backgroundColor: folder.color ? `${folder.color}15` : undefined,
                                   color: folder.color || undefined
                                 }}
-                                className="bg-sidebar border-border text-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors"
+                                className="bg-sidebar border-border text-indigo-400 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors"
                               >
                                 <Icon icon="lucide:folder" width={22} height={22} />
                               </div>
                               <div className="flex flex-col min-w-0">
-                                <span className="text-sm font-semibold text-text-light truncate max-w-xs group-hover:text-accent transition-colors">
+                                <span className="text-sm font-semibold text-text-light truncate max-w-xs group-hover:text-indigo-400 transition-colors">
                                   {folder.name}
                                 </span>
                                 <span className="text-xs text-text-muted mt-0.5 font-medium">
@@ -476,7 +476,7 @@ export default function TrashPage() {
                                 -{savingsVal.toFixed(0)}%
                               </span>
                             ) : (
-                              <span className="inline-flex items-center justify-center rounded-full border border-slate-500/20 bg-slate-500/10 px-2.5 py-0.5 text-xs font-semibold text-slate-400">
+                              <span className="inline-flex items-center justify-center rounded-full border border-neutral-500/20 bg-neutral-500/10 px-2.5 py-0.5 text-xs font-semibold text-text-muted">
                                 0%
                               </span>
                             )}
@@ -519,19 +519,19 @@ export default function TrashPage() {
                         <tr 
                           key={file.id} 
                           onClick={() => handleSelectRow(file.id)}
-                          className={`group hover:bg-slate-900/35 transition-colors cursor-pointer border-b border-border/40 ${isSelected ? 'bg-blue-500/5 hover:bg-blue-500/10' : ''}`}
+                          className={`group hover:bg-neutral-900/35 transition-colors cursor-pointer border-b border-border/40 ${isSelected ? 'bg-indigo-500/5 hover:bg-indigo-500/10' : ''}`}
                         >
                           <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => handleSelectRow(file.id)}
-                              className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'bg-bg border-border hover:border-text-muted'}`}
+                              className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${isSelected ? 'border-accent bg-accent text-white' : 'bg-bg border-border hover:border-text-muted'}`}
                             >
                               {isSelected && <Icon icon="lucide:check" width={14} className="stroke-[3]" />}
                             </button>
                           </td>
                           <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 text-accent">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 text-indigo-400">
                                 <Icon icon="lucide:image" width={22} height={22} />
                               </div>
                               <span className="text-sm font-semibold text-text-light truncate max-w-xs">
@@ -554,7 +554,7 @@ export default function TrashPage() {
                                 -{file.savings.toFixed(0)}%
                               </span>
                             ) : (
-                              <span className="inline-flex items-center justify-center rounded-full border border-slate-500/20 bg-slate-500/10 px-2.5 py-0.5 text-xs font-semibold text-slate-400">
+                              <span className="inline-flex items-center justify-center rounded-full border border-neutral-500/20 bg-neutral-500/10 px-2.5 py-0.5 text-xs font-semibold text-text-muted">
                                 0%
                               </span>
                             )}
@@ -600,16 +600,16 @@ export default function TrashPage() {
               // Mobile Loading skeleton
               Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="animate-pulse bg-card border border-border/50 p-4 rounded-xl flex gap-3">
-                  <div className="h-12 w-12 rounded-lg bg-slate-800 shrink-0" />
+                  <div className="h-12 w-12 rounded-lg bg-neutral-800 shrink-0" />
                   <div className="flex flex-col gap-2 flex-1">
-                    <div className="h-4 w-1/2 bg-slate-850 rounded" />
-                    <div className="h-3 w-1/3 bg-slate-850 rounded" />
+                    <div className="h-4 w-1/2 bg-neutral-900 rounded" />
+                    <div className="h-3 w-1/3 bg-neutral-900 rounded" />
                   </div>
                 </div>
               ))
             ) : totalItemsCount === 0 ? (
               <div className="text-center py-12 flex flex-col items-center gap-3">
-                <div className="h-12 w-12 rounded-full bg-slate-900 border border-border flex items-center justify-center text-text-muted">
+                <div className="h-12 w-12 rounded-full bg-neutral-900 border border-border flex items-center justify-center text-text-muted">
                   <Icon icon="lucide:trash-2" width={24} />
                 </div>
                 <h4 className="text-text-light font-bold text-base">Recycle Bin is empty</h4>
@@ -631,7 +631,7 @@ export default function TrashPage() {
                     <div
                       key={folder.id}
                       onClick={() => isSelectionMode ? handleSelectRow(folder.id) : null}
-                      className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors cursor-pointer shadow-sm ${isSelected ? 'border-blue-500/50 bg-blue-900/20' : 'bg-card border-border hover:bg-card/85'}`}
+                      className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors cursor-pointer shadow-sm ${isSelected ? 'border-indigo-500/50 bg-indigo-900/20' : 'bg-card border-border hover:bg-card/85'}`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="relative">
@@ -641,7 +641,7 @@ export default function TrashPage() {
                               backgroundColor: folder.color ? `${folder.color}15` : undefined,
                               color: folder.color || undefined
                             }}
-                            className="bg-sidebar border-border text-accent flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border"
+                            className="bg-sidebar border-border text-indigo-400 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border"
                           >
                             <Icon icon="lucide:folder" width={22} />
                           </div>
@@ -650,7 +650,7 @@ export default function TrashPage() {
                               e.stopPropagation();
                               handleSelectRow(folder.id);
                             }}
-                            className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${isSelected ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/85 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
+                            className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${isSelected ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/85 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
                           >
                             {isSelected && <Icon icon="lucide:check" width={16} />}
                           </div>
@@ -693,11 +693,11 @@ export default function TrashPage() {
                     <div
                       key={file.id}
                       onClick={() => isSelectionMode ? handleSelectRow(file.id) : null}
-                      className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors cursor-pointer shadow-sm ${isSelected ? 'border-blue-500/50 bg-blue-900/20' : 'bg-card border-border hover:bg-card/85'}`}
+                      className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors cursor-pointer shadow-sm ${isSelected ? 'border-indigo-500/50 bg-indigo-900/20' : 'bg-card border-border hover:bg-card/85'}`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="relative">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 text-accent">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 text-indigo-400">
                             <Icon icon="lucide:image" width={22} />
                           </div>
                           <div
@@ -705,7 +705,7 @@ export default function TrashPage() {
                               e.stopPropagation();
                               handleSelectRow(file.id);
                             }}
-                            className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${isSelected ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/85 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
+                            className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${isSelected ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/85 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
                           >
                             {isSelected && <Icon icon="lucide:check" width={16} />}
                           </div>
@@ -717,7 +717,7 @@ export default function TrashPage() {
                           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] text-text-muted mt-0.5 font-medium">
                             <span className="font-mono">{formatBytes(file.originalSize)}</span>
                             <span>•</span>
-                            <span className="text-accent font-mono font-semibold">{formatBytes(file.optimizedSize)}</span>
+                            <span className="text-indigo-400 font-mono font-semibold">{formatBytes(file.optimizedSize)}</span>
                             {file.savings > 0 && (
                               <>
                                 <span>•</span>
@@ -756,7 +756,7 @@ export default function TrashPage() {
 
           {/* Floating Action Bar */}
           <div
-            className={`fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-800/95 px-5 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 md:hidden ${selectedIds.size > 0 ? 'pointer-events-auto translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-16 scale-95 opacity-0'}`}
+            className={`fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-border/80 bg-neutral-800/95 px-5 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 md:hidden ${selectedIds.size > 0 ? 'pointer-events-auto translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-16 scale-95 opacity-0'}`}
           >
             <div className="flex items-center gap-3">
               <button
@@ -764,7 +764,7 @@ export default function TrashPage() {
                   setSelectedIds(new Set());
                   setForceSelectionMode(false);
                 }}
-                className="text-text-muted hover:text-text-light shrink-0 cursor-pointer rounded-full bg-slate-700/50 p-1.5 transition-colors hover:bg-slate-700"
+                className="text-text-muted hover:text-text-light shrink-0 cursor-pointer rounded-full bg-neutral-700/50 p-1.5 transition-colors hover:bg-neutral-700"
               >
                 <Icon icon="lucide:x" width={18} />
               </button>
@@ -778,7 +778,7 @@ export default function TrashPage() {
               <Button
                 variant="ghost"
                 onClick={handleRestoreBulk}
-                className="text-text-light h-9 !scale-100 bg-slate-700/50 text-sm whitespace-nowrap transition-colors hover:bg-slate-600"
+                className="text-text-light h-9 !scale-100 bg-neutral-700/50 text-sm whitespace-nowrap transition-colors hover:bg-neutral-600"
               >
                 <Icon icon="lucide:rotate-ccw" width={16} className="mr-1.5" />
                 Restore

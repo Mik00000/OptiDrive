@@ -56,7 +56,7 @@ const DashboardPage = () => {
       <div className="flex flex-col gap-6 p-8">
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={32} />
+            <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={32} />
           </div>
         ) : stats ? (
           <>

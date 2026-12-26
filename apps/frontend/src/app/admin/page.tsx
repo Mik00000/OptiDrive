@@ -394,7 +394,7 @@ export default function AdminConsolePage() {
       </div>
 
       {/* Tab Navigation Controls */}
-      <div className="flex border-b border-slate-800 gap-6 w-full -mt-2 overflow-x-auto whitespace-nowrap scrollbar-none">
+      <div className="flex border-b border-border gap-6 w-full -mt-2 overflow-x-auto whitespace-nowrap scrollbar-none">
         <button
           onClick={() => setActiveTab('requests')}
           className={`pb-4 text-sm font-semibold tracking-wide transition-all relative cursor-pointer ${
@@ -402,11 +402,11 @@ export default function AdminConsolePage() {
           }`}
         >
           <span>Enterprise Requests</span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-semibold text-text-muted">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-neutral-900 border border-border text-[10px] font-semibold text-text-muted">
             {requests.length}
           </span>
           {activeTab === 'requests' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full animate-in fade-in duration-200" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full animate-in fade-in duration-200" />
           )}
         </button>
         
@@ -417,11 +417,11 @@ export default function AdminConsolePage() {
           }`}
         >
           <span>User & Workspaces</span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-semibold text-text-muted">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-neutral-900 border border-border text-[10px] font-semibold text-text-muted">
             {workspaces.length}
           </span>
           {activeTab === 'workspaces' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full animate-in fade-in duration-200" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full animate-in fade-in duration-200" />
           )}
         </button>
 
@@ -433,7 +433,7 @@ export default function AdminConsolePage() {
         >
           <span>API Traffic Monitor</span>
           {activeTab === 'traffic' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full animate-in fade-in duration-200" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full animate-in fade-in duration-200" />
           )}
         </button>
 
@@ -445,7 +445,7 @@ export default function AdminConsolePage() {
         >
           <span>CDN Edge Purger</span>
           {activeTab === 'cdn' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full animate-in fade-in duration-200" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full animate-in fade-in duration-200" />
           )}
         </button>
 
@@ -456,11 +456,11 @@ export default function AdminConsolePage() {
           }`}
         >
           <span>Status Incidents</span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-semibold text-text-muted">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full bg-neutral-900 border border-border text-[10px] font-semibold text-text-muted">
             {incidents.length}
           </span>
           {activeTab === 'incidents' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full animate-in fade-in duration-200" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full animate-in fade-in duration-200" />
           )}
         </button>
       </div>
@@ -473,7 +473,7 @@ export default function AdminConsolePage() {
               <h2 className="text-text-light font-bold text-lg">Inbound Enterprise Requests</h2>
               <p className="text-text-muted text-xs">Manage inquiries from custom enterprise clients</p>
             </div>
-            <Button variant="bordered" onClick={fetchRequests} disabled={requestsLoading} className="border-slate-800 hover:bg-slate-900">
+            <Button variant="bordered" onClick={fetchRequests} disabled={requestsLoading} className="border-border hover:bg-neutral-900">
               <Icon icon="lucide:refresh-cw" className={requestsLoading ? "animate-spin" : ""} width={14} />
               <span className="ml-1.5">Refresh</span>
             </Button>
@@ -481,19 +481,19 @@ export default function AdminConsolePage() {
 
           {requestsLoading ? (
             <div className="flex justify-center items-center py-20">
-              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-500" width={36} />
+              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={36} />
             </div>
           ) : requests.length === 0 ? (
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl p-12 text-center text-text-muted">
+            <div className="border border-border bg-card rounded-2xl p-12 text-center text-text-muted">
               <Icon icon="lucide:building-2" className="mx-auto text-text-muted/20 mb-3" width={40} />
               <p className="text-sm">No Enterprise requests found.</p>
             </div>
           ) : (
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+            <div className="border border-border bg-card rounded-2xl overflow-hidden shadow-xl shadow-black/30">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                    <tr className="border-b border-border bg-neutral-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                       <th className="px-6 py-4">Client Info</th>
                       <th className="px-6 py-4">Workspace</th>
                       <th className="px-6 py-4">Required Storage</th>
@@ -502,9 +502,9 @@ export default function AdminConsolePage() {
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800 text-sm text-text-light">
+                  <tbody className="divide-y divide-border text-sm text-text-light">
                     {requests.map((req) => (
-                      <tr key={req.id} className="hover:bg-slate-900/10 transition-colors">
+                      <tr key={req.id} className="hover:bg-neutral-900/10 transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
                             <div className="size-9 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm tracking-wide shrink-0">
@@ -545,9 +545,9 @@ export default function AdminConsolePage() {
                               : req.status === 'APPROVED'
                               ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-400'
                               : req.status === 'CONVERTED'
-                              ? 'bg-slate-800/40 border-slate-700/50 text-text-muted'
+                              ? 'bg-neutral-800/40 border-border/50 text-text-muted'
                               : req.status === 'CONTACTED'
-                              ? 'bg-sky-500/10 border-sky-500/25 text-sky-400'
+                              ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-400'
                               : 'bg-red-500/10 border-red-500/20 text-red-400'
                           }`}>
                             {req.status === 'APPROVED' ? 'Offer Sent' : req.status}
@@ -565,7 +565,7 @@ export default function AdminConsolePage() {
                                 </button>
                                 <Button
                                   variant="accent"
-                                  className="bg-indigo-650 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold"
+                                  className="bg-accent hover:bg-accent-strong text-white px-3 py-1.5 rounded-lg text-xs font-semibold"
                                   onClick={() => handleOpenApproveModal(req)}
                                 >
                                   {req.status === "APPROVED" ? "Update Quote" : "Send Quote"}
@@ -578,7 +578,7 @@ export default function AdminConsolePage() {
                                 href={req.stripePaymentLink}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-350 bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-1.5 rounded-lg"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-1.5 rounded-lg"
                               >
                                 <Icon icon="lucide:external-link" width={12} />
                                 <span>Pay Link</span>
@@ -627,15 +627,15 @@ export default function AdminConsolePage() {
                   placeholder={`Search ${managerSubTab}...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 bg-[#111827] border-slate-800 w-full"
+                  className="pl-9 bg-card border-border w-full"
                 />
               </div>
 
-              <div className="flex bg-[#111827] p-1 rounded-xl border border-slate-800 shrink-0">
+              <div className="flex bg-card p-1 rounded-xl border border-border shrink-0">
                 <button
                   onClick={() => { setManagerSubTab('workspaces'); setSearchQuery(''); }}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    managerSubTab === 'workspaces' ? 'bg-indigo-650 text-white' : 'text-text-muted hover:text-text-light'
+                    managerSubTab === 'workspaces' ? 'bg-accent text-white' : 'text-text-muted hover:text-text-light'
                   }`}
                 >
                   Workspaces
@@ -643,14 +643,14 @@ export default function AdminConsolePage() {
                 <button
                   onClick={() => { setManagerSubTab('users'); setSearchQuery(''); }}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                    managerSubTab === 'users' ? 'bg-indigo-650 text-white' : 'text-text-muted hover:text-text-light'
+                    managerSubTab === 'users' ? 'bg-accent text-white' : 'text-text-muted hover:text-text-light'
                   }`}
                 >
                   Users
                 </button>
               </div>
               
-              <Button variant="bordered" onClick={fetchWorkspacesAndUsers} disabled={managerLoading} className="border-slate-800 hover:bg-slate-900 shrink-0">
+              <Button variant="bordered" onClick={fetchWorkspacesAndUsers} disabled={managerLoading} className="border-border hover:bg-neutral-900 shrink-0">
                 <Icon icon="lucide:refresh-cw" className={managerLoading ? "animate-spin" : ""} width={14} />
               </Button>
             </div>
@@ -658,20 +658,20 @@ export default function AdminConsolePage() {
 
           {managerLoading ? (
             <div className="flex justify-center items-center py-20">
-              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-500" width={36} />
+              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={36} />
             </div>
           ) : managerSubTab === 'workspaces' ? (
             /* Workspaces list */
             filteredWorkspaces.length === 0 ? (
-              <div className="border border-slate-800 bg-[#111827] rounded-2xl p-12 text-center text-text-muted">
+              <div className="border border-border bg-card rounded-2xl p-12 text-center text-text-muted">
                 <p className="text-sm">No workspaces match your query.</p>
               </div>
             ) : (
-              <div className="border border-slate-800 bg-[#111827] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+              <div className="border border-border bg-card rounded-2xl overflow-hidden shadow-xl shadow-black/30">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-800 bg-slate-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                      <tr className="border-b border-border bg-neutral-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                         <th className="px-6 py-4">Workspace Name</th>
                         <th className="px-6 py-4">Plan / Status</th>
                         <th className="px-6 py-4">Storage Usage</th>
@@ -680,9 +680,9 @@ export default function AdminConsolePage() {
                         <th className="px-6 py-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800 text-sm text-text-light">
+                    <tbody className="divide-y divide-border text-sm text-text-light">
                       {filteredWorkspaces.map((w) => (
-                        <tr key={w.id} className="hover:bg-slate-900/10 transition-colors">
+                        <tr key={w.id} className="hover:bg-neutral-900/10 transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex flex-col text-left">
                               <span className="font-semibold text-text-light text-sm">{w.name}</span>
@@ -694,7 +694,7 @@ export default function AdminConsolePage() {
                               <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
                                 w.plan === 'ENTERPRISE' ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400' :
                                 w.plan === 'PRO' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' :
-                                'bg-slate-800 border-slate-700 text-text-muted'
+                                'bg-neutral-800 border-border text-text-muted'
                               }`}>
                                 {w.plan}
                               </span>
@@ -736,7 +736,7 @@ export default function AdminConsolePage() {
                             <div className="flex justify-end items-center gap-3">
                               <button
                                 onClick={() => handleOpenBonusModal(w)}
-                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:bg-slate-900 text-xs font-semibold text-text-light cursor-pointer"
+                                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border hover:bg-neutral-900 text-xs font-semibold text-text-light cursor-pointer"
                                 title="Grant Custom Storage Bonus"
                               >
                                 <Icon icon="lucide:gift" width={13} />
@@ -764,15 +764,15 @@ export default function AdminConsolePage() {
           ) : (
             /* Users list */
             filteredUsers.length === 0 ? (
-              <div className="border border-slate-800 bg-[#111827] rounded-2xl p-12 text-center text-text-muted">
+              <div className="border border-border bg-card rounded-2xl p-12 text-center text-text-muted">
                 <p className="text-sm">No users match your query.</p>
               </div>
             ) : (
-              <div className="border border-slate-800 bg-[#111827] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+              <div className="border border-border bg-card rounded-2xl overflow-hidden shadow-xl shadow-black/30">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-800 bg-slate-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                      <tr className="border-b border-border bg-neutral-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                         <th className="px-6 py-4">User</th>
                         <th className="px-6 py-4">User ID</th>
                         <th className="px-6 py-4">Registered Date</th>
@@ -780,12 +780,12 @@ export default function AdminConsolePage() {
                         <th className="px-6 py-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800 text-sm text-text-light">
+                    <tbody className="divide-y divide-border text-sm text-text-light">
                       {filteredUsers.map((u) => (
-                        <tr key={u.id} className="hover:bg-slate-900/10 transition-colors">
+                        <tr key={u.id} className="hover:bg-neutral-900/10 transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3 text-left">
-                              <div className="size-9 rounded-full bg-slate-800 text-text-muted flex items-center justify-center font-bold text-sm tracking-wide shrink-0">
+                              <div className="size-9 rounded-full bg-neutral-800 text-text-muted flex items-center justify-center font-bold text-sm tracking-wide shrink-0">
                                 {u.name ? u.name[0].toUpperCase() : u.email[0].toUpperCase()}
                               </div>
                               <div className="flex flex-col min-w-0">
@@ -842,7 +842,7 @@ export default function AdminConsolePage() {
               <h2 className="text-text-light font-bold text-lg">Live API Traffic Monitor</h2>
               <p className="text-text-muted text-xs">Monitor API transactions, CDN caching performance and response distributions (last 24 hours)</p>
             </div>
-            <Button variant="bordered" onClick={fetchTrafficAnalytics} disabled={trafficLoading} className="border-slate-800 hover:bg-slate-900">
+            <Button variant="bordered" onClick={fetchTrafficAnalytics} disabled={trafficLoading} className="border-border hover:bg-neutral-900">
               <Icon icon="lucide:refresh-cw" className={trafficLoading ? "animate-spin" : ""} width={14} />
               <span className="ml-1.5">Refresh Data</span>
             </Button>
@@ -850,7 +850,7 @@ export default function AdminConsolePage() {
 
           {/* Aggregate Info Widgets */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="border border-slate-800 bg-[#111827] rounded-xl p-5 text-left flex items-center justify-between">
+            <div className="border border-border bg-card rounded-xl p-5 text-left flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Total API Requests</span>
                 <h3 className="text-2xl font-black text-text-light mt-1">{totalRequests}</h3>
@@ -860,7 +860,7 @@ export default function AdminConsolePage() {
               </div>
             </div>
 
-            <div className="border border-slate-800 bg-[#111827] rounded-xl p-5 text-left flex items-center justify-between">
+            <div className="border border-border bg-card rounded-xl p-5 text-left flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Successful Requests</span>
                 <h3 className="text-2xl font-black text-emerald-400 mt-1">{totalOk}</h3>
@@ -870,7 +870,7 @@ export default function AdminConsolePage() {
               </div>
             </div>
 
-            <div className="border border-slate-800 bg-[#111827] rounded-xl p-5 text-left flex items-center justify-between">
+            <div className="border border-border bg-card rounded-xl p-5 text-left flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Total Errors (4xx/5xx)</span>
                 <h3 className="text-2xl font-black text-red-400 mt-1">{totalErr}</h3>
@@ -880,7 +880,7 @@ export default function AdminConsolePage() {
               </div>
             </div>
 
-            <div className="border border-slate-800 bg-[#111827] rounded-xl p-5 text-left flex items-center justify-between">
+            <div className="border border-border bg-card rounded-xl p-5 text-left flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Total Traffic Saved</span>
                 <h3 className="text-2xl font-black text-indigo-400 mt-1">{totalGigabytesSaved} GB</h3>
@@ -893,18 +893,18 @@ export default function AdminConsolePage() {
 
           {trafficLoading ? (
             <div className="flex justify-center items-center py-20">
-              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-500" width={36} />
+              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={36} />
             </div>
           ) : trafficData.length === 0 ? (
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl p-12 text-center text-text-muted">
+            <div className="border border-border bg-card rounded-2xl p-12 text-center text-text-muted">
               <p className="text-sm">No traffic data log events in the database.</p>
             </div>
           ) : (
             /* Custom Traffic Metric SVG Bar Chart */
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl p-6 shadow-xl flex flex-col gap-4 text-left">
+            <div className="border border-border bg-card rounded-2xl p-6 shadow-xl flex flex-col gap-4 text-left">
               <h3 className="font-semibold text-text-light text-sm">Response Distribution History (Hourly Chart)</h3>
               
-              <div className="h-64 w-full flex items-end gap-1.5 sm:gap-2.5 pt-6 border-b border-slate-800 pb-1.5 overflow-x-auto scrollbar-none">
+              <div className="h-64 w-full flex items-end gap-1.5 sm:gap-2.5 pt-6 border-b border-border pb-1.5 overflow-x-auto scrollbar-none">
                 {trafficData.map((d, index) => {
                   const itemTotal = d.ok + d.clientErr + d.serverErr;
                   // Max requests for scaling height
@@ -917,7 +917,7 @@ export default function AdminConsolePage() {
                   return (
                     <div key={index} className="flex-1 min-w-[32px] flex flex-col items-center gap-2 group h-full justify-end">
                       {/* Tooltip */}
-                      <div className="opacity-0 group-hover:opacity-100 bg-slate-900 border border-slate-800 rounded-lg p-2.5 absolute -translate-y-24 shadow-xl z-20 text-[10px] pointer-events-none transition-all flex flex-col gap-1">
+                      <div className="opacity-0 group-hover:opacity-100 bg-neutral-900 border border-border rounded-lg p-2.5 absolute -translate-y-24 shadow-xl z-20 text-[10px] pointer-events-none transition-all flex flex-col gap-1">
                         <span className="font-bold text-text-light">{d.time}</span>
                         <span className="text-emerald-400">Success: {d.ok} requests</span>
                         <span className="text-red-400">Errors: {d.clientErr + d.serverErr} requests</span>
@@ -926,11 +926,11 @@ export default function AdminConsolePage() {
 
                       {/* Stacked Bar */}
                       <div 
-                        className="w-full rounded-t-md overflow-hidden bg-slate-800 hover:bg-slate-750 transition-all flex flex-col justify-end"
+                        className="w-full rounded-t-md overflow-hidden bg-neutral-800 hover:bg-neutral-800 transition-all flex flex-col justify-end"
                         style={{ height: `${Math.max(heightPercent, 3)}%` }}
                       >
                         {errPercent > 0 && <div className="bg-red-500 w-full" style={{ height: `${errPercent}%` }} />}
-                        {okPercent > 0 && <div className="bg-indigo-500 w-full" style={{ height: `${okPercent}%` }} />}
+                        {okPercent > 0 && <div className="bg-accent w-full" style={{ height: `${okPercent}%` }} />}
                       </div>
 
                       <span className="text-[9px] font-mono text-text-muted mt-1 rotate-45 sm:rotate-0">{d.time}</span>
@@ -942,7 +942,7 @@ export default function AdminConsolePage() {
               {/* Chart Legend */}
               <div className="flex gap-6 justify-center text-xs mt-3">
                 <div className="flex items-center gap-2">
-                  <span className="size-3 rounded bg-indigo-500" />
+                  <span className="size-3 rounded bg-accent" />
                   <span className="text-text-muted">Successful requests (2xx)</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -958,22 +958,22 @@ export default function AdminConsolePage() {
       {/* Tab Contents: CDN Cache Purger */}
       {activeTab === 'cdn' && (
         <div className="flex flex-col gap-6 max-w-xl mx-auto w-full">
-          <div className="text-left border-b border-slate-800 pb-5">
+          <div className="text-left border-b border-border pb-5">
             <h2 className="text-text-light font-bold text-lg">CDN Edge Cache Controller</h2>
             <p className="text-text-muted text-xs mt-1">Force CDN cache invalidation for updated images or static code assets</p>
           </div>
 
-          <div className="border border-slate-800 bg-[#111827] rounded-2xl p-6 shadow-xl text-left">
+          <div className="border border-border bg-card rounded-2xl p-6 shadow-xl text-left">
             <form onSubmit={handleCdnPurgeSubmit} className="flex flex-col gap-5">
               {/* Selector */}
               <div className="flex flex-col gap-2">
                 <label className="text-text-light text-xs font-semibold">Purge Type</label>
-                <div className="grid grid-cols-2 gap-3 bg-slate-900 border border-slate-800 p-1 rounded-xl">
+                <div className="grid grid-cols-2 gap-3 bg-neutral-900 border border-border p-1 rounded-xl">
                   <button
                     type="button"
                     onClick={() => { setCdnType('path'); setCdnValue('/*'); }}
                     className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                      cdnType === 'path' ? 'bg-indigo-650 text-white' : 'text-text-muted hover:text-text-light'
+                      cdnType === 'path' ? 'bg-accent text-white' : 'text-text-muted hover:text-text-light'
                     }`}
                   >
                     Purge by Path
@@ -982,7 +982,7 @@ export default function AdminConsolePage() {
                     type="button"
                     onClick={() => { setCdnType('tag'); setCdnValue(''); }}
                     className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                      cdnType === 'tag' ? 'bg-indigo-650 text-white' : 'text-text-muted hover:text-text-light'
+                      cdnType === 'tag' ? 'bg-accent text-white' : 'text-text-muted hover:text-text-light'
                     }`}
                   >
                     Purge by Cache Tag
@@ -1001,7 +1001,7 @@ export default function AdminConsolePage() {
                   placeholder={cdnType === 'path' ? 'e.g. /media/*' : 'e.g. user-avatar-123'}
                   value={cdnValue}
                   onChange={(e) => setCdnValue(e.target.value)}
-                  className="w-full bg-slate-900 border-slate-800 font-mono text-sm"
+                  className="w-full bg-neutral-900 border-border font-mono text-sm"
                 />
                 <p className="text-[10px] text-text-muted leading-relaxed mt-1">
                   {cdnType === 'path' 
@@ -1010,12 +1010,12 @@ export default function AdminConsolePage() {
                 </p>
               </div>
 
-              <div className="border-t border-slate-800 pt-4 mt-2">
+              <div className="border-t border-border pt-4 mt-2">
                 <Button
                   type="submit"
                   variant="accent"
                   disabled={cdnPurging || !cdnValue.trim()}
-                  className="w-full bg-indigo-650 hover:bg-indigo-700 text-white py-3 flex items-center justify-center gap-2 rounded-xl"
+                  className="w-full bg-accent hover:bg-accent-strong text-white py-3 flex items-center justify-center gap-2 rounded-xl"
                 >
                   {cdnPurging ? (
                     <>
@@ -1044,10 +1044,10 @@ export default function AdminConsolePage() {
               <p className="text-text-muted text-xs">Announce outages, updates, and maintenance status</p>
             </div>
             <div className="flex gap-3">
-              <Button variant="bordered" onClick={fetchIncidents} disabled={incidentsLoading} className="border-slate-800 hover:bg-slate-900">
+              <Button variant="bordered" onClick={fetchIncidents} disabled={incidentsLoading} className="border-border hover:bg-neutral-900">
                 <Icon icon="lucide:refresh-cw" className={incidentsLoading ? "animate-spin" : ""} width={14} />
               </Button>
-              <Button variant="accent" onClick={() => handleOpenIncidentModal(null)} className="bg-indigo-650 hover:bg-indigo-700 text-white">
+              <Button variant="accent" onClick={() => handleOpenIncidentModal(null)} className="bg-accent hover:bg-accent-strong text-white">
                 <Icon icon="lucide:plus" width={14} />
                 <span>New Incident</span>
               </Button>
@@ -1056,19 +1056,19 @@ export default function AdminConsolePage() {
 
           {incidentsLoading ? (
             <div className="flex justify-center items-center py-20">
-              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-500" width={36} />
+              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={36} />
             </div>
           ) : incidents.length === 0 ? (
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl p-12 text-center text-text-muted">
+            <div className="border border-border bg-card rounded-2xl p-12 text-center text-text-muted">
               <Icon icon="lucide:check-circle" className="mx-auto text-success/20 mb-3" width={40} />
               <p className="text-sm">All systems clear. No incidents reported.</p>
             </div>
           ) : (
-            <div className="border border-slate-800 bg-[#111827] rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+            <div className="border border-border bg-card rounded-2xl overflow-hidden shadow-xl shadow-black/30">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                    <tr className="border-b border-border bg-neutral-900/40 text-text-muted/70 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                       <th className="px-6 py-4">Title</th>
                       <th className="px-6 py-4">Status</th>
                       <th className="px-6 py-4">Description</th>
@@ -1076,16 +1076,16 @@ export default function AdminConsolePage() {
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-850 text-sm text-text-light">
+                  <tbody className="divide-y divide-border text-sm text-text-light">
                     {incidents.map((inc) => (
-                      <tr key={inc.id} className="hover:bg-slate-900/10 transition-colors">
+                      <tr key={inc.id} className="hover:bg-neutral-900/10 transition-colors">
                         <td className="px-6 py-4 font-semibold text-text-light">{inc.title}</td>
                         <td className="px-6 py-4">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${
                             inc.status === 'RESOLVED' 
                               ? 'bg-success/15 border-success/20 text-success' 
                               : inc.status === 'MONITORING'
-                              ? 'bg-blue-500/15 border-blue-500/20 text-blue-400'
+                              ? 'bg-indigo-500/15 border-indigo-500/20 text-indigo-400'
                               : 'bg-error/15 border-error/20 text-error'
                           }`}>
                             {inc.status}
@@ -1095,7 +1095,7 @@ export default function AdminConsolePage() {
                           {inc.description}
                         </td>
                         <td className="px-6 py-4">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${inc.isActive ? 'bg-error/20 text-error animate-pulse' : 'bg-slate-850 text-text-muted border border-slate-800'}`}>
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${inc.isActive ? 'bg-error/20 text-error animate-pulse' : 'bg-neutral-900 text-text-muted border border-border'}`}>
                             {inc.isActive ? 'Active Outage' : 'Closed Event'}
                           </span>
                         </td>
@@ -1103,7 +1103,7 @@ export default function AdminConsolePage() {
                           <div className="flex gap-2 justify-end">
                             <button
                               onClick={() => handleOpenIncidentModal(inc)}
-                              className="size-8 rounded-lg border border-slate-800 flex items-center justify-center hover:bg-slate-900 text-text-muted hover:text-text-light transition-colors cursor-pointer"
+                              className="size-8 rounded-lg border border-border flex items-center justify-center hover:bg-neutral-900 text-text-muted hover:text-text-light transition-colors cursor-pointer"
                             >
                               <Icon icon="lucide:edit-2" width={14} />
                             </button>
@@ -1199,11 +1199,11 @@ export default function AdminConsolePage() {
             />
           </div>
 
-          <div className="flex gap-3 pt-4 border-t border-slate-800 mt-2">
+          <div className="flex gap-3 pt-4 border-t border-border mt-2">
             <Button type="button" variant="bordered" onClick={() => setIsApproveModalOpen(false)} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" variant="accent" className="flex-1 bg-indigo-650 hover:bg-indigo-700" disabled={approveLoading}>
+            <Button type="submit" variant="accent" className="flex-1 bg-accent hover:bg-accent-strong" disabled={approveLoading}>
               {approveLoading ? "Processing..." : "Approve & Send Quote"}
             </Button>
           </div>
@@ -1255,11 +1255,11 @@ export default function AdminConsolePage() {
               placeholder="Provide event details, updates or resolution notes..."
               value={incidentForm.description}
               onChange={(e) => setIncidentForm({ ...incidentForm, description: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-bg px-3 py-2 text-sm text-text-light outline-none focus:border-accent resize-none transition-colors"
+              className="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text-light outline-none focus:border-accent resize-none transition-colors"
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-800 pt-4 mt-2">
+          <div className="flex items-center justify-between border-t border-border pt-4 mt-2">
             <div className="flex flex-col gap-0.5">
               <span className="text-xs font-semibold text-text-light">Active Outage</span>
               <p className="text-[10px] text-text-muted">If checked, the Status Page will indicate an ongoing service alert.</p>
@@ -1270,11 +1270,11 @@ export default function AdminConsolePage() {
             />
           </div>
 
-          <div className="flex gap-3 pt-4 border-t border-slate-800 mt-2">
+          <div className="flex gap-3 pt-4 border-t border-border mt-2">
             <Button type="button" variant="bordered" onClick={() => setIsIncidentModalOpen(false)} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" variant="accent" className="flex-1 hover:bg-indigo-700" disabled={incidentSubmitLoading}>
+            <Button type="submit" variant="accent" className="flex-1 hover:bg-accent-strong" disabled={incidentSubmitLoading}>
               {incidentSubmitLoading ? "Processing..." : "Save Incident"}
             </Button>
           </div>
@@ -1312,11 +1312,11 @@ export default function AdminConsolePage() {
             />
           </div>
 
-          <div className="flex gap-3 pt-4 border-t border-slate-800 mt-2">
+          <div className="flex gap-3 pt-4 border-t border-border mt-2">
             <Button type="button" variant="bordered" onClick={() => setIsBonusModalOpen(false)} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" variant="accent" className="flex-1 bg-indigo-650 hover:bg-indigo-700 text-white" disabled={bonusSubmitLoading}>
+            <Button type="submit" variant="accent" className="flex-1 bg-accent hover:bg-accent-strong text-white" disabled={bonusSubmitLoading}>
               {bonusSubmitLoading ? "Saving..." : "Apply Bonus"}
             </Button>
           </div>

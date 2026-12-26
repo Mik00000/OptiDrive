@@ -138,7 +138,7 @@ export const RolesTab = () => {
                       {role.name}
                     </span>
                     {!role.isSystem && (
-                      <span className="bg-accent/10 text-accent border border-accent/20 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+                      <span className="bg-accent/10 text-indigo-400 border border-accent/20 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
                         Custom
                       </span>
                     )}
@@ -171,7 +171,7 @@ export const RolesTab = () => {
                       </button>
                       <button 
                         onClick={() => handleDuplicateRole(role)}
-                        className="text-text-muted hover:text-accent transition-colors p-2 rounded-lg hover:bg-bg"
+                        className="text-text-muted hover:text-indigo-400 transition-colors p-2 rounded-lg hover:bg-bg"
                         title="Duplicate Role"
                       >
                         <Icon icon="lucide:copy" width="18" height="18" />
@@ -181,14 +181,14 @@ export const RolesTab = () => {
                     <>
                       <button 
                         onClick={() => handleDuplicateRole(role)}
-                        className="text-text-muted hover:text-accent transition-colors p-2 rounded-lg hover:bg-bg"
+                        className="text-text-muted hover:text-indigo-400 transition-colors p-2 rounded-lg hover:bg-bg"
                         title="Duplicate Role"
                       >
                         <Icon icon="lucide:copy" width="18" height="18" />
                       </button>
                       <button 
                         onClick={() => handleEditRole(role)}
-                        className="text-text-muted hover:text-accent transition-colors p-2 rounded-lg hover:bg-bg"
+                        className="text-text-muted hover:text-indigo-400 transition-colors p-2 rounded-lg hover:bg-bg"
                         title="Edit Role"
                       >
                         <Icon icon="lucide:edit-3" width="18" height="18" />

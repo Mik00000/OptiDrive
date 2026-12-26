@@ -19,7 +19,7 @@ export default function Slider({
   onChange,
   className = '',
   accentColor = '#6366f1',
-  trackColor = '#374151',
+  trackColor = '#303030',
 }: SliderProps) {
   const percentage = ((value - min) / (max - min)) * 100;
   

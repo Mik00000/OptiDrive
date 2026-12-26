@@ -181,7 +181,7 @@ export const TeamTab = () => {
                       <div className="flex items-center gap-2">
                         <span className="text-text-light font-medium">{member.name || "User"}</span>
                         {isSelf && (
-                          <span className="text-[10px] bg-accent/15 text-accent border border-accent/25 px-1.5 py-0.5 rounded font-medium">You</span>
+                          <span className="text-[10px] bg-accent/15 text-indigo-400 border border-accent/25 px-1.5 py-0.5 rounded font-medium">You</span>
                         )}
                       </div>
                       <span className="text-text-muted text-sm">{member.email}</span>
@@ -194,7 +194,7 @@ export const TeamTab = () => {
                     {canChangeThisRole && (
                       <button
                         onClick={() => handleChangeRoleClick(member)}
-                        className="text-text-muted hover:text-accent transition-colors p-1.5 rounded-lg hover:bg-accent/10"
+                        className="text-text-muted hover:text-indigo-400 transition-colors p-1.5 rounded-lg hover:bg-accent/10"
                         title="Change Role"
                       >
                         <Icon icon="lucide:shield-check" width="16" height="16" />
@@ -203,7 +203,7 @@ export const TeamTab = () => {
                     {isOwner && !isSelf && (
                       <button 
                         onClick={() => setUserToTransfer(member)}
-                        className="text-text-muted hover:text-accent transition-colors p-1.5 rounded-lg hover:bg-accent/10"
+                        className="text-text-muted hover:text-indigo-400 transition-colors p-1.5 rounded-lg hover:bg-accent/10"
                         title="Transfer Ownership"
                       >
                         <Icon icon="lucide:arrow-right-left" width="16" height="16" />
@@ -276,7 +276,7 @@ export const TeamTab = () => {
                     )}
                   </div>
                   <div className="flex flex-col">
-                    <span className={`text-sm font-medium ${selectedRoleId === role.id ? 'text-accent' : 'text-text-light'}`}>
+                    <span className={`text-sm font-medium ${selectedRoleId === role.id ? 'text-indigo-400' : 'text-text-light'}`}>
                       {role.name}
                     </span>
                     {role.description && (

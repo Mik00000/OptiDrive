@@ -213,7 +213,7 @@ export function UploadMediaModal({ isOpen, onClose, onSuccess, folderId, initial
             className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer ${
               isDragging
                 ? "border-accent bg-accent/10"
-                : "border-slate-600 bg-transparent hover:bg-white/5 hover:border-slate-500"
+                : "border-neutral-600 bg-transparent hover:bg-white/5 hover:border-neutral-500"
             }`}
           >
             <input
@@ -240,7 +240,7 @@ export function UploadMediaModal({ isOpen, onClose, onSuccess, folderId, initial
           <div className="flex flex-col gap-5">
             <div className="border border-border rounded-xl p-4 flex items-center justify-between bg-bg">
               <div className="flex items-center gap-3">
-                <div className="bg-accent/20 text-accent flex h-10 w-10 items-center justify-center rounded-lg">
+                <div className="bg-accent/20 text-indigo-400 flex h-10 w-10 items-center justify-center rounded-lg">
                   <Icon icon={isSvg ? "lucide:file-code-2" : "lucide:file-image"} width={20} />
                 </div>
                 <div className="flex flex-col">

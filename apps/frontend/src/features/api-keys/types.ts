@@ -13,9 +13,9 @@ export interface ApiKey {
 
 /** Колір тексту для кожного типу прав доступу */
 export const PERMISSION_BADGE: Record<Permission, string> = {
-  "Full Access": "text-accent",
+  "Full Access": "text-indigo-400",
   "Read-only":  "text-text-muted",
-  "Upload Only": "text-purple",
+  "Upload Only": "text-indigo-400",
 };
 
 /** Конфігурація варіантів прав доступу для форми */
@@ -24,7 +24,7 @@ export const PERMISSION_OPTIONS = [
     value:  "Full Access" as Permission,
     icon:   "lucide:shield",
     desc:   "Full read/write access to all resources",
-    color:  "text-accent",
+    color:  "text-indigo-400",
     bg:     "bg-accent/10 border-accent/30",
   },
   {
@@ -38,8 +38,8 @@ export const PERMISSION_OPTIONS = [
     value:  "Upload Only" as Permission,
     icon:   "lucide:upload",
     desc:   "Upload new files only",
-    color:  "text-purple",
-    bg:     "bg-purple/10 border-purple/30",
+    color:  "text-indigo-400",
+    bg:     "bg-indigo-500/10 border-indigo-500/30",
   },
 ] as const;
 

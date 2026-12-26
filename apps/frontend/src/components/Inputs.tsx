@@ -34,7 +34,7 @@ interface SelectInputProps extends Omit<BaseInputProps, 'children'> {
 type InputProps = TextInputProps | SelectInputProps;
 
 const baseStyles =
-  'px-3 py-2 bg-bg text-text-light border border-slate-700 rounded-xl focus:border-accent focus:bg-white/5 outline-none placeholder:text-text-muted text-sm transition-all duration-200';
+  'px-3 py-2 bg-bg text-text-light border border-border rounded-xl focus:border-accent focus:bg-white/5 outline-none placeholder:text-text-muted text-sm transition-all duration-200';
 
 function SelectInput(props: SelectInputProps) {
   const { options, value, onChange, placeholder, icon, prefix, className: selectClass, direction = 'auto' } = props;
@@ -129,9 +129,9 @@ function SelectInput(props: SelectInputProps) {
                 onChange?.(option.value);
                 setIsOpen(false);
               }}
-              className={`hover:bg-accent/10 hover:text-accent cursor-pointer whitespace-nowrap px-3 py-2 text-sm rounded-lg transition-colors ${
+              className={`hover:bg-accent/10 hover:text-indigo-400 cursor-pointer whitespace-nowrap px-3 py-2 text-sm rounded-lg transition-colors ${
                 value === option.value
-                  ? 'bg-accent/20 text-accent'
+                  ? 'bg-accent/20 text-indigo-400'
                   : 'text-text-light'
               }`}
             >

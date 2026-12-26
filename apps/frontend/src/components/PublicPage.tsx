@@ -11,7 +11,7 @@ interface PublicPageProps {
 
 export function PublicPage({ title, lead, children }: PublicPageProps) {
   return (
-    <div className="theme-graphite flex min-h-screen w-full flex-col bg-bg font-landing text-text-muted print:bg-white print:text-black">
+    <div className="flex min-h-screen w-full flex-col bg-bg font-landing text-text-muted print:bg-white print:text-black">
       <div className="contents print:hidden">
         <LandingNav />
       </div>

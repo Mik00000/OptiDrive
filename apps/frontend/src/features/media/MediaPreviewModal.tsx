@@ -1304,7 +1304,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                       onClick={() => setShowGrid(g => !g)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer flex items-center gap-1.5 ${
                         showGrid
-                          ? 'bg-slate-700/60 border-slate-600 text-slate-300'
+                          ? 'bg-neutral-700/60 border-neutral-600 text-text-light'
                           : 'bg-bg/60 border-border text-text-muted'
                       }`}
                       title="Toggle rule-of-thirds grid"
@@ -1336,7 +1336,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
               {/* Canvas / SVG Preview */}
               <div
                 ref={containerRef}
-                className="relative w-full rounded-2xl overflow-hidden bg-[#080d19] border border-border flex items-center justify-center p-6"
+                className="relative w-full rounded-2xl overflow-hidden bg-bg border border-border flex items-center justify-center p-6"
                 style={{ aspectRatio: `${CANVAS_W}/${CANVAS_H}` }}
               >
                 {file.format.toLowerCase() === 'svg' ? (
@@ -1363,7 +1363,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
 
                     {/* Loading overlay */}
                     {!imgLoaded && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#080d19]">
+                      <div className="absolute inset-0 flex items-center justify-center bg-bg">
                         <Icon icon="lucide:loader-2" className="text-text-muted animate-spin" width={28} />
                       </div>
                     )}
@@ -1408,7 +1408,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                   onClick={() => setActiveTab('cdn')}
                   className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     activeTab === 'cdn'
-                      ? 'text-accent border-b-2 border-accent bg-accent/5'
+                      ? 'text-indigo-400 border-b-2 border-accent bg-accent/5'
                       : 'text-text-muted hover:text-text-light hover:bg-white/3'
                   }`}
                 >
@@ -1419,7 +1419,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                   onClick={() => setActiveTab('share')}
                   className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     activeTab === 'share'
-                      ? 'text-accent border-b-2 border-accent bg-accent/5'
+                      ? 'text-indigo-400 border-b-2 border-accent bg-accent/5'
                       : 'text-text-muted hover:text-text-light hover:bg-white/3'
                   }`}
                 >
@@ -1454,7 +1454,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                             <select
                               value={format}
                               onChange={(e) => setFormat(e.target.value)}
-                              className="w-full rounded-lg border border-white/10 bg-[#0c1222] px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
+                              className="w-full rounded-lg border border-white/10 bg-bg px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
                             >
                               <option value="webp">WebP (Best for web)</option>
                               <option value="avif">AVIF (Ultra compression)</option>
@@ -1466,7 +1466,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                           <div className="flex flex-col gap-1.5">
                             <div className="flex items-center justify-between">
                               <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Quality</label>
-                              <span className="text-[11px] font-bold text-accent">{quality}%</span>
+                              <span className="text-[11px] font-bold text-indigo-400">{quality}%</span>
                             </div>
                             <Slider
                               min={10}
@@ -1487,7 +1487,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                             <div className="flex items-center gap-1.5">
                               <span className="text-[10px] font-bold text-text-light uppercase tracking-wider">Watermark</span>
                               {!isProOrEnterprise && (
-                                <span className="px-1.5 py-0.5 text-[8px] font-extrabold uppercase bg-purple-500/10 border border-purple-500/25 text-purple-400 rounded tracking-wider">
+                                <span className="px-1.5 py-0.5 text-[8px] font-extrabold uppercase bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 rounded tracking-wider">
                                   PRO+
                                 </span>
                               )}
@@ -1497,7 +1497,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               onClick={() => isProOrEnterprise && setEnableWatermark(!enableWatermark)}
                               disabled={!isProOrEnterprise}
                               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                                enableWatermark && isProOrEnterprise ? 'bg-accent' : 'bg-slate-800'
+                                enableWatermark && isProOrEnterprise ? 'bg-accent' : 'bg-neutral-800'
                               } ${!isProOrEnterprise ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}
                             >
                               <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
@@ -1507,7 +1507,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                           </div>
 
                           {enableWatermark && isProOrEnterprise && (
-                            <div className="flex flex-col gap-3.5 p-3 bg-slate-950/40 border border-border/80 rounded-xl">
+                            <div className="flex flex-col gap-3.5 p-3 bg-neutral-950/40 border border-border/80 rounded-xl">
                               {/* Type selection: Text vs Graphic SVG */}
                               <div className="flex flex-col gap-1">
                                 <span className="text-[10px] text-text-muted font-bold uppercase">Watermark Type</span>
@@ -1517,8 +1517,8 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                     onClick={() => { setWatermarkType('text'); setWmX(50); setWmY(50); setWmSize(15); setWmRotation(-30); }}
                                     className={`px-2 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
                                       watermarkType === 'text'
-                                        ? 'bg-accent/10 border-accent text-accent'
-                                        : 'bg-slate-900 border-white/5 text-text-muted hover:text-white'
+                                        ? 'bg-accent/10 border-accent text-indigo-400'
+                                        : 'bg-neutral-900 border-white/5 text-text-muted hover:text-white'
                                     }`}
                                   >
                                     Text
@@ -1534,13 +1534,13 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                     }}
                                     className={`relative px-2 py-1.5 rounded-lg border text-xs font-semibold transition-all flex items-center justify-center gap-1 ${
                                       watermarkType === 'image'
-                                        ? 'bg-accent/10 border-accent text-accent'
-                                        : 'bg-slate-900 border-white/5 text-text-muted hover:text-white'
+                                        ? 'bg-accent/10 border-accent text-indigo-400'
+                                        : 'bg-neutral-900 border-white/5 text-text-muted hover:text-white'
                                     }`}
                                   >
                                     <span>Image/SVG</span>
                                     {plan !== 'ENTERPRISE' && (
-                                      <span className="bg-purple-500/20 text-purple-400 text-[8px] font-bold px-1 py-0.5 rounded tracking-wide shrink-0">
+                                      <span className="bg-indigo-500/20 text-indigo-400 text-[8px] font-bold px-1 py-0.5 rounded tracking-wide shrink-0">
                                         ENT
                                       </span>
                                     )}
@@ -1556,7 +1556,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                     type="text"
                                     value={watermarkText}
                                     onChange={(e) => setWatermarkText(e.target.value)}
-                                    className="w-full rounded-lg border border-white/10 bg-[#0c1222] px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none"
+                                    className="w-full rounded-lg border border-white/10 bg-bg px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none"
                                   />
                                 </div>
                               ) : (
@@ -1570,8 +1570,8 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                       onClick={() => setUseDefaultLogo(!useDefaultLogo)}
                                       className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all ${
                                         useDefaultLogo
-                                          ? 'bg-accent/10 border-accent/40 text-accent'
-                                          : 'bg-slate-900 border-white/5 text-text-muted hover:text-white'
+                                          ? 'bg-accent/10 border-accent/40 text-indigo-400'
+                                          : 'bg-neutral-900 border-white/5 text-text-muted hover:text-white'
                                       }`}
                                     >
                                       <Icon icon="lucide:building-2" width={12} />
@@ -1580,8 +1580,8 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                   )}
 
                                   {useDefaultLogo && workspaceDefaults?.defaultWatermarkUrl ? (
-                                    <div className="flex items-center gap-2.5 p-2 bg-[#0c1222]/80 border border-white/5 rounded-lg">
-                                      <div className="h-8 w-8 rounded border border-border bg-slate-900 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <div className="flex items-center gap-2.5 p-2 bg-bg/80 border border-white/5 rounded-lg">
+                                      <div className="h-8 w-8 rounded border border-border bg-neutral-900 flex items-center justify-center shrink-0 overflow-hidden">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={workspaceDefaults.defaultWatermarkUrl} alt="Default watermark" className="max-h-full max-w-full object-contain" />
                                       </div>
@@ -1590,8 +1590,8 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                   ) : (
                                     <div className="flex flex-col gap-1.5">
                                       {activeWatermarkImage ? (
-                                        <div className="flex items-center gap-2 p-2 bg-[#0c1222]/80 border border-white/5 rounded-lg">
-                                          <div className="h-8 w-8 rounded border border-border bg-slate-900 flex items-center justify-center shrink-0 overflow-hidden">
+                                        <div className="flex items-center gap-2 p-2 bg-bg/80 border border-white/5 rounded-lg">
+                                          <div className="h-8 w-8 rounded border border-border bg-neutral-900 flex items-center justify-center shrink-0 overflow-hidden">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                             <img src={activeWatermarkImage} alt="Watermark" className="max-h-full max-w-full object-contain" />
                                           </div>
@@ -1605,10 +1605,10 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                                           </button>
                                         </div>
                                       ) : (
-                                        <label className={`flex flex-col items-center justify-center border-2 border-dashed border-border/80 rounded-lg p-3 hover:border-accent transition-all cursor-pointer bg-[#0c1222]/20 hover:bg-[#0c1222]/40 ${isUploadingWm ? 'pointer-events-none opacity-50' : ''}`}>
+                                        <label className={`flex flex-col items-center justify-center border-2 border-dashed border-border/80 rounded-lg p-3 hover:border-accent transition-all cursor-pointer bg-bg/20 hover:bg-bg/40 ${isUploadingWm ? 'pointer-events-none opacity-50' : ''}`}>
                                           {isUploadingWm ? (
                                             <div className="flex items-center gap-1.5 text-xs text-text-muted">
-                                              <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={14} />
+                                              <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={14} />
                                               Uploading...
                                             </div>
                                           ) : (
@@ -1658,7 +1658,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex flex-col gap-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] text-text-muted font-bold uppercase">Opacity</span>
-                                  <span className="text-[10px] font-bold text-accent">{watermarkOpacity}%</span>
+                                  <span className="text-[10px] font-bold text-indigo-400">{watermarkOpacity}%</span>
                                 </div>
                                 <Slider
                                   min={10}
@@ -1672,7 +1672,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex flex-col gap-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] text-text-muted font-bold uppercase">Position X (Horizontal)</span>
-                                  <span className="text-[10px] font-bold text-accent">{Math.floor(wmX)}%</span>
+                                  <span className="text-[10px] font-bold text-indigo-400">{Math.floor(wmX)}%</span>
                                 </div>
                                 <Slider
                                   min={0}
@@ -1686,7 +1686,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex flex-col gap-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] text-text-muted font-bold uppercase">Position Y (Vertical)</span>
-                                  <span className="text-[10px] font-bold text-accent">{Math.floor(wmY)}%</span>
+                                  <span className="text-[10px] font-bold text-indigo-400">{Math.floor(wmY)}%</span>
                                 </div>
                                 <Slider
                                   min={0}
@@ -1700,7 +1700,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex flex-col gap-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] text-text-muted font-bold uppercase">Watermark Size</span>
-                                  <span className="text-[10px] font-bold text-accent">{Math.floor(wmSize)}%</span>
+                                  <span className="text-[10px] font-bold text-indigo-400">{Math.floor(wmSize)}%</span>
                                 </div>
                                 <Slider
                                   min={5}
@@ -1714,7 +1714,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex flex-col gap-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] text-text-muted font-bold uppercase">Rotation</span>
-                                  <span className="text-[10px] font-bold text-accent">{Math.floor(wmRotation)}°</span>
+                                  <span className="text-[10px] font-bold text-indigo-400">{Math.floor(wmRotation)}°</span>
                                 </div>
                                 <Slider
                                   min={-180}
@@ -1734,19 +1734,19 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Generated CDN URL</span>
                         {isDebouncing && (
-                          <span className="flex items-center gap-1 text-[9px] text-accent font-medium animate-pulse">
+                          <span className="flex items-center gap-1 text-[9px] text-indigo-400 font-medium animate-pulse">
                             <Icon icon="lucide:loader-2" className="animate-spin" width={10} />
                             updating
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 bg-[#0c1222]/80 border border-white/5 px-3 py-2 rounded-lg overflow-hidden">
+                      <div className="flex items-center gap-2 bg-bg/80 border border-white/5 px-3 py-2 rounded-lg overflow-hidden">
                         <span className={`text-[11px] font-mono text-text-light truncate flex-1 select-all transition-opacity duration-200 ${isDebouncing ? 'opacity-50' : 'opacity-100'}`}>
                           {copyUrl}
                         </span>
                         <button
                           onClick={() => copyToClipboard(copyUrl)}
-                          className="p-1.5 rounded bg-slate-800 text-text-muted hover:text-white hover:bg-slate-700 transition-all shrink-0 cursor-pointer"
+                          className="p-1.5 rounded bg-neutral-800 text-text-muted hover:text-white hover:bg-neutral-700 transition-all shrink-0 cursor-pointer"
                           title="Copy URL"
                         >
                           <Icon icon={isCopied ? 'lucide:check' : 'lucide:copy'} width={13} />
@@ -1792,7 +1792,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                     {/* Create new link form */}
                     <div className="flex flex-col gap-3">
                       <h4 className="text-[11px] font-bold text-text-light uppercase tracking-wider flex items-center gap-2">
-                        <Icon icon="lucide:link-2" width={13} className="text-accent" />
+                        <Icon icon="lucide:link-2" width={13} className="text-indigo-400" />
                         Create New Link
                       </h4>
 
@@ -1804,7 +1804,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                             placeholder="Leave blank for public access"
                             value={sharePassword}
                             onChange={(e) => setSharePassword(e.target.value)}
-                            className="w-full rounded-lg border border-white/10 bg-[#0c1222] px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none placeholder:text-text-muted/50"
+                            className="w-full rounded-lg border border-white/10 bg-bg px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none placeholder:text-text-muted/50"
                           />
                         </div>
 
@@ -1813,7 +1813,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                           <select
                             value={shareExpiresIn}
                             onChange={(e) => setShareExpiresIn(e.target.value)}
-                            className="w-full rounded-lg border border-white/10 bg-[#0c1222] px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
+                            className="w-full rounded-lg border border-white/10 bg-bg px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
                           >
                             <option value="0">Never expire</option>
                             <option value="1">1 Day</option>
@@ -1827,13 +1827,13 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                       {activeDomains.length > 0 && (
                         <div className="flex flex-col gap-1">
                           <label className="text-[10px] text-text-muted font-bold uppercase flex items-center gap-1.5">
-                            <Icon icon="lucide:globe" width={11} className="text-accent" />
+                            <Icon icon="lucide:globe" width={11} className="text-indigo-400" />
                             Domain
                           </label>
                           <select
                             value={selectedDomain}
                             onChange={(e) => setSelectedDomain(e.target.value)}
-                            className="w-full rounded-lg border border-white/10 bg-[#0c1222] px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
+                            className="w-full rounded-lg border border-white/10 bg-bg px-3 py-1.5 text-xs text-text-light focus:border-indigo-500 focus:outline-none cursor-pointer"
                           >
                             <option value="default">Default ({typeof window !== 'undefined' ? window.location.host : ''})</option>
                             {activeDomains.map(d => (
@@ -1877,7 +1877,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                       ) : shareLinks.length > 0 ? (
                         <div className="flex flex-col gap-2 max-h-[180px] overflow-y-auto">
                           {shareLinks.map(link => (
-                            <div key={link.id} className="flex items-center justify-between gap-2 p-2.5 bg-[#0c1222]/60 border border-white/5 rounded-lg">
+                            <div key={link.id} className="flex items-center justify-between gap-2 p-2.5 bg-bg/60 border border-white/5 rounded-lg">
                               <div className="flex flex-col min-w-0">
                                 <span className="text-[11px] font-mono text-text-light truncate">
                                   {selectedDomain === 'default' ? (typeof window !== 'undefined' ? window.location.host : '') : selectedDomain}/s/{link.slug}
@@ -1901,7 +1901,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
                               <div className="flex items-center gap-1 shrink-0">
                                 <button
                                   onClick={() => handleShareCopy(link.slug)}
-                                  className="p-1.5 rounded bg-slate-800 text-text-muted hover:text-white hover:bg-slate-700 transition-all cursor-pointer"
+                                  className="p-1.5 rounded bg-neutral-800 text-text-muted hover:text-white hover:bg-neutral-700 transition-all cursor-pointer"
                                   title="Copy link"
                                 >
                                   <Icon icon={copiedSlug === link.slug ? 'lucide:check' : 'lucide:copy'} width={12} className={copiedSlug === link.slug ? 'text-green-400' : ''} />
@@ -1957,7 +1957,7 @@ export function MediaPreviewModal({ isOpen, onClose, file, onDelete, initialTab 
               <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
                   onClick={() => window.open(file.cdnUrl, '_blank')}
-                  className="bg-bg/80 backdrop-blur-sm p-2 rounded-lg text-text-light hover:text-accent transition-colors"
+                  className="bg-bg/80 backdrop-blur-sm p-2 rounded-lg text-text-light hover:text-indigo-400 transition-colors"
                   title="Open in new tab"
                 >
                   <Icon icon="lucide:external-link" width={18} />

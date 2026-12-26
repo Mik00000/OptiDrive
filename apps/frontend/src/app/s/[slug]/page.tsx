@@ -80,7 +80,7 @@ export default function SharedLinkPage({ params }: { params: Promise<{ slug: str
 
   if (error) {
     return (
-      <div className="theme-graphite flex min-h-screen items-center justify-center bg-bg p-5 font-landing text-text-muted">
+      <div className="flex min-h-screen items-center justify-center bg-bg p-5 font-landing text-text-muted">
         <div className="w-full max-w-md">
           <h1 className="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-text-light">This link does not work</h1>
           <p className="mt-3 mb-8 text-base leading-relaxed">{error}</p>
@@ -92,7 +92,7 @@ export default function SharedLinkPage({ params }: { params: Promise<{ slug: str
 
   if (requirePassword) {
     return (
-      <div className="theme-graphite flex min-h-screen items-center justify-center bg-bg p-5 font-landing text-text-muted">
+      <div className="flex min-h-screen items-center justify-center bg-bg p-5 font-landing text-text-muted">
         <form onSubmit={handlePasswordSubmit} className="flex w-full max-w-md flex-col gap-6">
           <AuthHeading title="This link has a password">Ask the person who sent it if you do not have one.</AuthHeading>
           <Field id="share-password" label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} error={pwdError} autoFocus />
@@ -108,7 +108,7 @@ export default function SharedLinkPage({ params }: { params: Promise<{ slug: str
     const itemCount = folders.length + files.length;
 
     return (
-      <div className="theme-graphite flex h-dvh flex-col overflow-hidden bg-bg font-landing text-text-muted">
+      <div className="flex h-dvh flex-col overflow-hidden bg-bg font-landing text-text-muted">
         <header className="flex shrink-0 items-center justify-between gap-6 border-b border-border px-5 py-3.5 md:px-10">
           <Link href="/" className="flex min-h-11 items-center gap-2.5">
             <Image src="/images/logo.svg" alt="" width={32} height={32} />

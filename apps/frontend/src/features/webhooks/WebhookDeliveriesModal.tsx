@@ -65,7 +65,7 @@ export const WebhookDeliveriesModal = ({
       <div className="flex flex-col gap-6 pt-2 h-[calc(100vh-10rem)] md:h-[550px]">
         {isLoading ? (
           <div className="flex flex-1 items-center justify-center">
-            <Icon icon="lucide:loader-2" className="animate-spin text-accent" width={40} />
+            <Icon icon="lucide:loader-2" className="animate-spin text-indigo-400" width={40} />
           </div>
         ) : deliveries.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center text-center p-8">
@@ -140,7 +140,7 @@ export const WebhookDeliveriesModal = ({
                           }
                         }}
                         disabled={isRetrying}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-accent/20 bg-accent/5 text-accent text-xs font-semibold hover:bg-accent/10 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-accent/20 bg-accent/5 text-indigo-400 text-xs font-semibold hover:bg-accent/10 transition-colors disabled:opacity-50"
                       >
                         {isRetrying ? (
                           <Icon icon="lucide:loader-2" className="animate-spin" width={14} />
@@ -149,7 +149,7 @@ export const WebhookDeliveriesModal = ({
                         )}
                         <span>Retry Delivery</span>
                         {!isEnterprise && (
-                          <span className="bg-purple-500/20 text-purple-400 text-[8px] font-bold px-1.5 py-0.5 rounded tracking-wide shrink-0">
+                          <span className="bg-indigo-500/20 text-indigo-400 text-[8px] font-bold px-1.5 py-0.5 rounded tracking-wide shrink-0">
                             ENT
                           </span>
                         )}

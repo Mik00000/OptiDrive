@@ -280,7 +280,7 @@ export const DomainsTab = () => {
                   {dom.status !== 'ACTIVE' && (
                     <div className="rounded-xl bg-white/5 border border-border p-4 flex flex-col gap-3">
                       <div className="flex items-center gap-2 text-xs font-semibold text-text-light uppercase tracking-wide">
-                        <Icon icon="lucide:dns" className="text-accent" width={16} />
+                        <Icon icon="lucide:dns" className="text-indigo-400" width={16} />
                         Configure DNS Records
                       </div>
                       <p className="text-xs text-text-muted leading-relaxed">
@@ -354,7 +354,7 @@ export const DomainsTab = () => {
           feedback.type === 'success' 
             ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
             : feedback.type === 'info'
-              ? 'bg-accent/10 border-accent/20 text-accent'
+              ? 'bg-accent/10 border-accent/20 text-indigo-400'
               : 'bg-red-500/10 border-red-500/20 text-red-400'
         } animate-in fade-in slide-in-from-top-4 duration-300`}>
           <Icon icon={feedback.type === 'success' ? 'lucide:check-circle' : feedback.type === 'info' ? 'lucide:info' : 'lucide:alert-circle'} width={18} />

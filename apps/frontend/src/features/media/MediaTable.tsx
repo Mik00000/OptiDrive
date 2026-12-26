@@ -65,7 +65,7 @@ const SavingsTooltip = ({ children }: { children: React.ReactNode }) => {
               : 'translate(-50%, 0)',
           }}
         >
-          <div className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-center text-xs leading-relaxed text-slate-200 shadow-xl">
+          <div className="rounded-lg border border-border bg-neutral-800 px-3 py-2 text-center text-xs leading-relaxed text-text-light shadow-xl">
             Size increased due to format conversion (e.g. to PNG) or quality
             settings.
           </div>
@@ -610,7 +610,7 @@ export const MediaTable = ({
             }}
             onDragLeave={handleDragLeaveFolder}
             onDrop={(e) => handleDropOnFolder(e, '')}
-            className={`hover:text-text-light flex cursor-pointer items-center gap-1 px-2 py-1 transition-colors ${dragOverFolderId === 'root' ? 'text-blue-400' : ''}`}
+            className={`hover:text-text-light flex cursor-pointer items-center gap-1 px-2 py-1 transition-colors ${dragOverFolderId === 'root' ? 'text-indigo-400' : ''}`}
           >
             Home
           </button>
@@ -625,7 +625,7 @@ export const MediaTable = ({
                 }}
                 onDragLeave={handleDragLeaveFolder}
                 onDrop={(e) => handleDropOnFolder(e, folder.id)}
-                className={`cursor-pointer px-2 py-1 transition-colors ${index === path.length - 1 ? 'text-accent font-semibold' : 'hover:text-text-light'} ${dragOverFolderId === folder.id ? 'text-blue-400' : ''}`}
+                className={`cursor-pointer px-2 py-1 transition-colors ${index === path.length - 1 ? 'text-indigo-400 font-semibold' : 'hover:text-text-light'} ${dragOverFolderId === folder.id ? 'text-indigo-400' : ''}`}
               >
                 {folder.name}
               </button>
@@ -685,7 +685,7 @@ export const MediaTable = ({
             className="border-border flex h-10 items-center gap-1.5 text-sm whitespace-nowrap bg-bg hover:bg-card/50 shrink-0"
             onClick={() => setIsCreateFolderModalOpen(true)}
           >
-            <Icon icon="lucide:folder-plus" width={16} className="text-accent" />
+            <Icon icon="lucide:folder-plus" width={16} className="text-indigo-400" />
             New Folder
           </Button>
 
@@ -696,7 +696,7 @@ export const MediaTable = ({
                 setSelectedIds(new Set());
                 setForceSelectionMode(false);
               }}
-              className="md:hidden h-10 px-4 shrink-0 border-blue-500/30 text-blue-400 hover:bg-blue-950/20"
+              className="md:hidden h-10 px-4 shrink-0 border-indigo-500/30 text-indigo-400 hover:bg-indigo-950/20"
             >
               Cancel
             </Button>
@@ -713,14 +713,14 @@ export const MediaTable = ({
           <div className="flex bg-card/50 border border-border rounded-xl p-1 shrink-0 h-10 ml-auto">
             <button 
               onClick={() => setViewMode('list')} 
-              className={`flex items-center justify-center px-2.5 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-bg shadow text-accent' : 'text-text-muted hover:text-text-light'}`}
+              className={`flex items-center justify-center px-2.5 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-bg shadow text-indigo-400' : 'text-text-muted hover:text-text-light'}`}
               title="List View"
             >
               <Icon icon="lucide:list" width={16} />
             </button>
             <button 
               onClick={() => setViewMode('grid')} 
-              className={`flex items-center justify-center px-2.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-bg shadow text-accent' : 'text-text-muted hover:text-text-light'}`}
+              className={`flex items-center justify-center px-2.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-bg shadow text-indigo-400' : 'text-text-muted hover:text-text-light'}`}
               title="Grid View"
             >
               <Icon icon="lucide:grid" width={16} />
@@ -733,11 +733,11 @@ export const MediaTable = ({
         <table className="w-full border-collapse text-left min-w-[800px]">
           <thead>
             {selectedIds.size > 0 ? (
-              <tr className="border-y border-blue-500/30 bg-blue-950/20 text-xs font-medium text-blue-400">
+              <tr className="border-y border-indigo-500/30 bg-indigo-950/20 text-xs font-medium text-indigo-400">
                 <th className="w-14 px-4 py-3 text-center align-middle">
                   <div
                     onClick={handleSelectAllPage}
-                    className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${allPageSelected ? 'border-blue-600 bg-blue-600 text-white' : 'bg-bg border-border hover:border-text-muted'}`}
+                    className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${allPageSelected ? 'border-accent bg-accent text-white' : 'bg-bg border-border hover:border-text-muted'}`}
                   >
                     {allPageSelected && <Icon icon="lucide:check" width={14} />}
                     {!allPageSelected && somePageSelected && (
@@ -748,11 +748,11 @@ export const MediaTable = ({
                 <th colSpan={5} className="px-4 py-3 text-left align-middle font-medium">
                   <div className="flex items-center gap-3">
                     <span className="font-semibold text-text-light">{selectedIds.size} item(s) selected</span>
-                    <div className="h-4 w-px bg-blue-500/30"></div>
+                    <div className="h-4 w-px bg-indigo-500/30"></div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handleBulkDownload}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition-colors"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 transition-colors"
                       >
                         <Icon icon="lucide:download" width={14} /> Download
                       </button>
@@ -779,7 +779,7 @@ export const MediaTable = ({
                             console.error(e);
                           }
                         }}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition-colors"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 transition-colors"
                       >
                         <Icon icon="lucide:folder-input" width={14} /> Move
                       </button>
@@ -794,7 +794,7 @@ export const MediaTable = ({
                             showFeedback('No files selected to copy links from', 'error');
                           }
                         }}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition-colors"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 transition-colors"
                       >
                         <Icon icon="lucide:copy" width={14} /> Copy Links
                       </button>
@@ -818,7 +818,7 @@ export const MediaTable = ({
                 <th className="w-14 px-4 py-4 text-center">
                   <div
                     onClick={handleSelectAllPage}
-                    className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${allPageSelected ? 'border-blue-600 bg-blue-600 text-white' : 'bg-bg border-border hover:border-text-muted'}`}
+                    className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${allPageSelected ? 'border-accent bg-accent text-white' : 'bg-bg border-border hover:border-text-muted'}`}
                   >
                     {allPageSelected && <Icon icon="lucide:check" width={14} />}
                     {!allPageSelected && somePageSelected && (
@@ -841,7 +841,7 @@ export const MediaTable = ({
                 <td colSpan={7} className="py-8 text-center">
                   <Icon
                     icon="lucide:loader-2"
-                    className="text-accent mx-auto animate-spin"
+                    className="text-indigo-400 mx-auto animate-spin"
                     width={24}
                   />
                 </td>
@@ -864,7 +864,7 @@ export const MediaTable = ({
                     onDragOver={(e) => handleDragOverFolder(e, folder.id)}
                     onDragLeave={handleDragLeaveFolder}
                     onDrop={(e) => handleDropOnFolder(e, folder.id)}
-                    className={`group cursor-pointer transition-colors ${selectedIds.has(folder.id) ? 'bg-blue-500/10 hover:bg-blue-500/15' : 'hover:bg-slate-700/50'} ${dragOverFolderId === folder.id ? 'bg-blue-800/40' : ''}`}
+                    className={`group cursor-pointer transition-colors ${selectedIds.has(folder.id) ? 'bg-indigo-500/10 hover:bg-indigo-500/15' : 'hover:bg-neutral-700/50'} ${dragOverFolderId === folder.id ? 'bg-indigo-800/40' : ''}`}
                   >
                     <td
                       className={`px-6 py-4 text-center transition-all ${selectedIds.has(folder.id) ? 'border-l-2 border-accent' : 'border-l-2 border-transparent'}`}
@@ -872,7 +872,7 @@ export const MediaTable = ({
                     >
                       <div
                         onClick={() => toggleSelection(folder.id)}
-                        className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${selectedIds.has(folder.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg border-border hover:border-text-muted ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
+                        className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${selectedIds.has(folder.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg border-border hover:border-text-muted ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
                       >
                         {selectedIds.has(folder.id) && (
                           <Icon icon="lucide:check" width={14} />
@@ -887,7 +887,7 @@ export const MediaTable = ({
                             backgroundColor: folder.color ? `${folder.color}15` : undefined,
                             color: folder.color || undefined
                           }}
-                          className="bg-sidebar border-border text-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors"
+                          className="bg-sidebar border-border text-indigo-400 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors"
                         >
                           <Icon
                             icon={
@@ -978,7 +978,7 @@ export const MediaTable = ({
                                   showFeedback(`Failed to download folder: ${err.message}`, 'error');
                                 }
                               }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:download" width={14} /> Download</button>
-                              <button onClick={() => { setActiveDropdownId(null); setShareTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsShareModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-blue-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
+                              <button onClick={() => { setActiveDropdownId(null); setShareTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsShareModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-indigo-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
                               <button onClick={() => { setActiveDropdownId(null); setRenameFolderTarget(folder); setRenameFolderName(folder.name); setIsRenameFolderModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:edit-2" width={14} /> Rename</button>
                               <button onClick={() => { setActiveDropdownId(null); setDeleteTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsDeleteModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-red-400"><Icon icon="lucide:trash-2" width={14} /> Delete</button>
                             </div>
@@ -999,7 +999,7 @@ export const MediaTable = ({
                   draggable
                   onDragStart={(e) => handleDragStart(e, file.id, 'file')}
                   onDragEnd={handleDragEnd}
-                  className={`group cursor-pointer transition-colors ${selectedIds.has(file.id) ? 'bg-blue-500/10 hover:bg-blue-500/15' : 'hover:bg-slate-700/50'}`}
+                  className={`group cursor-pointer transition-colors ${selectedIds.has(file.id) ? 'bg-indigo-500/10 hover:bg-indigo-500/15' : 'hover:bg-neutral-700/50'}`}
                 >
                   <td
                     className={`px-6 py-4 text-center transition-all ${selectedIds.has(file.id) ? 'border-l-2 border-accent' : 'border-l-2 border-transparent'}`}
@@ -1007,7 +1007,7 @@ export const MediaTable = ({
                   >
                     <div
                       onClick={() => toggleSelection(file.id)}
-                      className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${selectedIds.has(file.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg border-border hover:border-text-muted ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
+                      className={`inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[4px] border align-middle transition-colors ${selectedIds.has(file.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg border-border hover:border-text-muted ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
                     >
                       {selectedIds.has(file.id) && (
                         <Icon icon="lucide:check" width={14} />
@@ -1041,7 +1041,7 @@ export const MediaTable = ({
                       <div className="flex min-w-0 flex-col">
                         <button
                           type="button"
-                          className="truncate font-medium text-left hover:text-accent hover:underline transition-colors cursor-pointer"
+                          className="truncate font-medium text-left hover:text-indigo-400 hover:underline transition-colors cursor-pointer"
                           title={file.name}
                           onClick={(e) => { e.stopPropagation(); setPreviewFile(file); }}
                         >
@@ -1092,7 +1092,7 @@ export const MediaTable = ({
                       </SavingsTooltip>
                     ) : (
                       <span
-                        className={`inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium ${file.savings > 0 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-slate-500/20 bg-slate-500/10 text-slate-400'}`}
+                        className={`inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium ${file.savings > 0 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-neutral-500/20 bg-neutral-500/10 text-text-muted'}`}
                       >
                         {file.savings > 0
                           ? `-${file.savings.toFixed(0)}%`
@@ -1127,7 +1127,7 @@ export const MediaTable = ({
                                   showFeedback(`Failed to download ${file.name}`, 'error');
                                 }
                               }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:download" width={14} /> Download</button>
-                              <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-blue-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
+                              <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-indigo-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
                               <button onClick={() => { setActiveDropdownId(null); setEditTagsTargetFile(file); setEditTagsList(file.tags ? file.tags.map(t => t.name) : []); setTagInputVal(''); setIsEditTagsModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:tag" width={14} /> Edit Tags</button>
                               <button onClick={() => { setActiveDropdownId(null); setDeleteTarget({ id: file.id, type: 'file', name: file.name }); setIsDeleteModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-red-400"><Icon icon="lucide:trash-2" width={14} /> Delete</button>
                             </div>
@@ -1170,7 +1170,7 @@ export const MediaTable = ({
                     onDragOver={(e) => handleDragOverFolder(e, folder.id)}
                     onDragLeave={handleDragLeaveFolder}
                     onDrop={(e) => handleDropOnFolder(e, folder.id)}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer shadow-sm ${selectedIds.has(folder.id) ? 'border-blue-500/50 bg-blue-900/20' : 'bg-card border-border hover:bg-card/80'} ${dragOverFolderId === folder.id ? 'border-blue-500 bg-blue-800/40' : ''}`}
+                    className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer shadow-sm ${selectedIds.has(folder.id) ? 'border-indigo-500/50 bg-indigo-900/20' : 'bg-card border-border hover:bg-card/80'} ${dragOverFolderId === folder.id ? 'border-indigo-500 bg-indigo-800/40' : ''}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative">
@@ -1180,7 +1180,7 @@ export const MediaTable = ({
                             backgroundColor: folder.color ? `${folder.color}15` : undefined,
                             color: folder.color || undefined
                           }}
-                          className="bg-sidebar border-border text-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+                          className="bg-sidebar border-border text-indigo-400 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
                         >
                           <Icon icon={isNonEmpty ? 'lucide:folder-open' : 'lucide:folder'} width={22} />
                         </div>
@@ -1189,7 +1189,7 @@ export const MediaTable = ({
                             e.stopPropagation();
                             toggleSelection(folder.id);
                           }}
-                          className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(folder.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
+                          className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(folder.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
                         >
                           {selectedIds.has(folder.id) && <Icon icon="lucide:check" width={16} />}
                         </div>
@@ -1210,7 +1210,7 @@ export const MediaTable = ({
                     <div className="flex items-center gap-1 shrink-0 ml-2 relative" onClick={(e) => e.stopPropagation()}>
                       <button onClick={() => {
                         onFolderChange(folder.id);
-                      }} className="text-text-muted hover:text-accent p-2 transition-colors"><Icon icon="lucide:arrow-right" width={18} /></button>
+                      }} className="text-text-muted hover:text-indigo-400 p-2 transition-colors"><Icon icon="lucide:arrow-right" width={18} /></button>
                       <button onClick={() => {
                         setActiveDropdownId(activeDropdownId === folder.id ? null : folder.id);
                       }} className="text-text-muted hover:text-text-light p-2 transition-colors"><Icon icon="lucide:more-vertical" width={18} /></button>
@@ -1228,7 +1228,7 @@ export const MediaTable = ({
                               } catch (err: any) {
                                 showFeedback(`Failed to download folder: ${err.message}`, 'error');
                               }
-                            }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-slate-700/50 text-left transition-colors">
+                            }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-neutral-700/50 text-left transition-colors">
                               <Icon icon="lucide:download" width={16} /> Download
                             </button>
                             <button onClick={() => {
@@ -1237,7 +1237,7 @@ export const MediaTable = ({
                               setRenameFolderName(folder.name);
                               setRenameFolderColor(folder.color || null);
                               setIsRenameFolderModalOpen(true);
-                            }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-slate-700/50 text-left transition-colors">
+                            }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-neutral-700/50 text-left transition-colors">
                               <Icon icon="lucide:edit-2" width={16} /> Rename
                             </button>
                             <div className="h-px bg-border/50 my-1 mx-2" />
@@ -1270,9 +1270,9 @@ export const MediaTable = ({
                   draggable
                   onDragStart={(e) => handleDragStart(e, file.id, 'file')}
                   onDragEnd={handleDragEnd}
-                  className={`flex items-center gap-3 p-3 rounded-xl border bg-card shadow-sm cursor-pointer relative transition-colors ${selectedIds.has(file.id) ? 'border-blue-500/50 ring-2 ring-blue-500/50' : 'border-border'}`}
+                  className={`flex items-center gap-3 p-3 rounded-xl border bg-card shadow-sm cursor-pointer relative transition-colors ${selectedIds.has(file.id) ? 'border-indigo-500/50 ring-2 ring-indigo-500/50' : 'border-border'}`}
                 >
-                  <div className="h-12 w-12 shrink-0 rounded-lg overflow-hidden bg-slate-900/50 relative border border-border/50">
+                  <div className="h-12 w-12 shrink-0 rounded-lg overflow-hidden bg-neutral-900/50 relative border border-border/50">
                     {file.cdnUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img src={file.cdnUrl} alt={file.name} className="h-full w-full object-cover" />
@@ -1287,7 +1287,7 @@ export const MediaTable = ({
                           e.stopPropagation();
                           toggleSelection(file.id);
                         }}
-                        className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(file.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
+                        className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(file.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0'}`}`}
                       >
                         {selectedIds.has(file.id) && <Icon icon="lucide:check" width={16} />}
                       </div>
@@ -1297,14 +1297,14 @@ export const MediaTable = ({
                   <div className="flex flex-col flex-1 min-w-0 pr-2">
                     <button
                       type="button"
-                      className="text-sm font-medium line-clamp-2 text-text-light hover:text-accent hover:underline transition-colors break-all leading-tight mb-1 text-left cursor-pointer"
+                      className="text-sm font-medium line-clamp-2 text-text-light hover:text-indigo-400 hover:underline transition-colors break-all leading-tight mb-1 text-left cursor-pointer"
                       title={file.name}
                       onClick={(e) => { e.stopPropagation(); setPreviewFile(file); }}
                     >{file.name}</button>
                     <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-text-muted font-mono">
                       <span className="font-bold text-white bg-black/60 px-1 rounded uppercase tracking-wider">{file.format}</span>
                       <span>•</span>
-                      <span title={`Original: ${formatBytes(file.originalSize)}`}>{formatBytes(file.originalSize)} <Icon icon="lucide:arrow-right" className="inline w-3 h-3 mx-0.5 opacity-50" /> <span className="text-accent font-semibold">{formatBytes(file.optimizedSize)}</span></span>
+                      <span title={`Original: ${formatBytes(file.originalSize)}`}>{formatBytes(file.originalSize)} <Icon icon="lucide:arrow-right" className="inline w-3 h-3 mx-0.5 opacity-50" /> <span className="text-indigo-400 font-semibold">{formatBytes(file.optimizedSize)}</span></span>
                       
                       {file.savings < 0 ? (
                         <span className="inline-flex items-center justify-center rounded border border-red-500/20 bg-red-500/10 px-1 py-0.5 font-bold text-red-400 leading-none">
@@ -1335,10 +1335,10 @@ export const MediaTable = ({
                             } catch (err: any) {
                               showFeedback(`Failed to download file: ${err.message}`, 'error');
                             }
-                          }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-slate-700/50 text-left transition-colors">
+                          }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-neutral-700/50 text-left transition-colors">
                             <Icon icon="lucide:download" width={16} /> Download
                           </button>
-                          <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="flex items-center gap-2 px-4 py-2 text-sm text-blue-400 hover:bg-slate-700/50 text-left transition-colors">
+                          <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="flex items-center gap-2 px-4 py-2 text-sm text-indigo-400 hover:bg-neutral-700/50 text-left transition-colors">
                             <Icon icon="lucide:share-2" width={16} /> Share
                           </button>
                           <button onClick={() => {
@@ -1347,7 +1347,7 @@ export const MediaTable = ({
                             setEditTagsList(file.tags ? file.tags.map((t: any) => t.name) : []);
                             setTagInputVal('');
                             setIsEditTagsModalOpen(true);
-                          }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-slate-700/50 text-left transition-colors">
+                          }} className="flex items-center gap-2 px-4 py-2 text-sm text-text-light hover:bg-neutral-700/50 text-left transition-colors">
                             <Icon icon="lucide:tag" width={16} /> Edit Tags
                           </button>
                           <div className="h-px bg-border/50 my-1 mx-2" />
@@ -1389,7 +1389,7 @@ export const MediaTable = ({
                     onDragOver={(e) => handleDragOverFolder(e, folder.id)}
                     onDragLeave={handleDragLeaveFolder}
                     onDrop={(e) => handleDropOnFolder(e, folder.id)}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer shadow-sm ${selectedIds.has(folder.id) ? 'border-blue-500/50 bg-blue-900/20' : 'bg-card border-border hover:bg-card/80'} ${dragOverFolderId === folder.id ? 'border-blue-500 bg-blue-800/40' : ''}`}
+                    className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer shadow-sm ${selectedIds.has(folder.id) ? 'border-indigo-500/50 bg-indigo-900/20' : 'bg-card border-border hover:bg-card/80'} ${dragOverFolderId === folder.id ? 'border-indigo-500 bg-indigo-800/40' : ''}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative">
@@ -1399,7 +1399,7 @@ export const MediaTable = ({
                             backgroundColor: folder.color ? `${folder.color}15` : undefined,
                             color: folder.color || undefined
                           }}
-                          className="bg-sidebar border-border text-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+                          className="bg-sidebar border-border text-indigo-400 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
                         >
                           <Icon icon={isNonEmpty ? 'lucide:folder-open' : 'lucide:folder'} width={22} />
                         </div>
@@ -1408,7 +1408,7 @@ export const MediaTable = ({
                             e.stopPropagation();
                             toggleSelection(folder.id);
                           }}
-                          className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(folder.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
+                          className={`absolute -top-1.5 -left-1.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(folder.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}
                         >
                           {selectedIds.has(folder.id) && <Icon icon="lucide:check" width={14} />}
                         </div>
@@ -1429,7 +1429,7 @@ export const MediaTable = ({
                     <div className="flex items-center gap-1 shrink-0 ml-2 relative" onClick={(e) => e.stopPropagation()}>
                       <button onClick={() => {
                         onFolderChange(folder.id);
-                      }} className="text-text-muted hover:text-accent p-1.5 transition-colors"><Icon icon="lucide:arrow-right" width={16} /></button>
+                      }} className="text-text-muted hover:text-indigo-400 p-1.5 transition-colors"><Icon icon="lucide:arrow-right" width={16} /></button>
                       <button onClick={() => {
                         setActiveDropdownId(activeDropdownId === folder.id ? null : folder.id);
                       }} className="text-text-muted hover:text-text-light p-1.5 transition-colors"><Icon icon="lucide:more-vertical" width={16} /></button>
@@ -1448,7 +1448,7 @@ export const MediaTable = ({
                                 showFeedback(`Failed to download folder: ${err.message}`, 'error');
                               }
                             }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:download" width={14} /> Download</button>
-                            <button onClick={() => { setActiveDropdownId(null); setShareTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsShareModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-blue-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
+                            <button onClick={() => { setActiveDropdownId(null); setShareTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsShareModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-indigo-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
                             <button onClick={() => { setActiveDropdownId(null); setRenameFolderTarget(folder); setRenameFolderName(folder.name); setIsRenameFolderModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:edit-2" width={14} /> Rename</button>
                             <button onClick={() => { setActiveDropdownId(null); setDeleteTarget({ id: folder.id, type: 'folder', name: folder.name }); setIsDeleteModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-red-400"><Icon icon="lucide:trash-2" width={14} /> Delete</button>
                           </div>
@@ -1474,9 +1474,9 @@ export const MediaTable = ({
                   draggable
                   onDragStart={(e) => handleDragStart(e, file.id, 'file')}
                   onDragEnd={handleDragEnd}
-                  className={`flex flex-col rounded-xl border bg-card shadow-sm overflow-hidden transition-colors cursor-pointer ${selectedIds.has(file.id) ? 'border-blue-500/50 ring-2 ring-blue-500/50' : 'border-border'}`}
+                  className={`flex flex-col rounded-xl border bg-card shadow-sm overflow-hidden transition-colors cursor-pointer ${selectedIds.has(file.id) ? 'border-indigo-500/50 ring-2 ring-indigo-500/50' : 'border-border'}`}
                 >
-                  <div className="aspect-square bg-slate-900/50 relative border-b border-border/50">
+                  <div className="aspect-square bg-neutral-900/50 relative border-b border-border/50">
                     {file.cdnUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img src={file.cdnUrl} alt={file.name} className="h-full w-full object-cover" />
@@ -1486,7 +1486,7 @@ export const MediaTable = ({
                       </div>
                     )}
                       <div className="absolute top-2 left-2 z-10">
-                        <div className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(file.id) ? 'border-blue-600 bg-blue-600 text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}>
+                        <div className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-colors shadow-md ${selectedIds.has(file.id) ? 'border-accent bg-accent text-white opacity-100' : `bg-bg/80 border-border ${isSelectionMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}`}>
                           {selectedIds.has(file.id) && <Icon icon="lucide:check" width={16} />}
                         </div>
                       </div>
@@ -1498,12 +1498,12 @@ export const MediaTable = ({
                   <div className="p-3 flex flex-col gap-2 relative">
                     <button
                       type="button"
-                      className="truncate text-sm font-medium text-text-light hover:text-accent hover:underline transition-colors text-left cursor-pointer"
+                      className="truncate text-sm font-medium text-text-light hover:text-indigo-400 hover:underline transition-colors text-left cursor-pointer"
                       title={file.name}
                       onClick={(e) => { e.stopPropagation(); setPreviewFile(file); }}
                     >{truncateMiddle(file.name, 28)}</button>
                     <div className="flex items-center text-[10px] text-text-muted font-mono" title={`Original: ${formatBytes(file.originalSize)}`}>
-                      <span className="text-accent font-semibold">{formatBytes(file.optimizedSize)}</span>
+                      <span className="text-indigo-400 font-semibold">{formatBytes(file.optimizedSize)}</span>
                     </div>
                     
                     <div className="flex items-center justify-between mt-1 pt-2 border-t border-border/50">
@@ -1512,7 +1512,7 @@ export const MediaTable = ({
                           +{Math.abs(file.savings).toFixed(0)}%
                         </span>
                       ) : (
-                        <span className={`inline-flex items-center justify-center rounded border px-1.5 py-0.5 text-[10px] font-bold ${file.savings > 0 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-slate-500/20 bg-slate-500/10 text-slate-400'}`}>
+                        <span className={`inline-flex items-center justify-center rounded border px-1.5 py-0.5 text-[10px] font-bold ${file.savings > 0 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-neutral-500/20 bg-neutral-500/10 text-text-muted'}`}>
                           {file.savings > 0 ? `-${file.savings.toFixed(0)}%` : '0%'}
                         </span>
                       )}
@@ -1537,7 +1537,7 @@ export const MediaTable = ({
                                   showFeedback(`Failed to download ${file.name}`, 'error');
                                 }
                               }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:download" width={14} /> Download</button>
-                              <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-blue-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
+                              <button onClick={() => { setActiveDropdownId(null); setPreviewFile(file); setPreviewInitialTab('share'); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-indigo-400"><Icon icon="lucide:share-2" width={14} /> Share</button>
                               <button onClick={() => { setActiveDropdownId(null); setEditTagsTargetFile(file); setEditTagsList(file.tags ? file.tags.map(t => t.name) : []); setTagInputVal(''); setIsEditTagsModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2"><Icon icon="lucide:tag" width={14} /> Edit Tags</button>
                               <button onClick={() => { setActiveDropdownId(null); setDeleteTarget({ id: file.id, type: 'file', name: file.name }); setIsDeleteModalOpen(true); }} className="w-full text-left px-3 py-2 text-xs hover:bg-bg/50 flex items-center gap-2 text-red-400"><Icon icon="lucide:trash-2" width={14} /> Delete</button>
                             </div>
@@ -1578,7 +1578,7 @@ export const MediaTable = ({
 
       {/* Floating Action Bar */}
       <div
-        className={`fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-800/95 px-5 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 xl:hidden ${selectedIds.size > 0 ? 'pointer-events-auto translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-16 scale-95 opacity-0'}`}
+        className={`fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-border/80 bg-neutral-800/95 px-5 py-3.5 shadow-2xl backdrop-blur-md transition-all duration-300 xl:hidden ${selectedIds.size > 0 ? 'pointer-events-auto translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-16 scale-95 opacity-0'}`}
       >
         <div className="flex items-center gap-3">
           <button
@@ -1586,7 +1586,7 @@ export const MediaTable = ({
               setSelectedIds(new Set());
               setForceSelectionMode(false);
             }}
-            className="text-text-muted hover:text-text-light shrink-0 cursor-pointer rounded-full bg-slate-700/50 p-1.5 transition-colors hover:bg-slate-700"
+            className="text-text-muted hover:text-text-light shrink-0 cursor-pointer rounded-full bg-neutral-700/50 p-1.5 transition-colors hover:bg-neutral-700"
           >
             <Icon icon="lucide:x" width={18} />
           </button>
@@ -1607,7 +1607,7 @@ export const MediaTable = ({
                 .filter(Boolean);
               copyToClipboard(urls.join('\n'));
             }}
-            className="text-text-light h-9 !scale-100 bg-slate-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-slate-600"
+            className="text-text-light h-9 !scale-100 bg-neutral-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-neutral-600"
           >
             <Icon icon="lucide:copy" width={16} className="mr-1.5" />
             Copy Links
@@ -1647,7 +1647,7 @@ export const MediaTable = ({
                 console.error(e);
               }
             }}
-            className="text-text-light h-9 !scale-100 bg-slate-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-slate-600"
+            className="text-text-light h-9 !scale-100 bg-neutral-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-neutral-600"
           >
             <Icon icon="lucide:folder-input" width={16} className="mr-1.5" />
             Move
@@ -1656,7 +1656,7 @@ export const MediaTable = ({
           <Button
             variant="ghost"
             onClick={handleBulkDownload}
-            className="text-text-light h-9 !scale-100 bg-slate-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-slate-600"
+            className="text-text-light h-9 !scale-100 bg-neutral-700/50 text-sm whitespace-nowrap transition-colors hover:!scale-100 hover:bg-neutral-600"
           >
             <Icon icon="lucide:download" width={16} className="mr-1.5" />
             Download
@@ -1935,8 +1935,8 @@ export const MediaTable = ({
               <span className="text-text-muted text-xs font-semibold uppercase tracking-wider block mb-1">
                 Selected File
               </span>
-              <div className="flex items-center gap-2 bg-slate-900/50 p-2.5 rounded-xl border border-border">
-                <Icon icon="lucide:image" className="text-accent shrink-0" width={18} />
+              <div className="flex items-center gap-2 bg-neutral-900/50 p-2.5 rounded-xl border border-border">
+                <Icon icon="lucide:image" className="text-indigo-400 shrink-0" width={18} />
                 <span className="text-sm font-medium text-text-light truncate">
                   {editTagsTargetFile.name}
                 </span>
@@ -1948,7 +1948,7 @@ export const MediaTable = ({
               <span className="text-text-muted text-xs font-semibold uppercase tracking-wider block mb-2">
                 Active Tags
               </span>
-              <div className="flex flex-wrap gap-2 min-h-11 bg-slate-950/40 p-2.5 rounded-xl border border-border/80">
+              <div className="flex flex-wrap gap-2 min-h-11 bg-neutral-950/40 p-2.5 rounded-xl border border-border/80">
                 {editTagsList.length === 0 ? (
                   <span className="text-text-muted text-xs italic self-center pl-1">
                     No tags associated. Use the field below or click workspace tags to add.
@@ -1957,7 +1957,7 @@ export const MediaTable = ({
                   editTagsList.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1.5 bg-accent/15 border border-accent/30 text-accent text-sm font-medium px-4 py-2 min-h-[44px] rounded-full transition-all"
+                      className="inline-flex items-center gap-1.5 bg-accent/15 border border-accent/30 text-indigo-400 text-sm font-medium px-4 py-2 min-h-[44px] rounded-full transition-all"
                     >
                       {tag}
                       <button
@@ -2013,7 +2013,7 @@ export const MediaTable = ({
 
               {/* Autocomplete suggestion dropdown if matching */}
               {tagInputVal.trim() && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-slate-950 border border-border rounded-xl shadow-xl z-50 max-h-40 overflow-y-auto p-1">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-neutral-950 border border-border rounded-xl shadow-xl z-50 max-h-40 overflow-y-auto p-1">
                   {(() => {
                     const matches = allWorkspaceTags.filter(
                       (t) =>
@@ -2029,7 +2029,7 @@ export const MediaTable = ({
                             setEditTagsList([...editTagsList, trimmed]);
                             setTagInputVal('');
                           }}
-                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-accent hover:bg-slate-900 transition-colors"
+                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-indigo-400 hover:bg-neutral-900 transition-colors"
                         >
                           <Icon icon="lucide:plus" width={12} />
                           <span>Create new tag &ldquo;{tagInputVal.trim()}&rdquo;</span>
@@ -2044,7 +2044,7 @@ export const MediaTable = ({
                           setEditTagsList([...editTagsList, t.name]);
                           setTagInputVal('');
                         }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-text-light hover:bg-slate-900 transition-colors"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-text-light hover:bg-neutral-900 transition-colors"
                       >
                         <Icon icon="lucide:tag" width={12} className="text-text-muted" />
                         <span>{t.name}</span>
@@ -2060,7 +2060,7 @@ export const MediaTable = ({
               <span className="text-text-muted text-xs font-semibold uppercase tracking-wider block mb-2">
                 All Workspace Tags
               </span>
-              <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-1 border border-border/40 rounded-xl bg-slate-900/10 custom-scrollbar">
+              <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-1 border border-border/40 rounded-xl bg-neutral-900/10 custom-scrollbar">
                 {allWorkspaceTags.length === 0 ? (
                   <span className="text-text-muted text-xs italic pl-1 py-1">
                     No workspace tags found. They will appear here once created.
@@ -2079,7 +2079,7 @@ export const MediaTable = ({
                             setEditTagsList([...editTagsList, t.name]);
                           }
                         }}
-                        className={`inline-flex items-center justify-center text-sm px-4 py-2 min-h-[44px] min-w-[44px] rounded-full border transition-all active:scale-95 cursor-pointer ${isActive ? 'bg-accent/20 border-accent/40 text-accent font-medium' : 'bg-slate-800/30 border-slate-700/80 text-text-muted hover:border-slate-600 hover:text-text-light'}`}
+                        className={`inline-flex items-center justify-center text-sm px-4 py-2 min-h-[44px] min-w-[44px] rounded-full border transition-all active:scale-95 cursor-pointer ${isActive ? 'bg-accent/20 border-accent/40 text-indigo-400 font-medium' : 'bg-neutral-800/30 border-border/80 text-text-muted hover:border-neutral-600 hover:text-text-light'}`}
                       >
                         {t.name}
                       </button>

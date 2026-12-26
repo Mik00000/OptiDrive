@@ -94,9 +94,9 @@ const MediaLibraryPage = () => {
       onDrop={handleDrop}
     >
       {isDraggingOverPage && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-blue-500/20 backdrop-blur-sm border-2 border-dashed border-blue-500 rounded-2xl m-4 pointer-events-none">
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-indigo-500/20 backdrop-blur-sm border-2 border-dashed border-indigo-500 rounded-2xl m-4 pointer-events-none">
           <div className="flex flex-col items-center gap-3 bg-card p-6 rounded-2xl shadow-xl">
-            <Icon icon="lucide:upload-cloud" width={48} className="text-blue-500" />
+            <Icon icon="lucide:upload-cloud" width={48} className="text-indigo-400" />
             <h2 className="text-xl font-semibold text-text-light">Drop file to upload</h2>
           </div>
         </div>
@@ -164,8 +164,8 @@ const MediaLibraryPage = () => {
 
           {isMigrating ? (
             <div className="flex flex-col items-center justify-center p-12 text-center bg-card border border-border rounded-2xl animate-fadeIn">
-              <div className="h-14 w-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4">
-                <Icon icon="line-md:loading-twotone-loop" className="text-blue-400" width={26} />
+              <div className="h-14 w-14 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4">
+                <Icon icon="line-md:loading-twotone-loop" className="text-indigo-400" width={26} />
               </div>
               <h3 className="text-lg font-semibold text-text-light">
                 {activeWorkspace?.migrationStatus === 'REVERTING' ? 'Reverting Storage...' : 'Migration in Progress...'}

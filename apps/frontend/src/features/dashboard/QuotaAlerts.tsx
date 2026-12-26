@@ -181,7 +181,7 @@ export default function QuotaAlerts({ stats: propStats }: QuotaAlertsProps) {
           </div>
           <Link
             href="/billing"
-            className="text-xs font-semibold text-accent hover:brightness-140 hover:underline transition-all"
+            className="text-xs font-semibold text-indigo-400 hover:brightness-140 hover:underline transition-all"
           >
             Upgrade Plan &rarr;
           </Link>

@@ -520,7 +520,7 @@ export const ProfileTab = () => {
                   maxLength={1}
                   value={emailVerifyCode[index] || ''}
                   placeholder="-"
-                  className="w-full h-14 text-center text-xl font-mono font-semibold rounded-lg bg-white/5 border border-white/10 text-white focus:bg-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all placeholder:text-gray-600"
+                  className="w-full h-14 text-center text-xl font-mono font-semibold rounded-lg bg-white/5 border border-white/10 text-white focus:bg-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all placeholder:text-text-muted"
                   onChange={(e) => {
                     const val = e.target.value.replace(/\D/g, '');
                     if (!val) return;
@@ -656,7 +656,7 @@ export const ProfileTab = () => {
             Drag to pan and use the slider below to zoom. The circular region highlights how the avatar will be displayed.
           </p>
 
-          <div className="relative w-[300px] h-[300px] select-none mx-auto overflow-hidden bg-slate-950 rounded-2xl border border-border">
+          <div className="relative w-[300px] h-[300px] select-none mx-auto overflow-hidden bg-neutral-950 rounded-2xl border border-border">
             <canvas
               width={300}
               height={300}
@@ -668,7 +668,7 @@ export const ProfileTab = () => {
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleMouseUpOrLeave}
-              className="bg-slate-950 cursor-move w-[300px] h-[300px]"
+              className="bg-neutral-950 cursor-move w-[300px] h-[300px]"
             />
             {/* SVG Mask: center circle (radius 120px, i.e. 240px diameter) is transparent, outside is dark */}
             <svg className="absolute inset-0 pointer-events-none w-[300px] h-[300px]" viewBox="0 0 300 300">
@@ -697,7 +697,7 @@ export const ProfileTab = () => {
               step="0.05"
               value={cropZoom}
               onChange={(e) => setCropZoom(parseFloat(e.target.value))}
-              className="w-full h-2 bg-slate-700 border border-white/10 rounded-lg appearance-none cursor-pointer accent-accent my-1"
+              className="w-full h-2 bg-neutral-700 border border-white/10 rounded-lg appearance-none cursor-pointer accent-accent my-1"
             />
           </div>
 
@@ -723,7 +723,7 @@ export const ProfileTab = () => {
 
       {/* Toast Feedback */}
       {feedback && (
-        <div className={`fixed top-6 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg border ${feedback.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : feedback.type === 'info' ? 'bg-accent/10 border-accent/20 text-accent' : 'bg-red-500/10 border-red-500/20 text-red-400'} animate-in fade-in slide-in-from-top-4 duration-300`}>
+        <div className={`fixed top-6 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg border ${feedback.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : feedback.type === 'info' ? 'bg-accent/10 border-accent/20 text-indigo-400' : 'bg-red-500/10 border-red-500/20 text-red-400'} animate-in fade-in slide-in-from-top-4 duration-300`}>
           <Icon icon={feedback.type === 'success' ? 'lucide:check-circle' : feedback.type === 'info' ? 'lucide:info' : 'lucide:alert-circle'} width={18} />
           <span className="text-sm font-medium">{feedback.message}</span>
         </div>

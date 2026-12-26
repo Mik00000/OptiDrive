@@ -76,7 +76,7 @@ export const WebhookFormModal = ({
       label: 'Image optimized successfully',
       description: 'Triggers when a file is successfully compressed and uploaded.',
       icon: 'lucide:zap',
-      activeColor: 'text-accent',
+      activeColor: 'text-indigo-400',
       activeBg: 'bg-accent/15'
     },
     {
@@ -100,8 +100,8 @@ export const WebhookFormModal = ({
       label: 'Folder created',
       description: 'Triggers when a new directory is created.',
       icon: 'lucide:folder-plus',
-      activeColor: 'text-purple',
-      activeBg: 'bg-purple/15'
+      activeColor: 'text-indigo-400',
+      activeBg: 'bg-indigo-500/15'
     },
     {
       id: 'folder.deleted',
@@ -174,7 +174,7 @@ export const WebhookFormModal = ({
                     flex items-center justify-between gap-3 p-3 rounded-lg border cursor-pointer select-none
                     transition-all duration-200
                     ${isSelected 
-                      ? 'border-accent bg-accent/[0.04] shadow-sm shadow-accent/5' 
+                      ? 'border-accent bg-accent/[0.04]' 
                       : 'border-transparent bg-transparent hover:bg-white/[0.02] hover:border-border/50'
                     }
                   `}
@@ -209,7 +209,7 @@ export const WebhookFormModal = ({
                   <div className={`
                     flex items-center justify-center h-5 w-5 rounded-md border transition-all duration-200 shrink-0
                     ${isSelected 
-                      ? 'border-accent bg-accent text-white scale-105 shadow-md shadow-accent/15' 
+                      ? 'border-accent bg-accent text-white scale-105' 
                       : 'border-border bg-transparent text-transparent'
                     }
                   `}>

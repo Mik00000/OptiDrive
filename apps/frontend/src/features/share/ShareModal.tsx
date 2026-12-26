@@ -174,7 +174,7 @@ export function ShareModal({ isOpen, onClose, targetId, targetType, targetName }
         {activeDomains.length > 0 && (
           <div className="flex flex-col gap-1.5 border border-border bg-card p-4 rounded-xl">
             <label className="text-xs font-semibold text-text-light flex items-center gap-2">
-              <Icon icon="lucide:globe" className="text-accent" />
+              <Icon icon="lucide:globe" className="text-indigo-400" />
               Domain for share links
             </label>
             <Input 

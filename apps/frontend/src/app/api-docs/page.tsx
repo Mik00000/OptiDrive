@@ -356,7 +356,7 @@ export default function ApiDocsPage() {
 
   if (isLoading) {
     return (
-      <div className="theme-graphite bg-bg text-text-light flex min-h-screen items-center justify-center">
+      <div className="bg-bg text-text-light flex min-h-screen items-center justify-center">
         <Icon
           icon="lucide:loader-2"
           className="text-text-light animate-spin"
@@ -370,7 +370,7 @@ export default function ApiDocsPage() {
   if (isAuthenticated) {
     return (
       <SidebarProvider>
-        <div className="text-text-light bg-bg flex min-h-screen font-sans xl:h-screen xl:overflow-hidden">
+        <div className="text-text-light bg-bg flex min-h-screen xl:h-screen xl:overflow-hidden">
           <Sidebar />
           <main className="relative flex w-full min-w-0 flex-1 flex-col xl:h-full xl:overflow-y-auto">
             <Header className="md:hidden" />
@@ -386,7 +386,7 @@ export default function ApiDocsPage() {
 
   // 2. Public visitor view: wrapped inside public Navbar & Footer
   return (
-    <div className="theme-graphite bg-bg text-text-light flex min-h-screen w-full flex-col font-landing xl:h-screen xl:overflow-hidden">
+    <div className="bg-bg text-text-light flex min-h-screen w-full flex-col font-landing xl:h-screen xl:overflow-hidden">
       <LandingNav />
       <div className="flex min-h-0 flex-1 flex-col pt-6 xl:h-[calc(100vh-73px)] xl:overflow-hidden">
         <div className="border-border mx-auto w-full shrink-0 border-b px-6 pb-4 md:px-8">
