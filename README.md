@@ -1,95 +1,114 @@
-<h1 align="center">OptiDrive 🚀</h1>
+# OptiDrive
 
-<p align="center">
-  <strong>A high-performance SaaS platform for dynamic media optimization, delivery, and storage.</strong>
-</p>
+Upload an image once, then ask for any size, crop, format or watermark by changing its URL. OptiDrive is a multi-tenant image service with a dashboard, a REST API, team roles and subscription billing.
 
-<p align="center">
-  <a href="https://optidrive.app/" target="_blank"><strong>🌐 Live Production: optidrive.app</strong></a>
-</p>
+**[Try the live demo of the URL parameters](https://optidrive.app)** · [API documentation](https://optidrive.app/api-docs)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" alt="Express.js" />
-  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white" alt="Prisma" />
-  <img src="https://img.shields.io/badge/Stripe-008CDD?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
-</p>
+![The OptiDrive home page: an image URL with editable parameters above the resulting photo and its file size](docs/landing.webp)
 
+The photo above is a 1.82 MB JPEG. The same 2400 × 1600 pixels served as WebP at the default quality take 437 KB. The [script that produced these files](apps/backend/scripts/generate-landing-images.ts) is in the repository.
 
+## What it does
 
-https://github.com/user-attachments/assets/7910134b-387c-472a-930e-13f892f6e832
+- **Images from a URL.** Resize, crop, convert to WebP, AVIF, JPEG, PNG or GIF, and add a watermark: `/api/public/media/view/:id?w=800&h=600&f=avif&q=80`.
+- **Media library.** Folders, tags, search, trash with restore, and a visual editor for cropping and watermarks.
+- **Teams.** Workspaces with invitations, custom roles and an activity log.
+- **REST API.** Hashed API keys, rate limits, signed webhooks with a delivery history, and share links with a password or an expiry date.
+- **Billing.** Stripe subscriptions, plan limits, and a grace period after a failed payment.
+- **Your own storage.** A workspace can move its files to any S3-compatible bucket, and back.
 
+![The editor: a crop frame and a rotated text watermark over an image, with the generated URL below](https://github.com/user-attachments/assets/807453f9-045e-40c3-993c-cf9d6ff52781)
 
+## Architecture
 
-## 🧠 Architecture & Complexity
+```mermaid
+flowchart LR
+    Browser --> Web["Next.js on Vercel"]
+    Client["API client"] --> API
+    Web -->|"/api rewrites"| API["Express on Render"]
+    API --> DB[("PostgreSQL on Neon")]
+    API --> R2[("Cloudflare R2")]
+    API --> Own[("Customer's S3 bucket")]
+    API <-->|"checkout, signed webhooks"| Stripe
+    API -->|"signed webhooks"| Hooks["Customer's server"]
+```
 
-OptiDrive is built as a production-ready **Turborepo monorepo**, strictly separating frontend presentation, backend APIs, and shared business logic. It solves the complex challenge of on-the-fly media transformations while maintaining low latency and scalable storage architectures.
-
-### Key Engineering Features
-
-- **On-the-Fly Image Processing:** Real-time image manipulation (compression, resizing, dynamic SVG watermarking) executed directly in memory via an Express backend using `sharp`. Highly optimized to prevent Node.js event loop blocking during heavy I/O operations.
-- **Advanced Frontend Media Editor:** A rich, interactive React-based UI utilizing HTML5 Canvas for real-time panning, zooming, cropping, and visual watermark placement directly in the browser (`MediaPreviewModal`).
-- **Asynchronous Storage Migrations:** Custom-built background migration jobs allowing Enterprise users to seamlessly transfer media assets between OptiDrive's default storage and their own Bring Your Own Storage (BYOS) S3 buckets without downtime.
-- **Multi-Tenant SaaS Architecture:** Robust Role-Based Access Control (RBAC) and isolated Workspaces. Features hard/soft quota limits tied directly to the billing cycle to prevent infrastructure abuse.
-- **Automated Billing Pipeline:** Deep Stripe integration handling Checkout, Customer Portal, Webhook-based subscription synchronization (via cryptographically verified signatures), and automatic grace-period account locking for exceeded tiers.
-
-## 🛠️ Infrastructure & Tech Stack
-
-This project is deployed across a distributed micro-infrastructure designed for high availability and low egress costs.
-
-| Component | Technology / Service |
+| Part | Built with |
 | :--- | :--- |
-| **Frontend** | React, Next.js (Hosted on **Vercel**) |
-| **Backend** | Node.js, Express.js (Hosted on **Render**) |
-| **Database** | PostgreSQL (Hosted on **Neon** serverless DB) |
-| **ORM** | Prisma |
-| **Storage & CDN** | **Cloudflare R2** (S3-compatible) + Cloudflare Reverse Proxy |
-| **Payments** | **Stripe** API & Webhooks |
-| **Authentication** | OAuth 2.0 (GitHub & Google) |
-| **Transactional Email** | **Resend** (Prod) / Mailtrap (Dev) |
-| **Package Manager** | `pnpm` + Turborepo |
+| [`apps/frontend`](apps/frontend) | Next.js 16, React 19, Tailwind CSS 4 |
+| [`apps/backend`](apps/backend) | Express 5, Prisma 6, sharp, AWS SDK, Stripe |
+| [`packages/shared`](packages/shared) | Plan limits and types used by both sides |
 
-<img width="1920" height="1080" alt="Знімок екрана з 2026-07-08 09-22-43" src="https://github.com/user-attachments/assets/807453f9-045e-40c3-993c-cf9d6ff52781" />
+The repository is a pnpm workspace built with Turborepo. Everything is written in TypeScript.
 
-## 🚀 Getting Started
+## Three problems worth reading
 
-To run the OptiDrive monorepo locally for development:
+### Moving a library between buckets without losing files
 
-### Prerequisites
-- Node.js (v18+)
-- `pnpm` installed globally
-- PostgreSQL database (local or cloud)
-- S3-compatible storage credentials (e.g., AWS or R2)
+A migration can fail halfway: a network error, a full bucket, one unreadable file. The first version deleted each original right after copying it, so a failure left files split between two buckets.
 
-### Installation
+Now a migration copies everything first, switches the workspace only if every copy succeeded, and deletes the originals last. A failed run can be repeated, because files that already arrived are recognised. Uploads and edits are blocked while it runs.
 
-1. **Clone the repository & install dependencies:**
-   ```bash
-   git clone https://github.com/Mik00000/OptiDrive.git
-   cd OptiDrive
-   pnpm install
-   ```
+[`storage-migration.service.ts`](apps/backend/src/services/storage-migration.service.ts) · [tests](apps/backend/tests/storage.test.ts) · [`migration.middleware.ts`](apps/backend/src/middlewares/migration.middleware.ts)
 
-2. **Environment Configuration:**
-   Copy the example environment files and fill in your keys (Stripe, DB, OAuth, S3).
-   ```bash
-   cp .env.example .env
-   # Or configure .env inside /apps/backend and /apps/frontend accordingly
-   ```
+### Watermarks on animated images
 
-3. **Database Setup:**
-   Run Prisma migrations and generate the client types.
-   ```bash
-   pnpm prisma generate
-   pnpm prisma db push
-   ```
+An animated GIF or WebP reaches sharp as one tall strip with all frames stacked. A watermark placed once would appear on the first frame only, so it is drawn again at the offset of every frame. Crop and resize run first, and the watermark is sized from the result, so it keeps its proportions at any output width.
 
-4. **Start the Development Servers:**
-   Launch both the Next.js frontend and Express backend concurrently.
-   ```bash
-   pnpm turbo dev
-   ```
+[`public-media.controller.ts`](apps/backend/src/controllers/public-media.controller.ts)
 
-<img width="1920" height="1080" alt="Знімок екрана з 2026-07-08 09-24-20" src="https://github.com/user-attachments/assets/df17aa5f-7acf-4977-9acd-e34ec597fc5a" />
+### Plan limits when a payment fails
+
+A failed card should not break a customer's site the same minute. The workspace keeps its paid limits for three days after the first failed payment and then falls back to the free ones. The API checks limits before it processes an upload, and the pricing page reads the same definitions, so the two cannot disagree.
+
+[`quota.middleware.ts`](apps/backend/src/middlewares/quota.middleware.ts) · [`stripe-webhook.controller.ts`](apps/backend/src/controllers/stripe-webhook.controller.ts) · [`plans.ts`](packages/shared/src/plans.ts)
+
+## Known limits
+
+- The API runs on a free Render instance that sleeps when idle. The first request after a quiet period takes about a minute; the interface says so instead of loading silently.
+- Transformed images are cached by the browser but not stored on the server, so each new visitor triggers a new render.
+- Storage migrations run inside the API process. A restart interrupts them without losing files, and the owner has to start them again.
+- Automated tests cover the backend rules listed below. The interface has no automated tests.
+
+## Run it locally
+
+You need Node.js 22.12 or newer, pnpm 9 and a PostgreSQL database.
+
+```bash
+git clone https://github.com/Mik00000/OptiDrive.git
+cd OptiDrive
+pnpm install
+cp apps/backend/.env.example apps/backend/.env
+```
+
+Fill in `apps/backend/.env`:
+
+| Variables | Needed for |
+| :--- | :--- |
+| `DATABASE_URL`, `JWT_SECRET` | Starting the server |
+| `STRIPE_SECRET_KEY` | Starting the server; any placeholder works until you use billing |
+| `FRONTEND_URL=http://localhost:3000` | Requests from the browser |
+| `MAILTRAP_USER`, `MAILTRAP_PASS` | Receiving the sign-up code |
+| `R2_*` | Uploading images |
+| `GOOGLE_*`, `GITHUB_*` | Signing in with Google or GitHub |
+
+Then create the tables and start both apps:
+
+```bash
+pnpm --filter @optidrive/backend exec prisma db push
+pnpm dev
+```
+
+The site opens at `http://localhost:3000`, the API at `http://localhost:3001`.
+
+## Tests
+
+```bash
+pnpm --filter @optidrive/backend test
+```
+
+The tests cover Stripe events and their retries, plan limits and the grace period, storage migrations that fail or stop halfway, and blocking of requests to private networks. [GitHub Actions](.github/workflows/ci.yml) runs them on every push, together with the type checks, the linter and the build.
+
+## License
+
+[Business Source License 1.1](LICENSE). Each version becomes available under GPL 3.0 or later on 8 July 2030. The bridge photo is by [Ramiro Checchi](https://unsplash.com/photos/BpN4qo98j-Y).
