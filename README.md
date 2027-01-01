@@ -21,17 +21,7 @@ The photo above is a 1.82 MB JPEG. The same 2400 × 1600 pixels served as WebP a
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Browser --> Web["Next.js on Vercel"]
-    Client["API client"] --> API
-    Web -->|"/api rewrites"| API["Express on Render"]
-    API --> DB[("PostgreSQL on Neon")]
-    API --> R2[("Cloudflare R2")]
-    API --> Own[("Customer's S3 bucket")]
-    API <-->|"checkout, signed webhooks"| Stripe
-    API -->|"signed webhooks"| Hooks["Customer's server"]
-```
+![Architecture: the browser reaches the Express API through Next.js, API clients call it directly. The API uses PostgreSQL, Cloudflare R2 or the customer's S3 bucket, uses Stripe for payments and sends signed webhooks.](docs/architecture.svg)
 
 | Part | Built with |
 | :--- | :--- |
